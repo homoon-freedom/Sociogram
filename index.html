@@ -4,8 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Schedule &amp; Milestone Planner (발주 ~ 시운전)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" />
   <style>
     :root {
+      --font-soft: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+
       --sb-bg: #181b20;
       --sb-surface: #22262f;
       --sb-surface-hover: #2a2f3a;
@@ -32,8 +37,8 @@
       --accent-pink: #ec4899;
       --accent-red: #ef4444;
 
-      --sidebar-width: 475px;
-      --topbar-height: 54px;
+      --sidebar-width: 515px;
+      --topbar-height: 58px;
     }
 
     * {
@@ -43,14 +48,23 @@
     }
 
     body {
-      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-soft);
       background-color: var(--main-bg);
       color: var(--text-main);
       height: 100vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      font-size: 13.5px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: inherit;
     }
 
     /* 상단 헤더바 */
@@ -79,20 +93,19 @@
       background: #162238;
       color: #ffffff;
       font-weight: 700;
-      font-size: 12px;
-      padding: 5px 9px;
-      border-radius: 4px;
-      letter-spacing: 0.2px;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 5px;
       white-space: nowrap;
     }
 
     .phase-tag-chip {
       background: #ede9fe;
       color: #6d28d9;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
+      padding: 3px 9px;
+      border-radius: 5px;
       white-space: nowrap;
     }
 
@@ -100,10 +113,10 @@
       background: #f1f5f9;
       color: #475569;
       border: 1px solid var(--border-light);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 4px;
+      padding: 3px 10px;
+      border-radius: 5px;
       white-space: nowrap;
     }
 
@@ -118,9 +131,9 @@
       border: 1px solid var(--border-mid);
       background: #ffffff;
       color: var(--text-main);
-      padding: 6px 11px;
-      border-radius: 5px;
-      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -166,15 +179,15 @@
     }
 
     .btn-sm {
-      padding: 4px 9px;
-      font-size: 12px;
+      padding: 5px 10px;
+      font-size: 13px;
     }
 
     .seg-group {
       display: inline-flex;
       background: #f1f5f9;
       border: 1px solid var(--border-light);
-      border-radius: 5px;
+      border-radius: 6px;
       padding: 2px;
     }
 
@@ -182,9 +195,9 @@
       border: none;
       background: transparent;
       color: var(--text-sub);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
@@ -207,8 +220,8 @@
     /* 좌측 다크 사이드바 */
     .sidebar {
       width: var(--sidebar-width);
-      min-width: 360px;
-      max-width: 680px;
+      min-width: 390px;
+      max-width: 720px;
       background: var(--sb-bg);
       color: var(--sb-text);
       display: flex;
@@ -219,7 +232,7 @@
     }
 
     .sb-top-header {
-      padding: 12px 14px;
+      padding: 13px 15px;
       border-bottom: 1px solid var(--sb-border);
       display: flex;
       align-items: center;
@@ -231,21 +244,21 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 15.5px;
       color: #f9fafb;
     }
 
     .sb-count-pill {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #34d399;
       background: rgba(16, 185, 129, 0.14);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
     .sb-section {
-      padding: 10px 14px;
+      padding: 11px 15px;
       border-bottom: 1px solid var(--sb-border);
       display: flex;
       flex-direction: column;
@@ -256,14 +269,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--sb-muted);
     }
 
     .sb-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 7px;
     }
 
     .sb-input, .sb-select {
@@ -271,10 +284,9 @@
       background: var(--sb-surface);
       border: 1px solid var(--sb-border);
       color: #f3f4f6;
-      border-radius: 5px;
-      padding: 6px 9px;
-      font-size: 12.5px;
-      font-family: inherit;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13.5px;
     }
 
     .sb-input:focus, .sb-select:focus {
@@ -292,9 +304,9 @@
       background: var(--sb-surface);
       border: 1px solid var(--sb-border);
       color: #e5e7eb;
-      border-radius: 5px;
-      padding: 7px 8px;
-      font-size: 12px;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.14s;
@@ -318,16 +330,16 @@
     .sb-filter-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      gap: 5px;
     }
 
     .sb-filter-btn {
       background: var(--sb-surface);
       border: 1px solid var(--sb-border);
       color: var(--sb-muted);
-      border-radius: 4px;
-      padding: 5px 0;
-      font-size: 11.5px;
+      border-radius: 5px;
+      padding: 6px 0;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -339,7 +351,7 @@
     }
 
     .sb-list-toolbar {
-      padding: 8px 14px;
+      padding: 8px 15px;
       background: #14171c;
       border-bottom: 1px solid var(--sb-border);
       display: flex;
@@ -349,7 +361,7 @@
     }
 
     .sb-list-toolbar span {
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: var(--sb-muted);
     }
 
@@ -357,17 +369,17 @@
     .task-list-container {
       flex: 1;
       overflow-y: auto;
-      padding: 8px 10px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .task-card {
       background: var(--sb-surface);
       border: 1px solid var(--sb-border);
-      border-radius: 7px;
-      padding: 9px 10px;
+      border-radius: 8px;
+      padding: 10px 11px;
       transition: border-color 0.14s, background 0.14s;
     }
 
@@ -385,16 +397,16 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .card-phase-select {
       background: #181b20;
       color: #f3f4f6;
       border: 1px solid #374151;
-      border-radius: 4px;
-      padding: 3px 6px;
-      font-size: 11.5px;
+      border-radius: 5px;
+      padding: 4px 7px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -406,7 +418,7 @@
       border: 1px solid transparent;
       border-bottom-color: #323846;
       color: #f9fafb;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       padding: 3px 6px;
       border-radius: 4px;
@@ -422,9 +434,9 @@
       background: #181b20;
       border: 1px solid #323846;
       color: #cbd5e1;
-      border-radius: 4px;
-      padding: 3px 7px;
-      font-size: 11.5px;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 12px;
       line-height: 1.2;
       cursor: pointer;
       user-select: none;
@@ -453,7 +465,7 @@
 
     .task-card-bottom {
       display: grid;
-      grid-template-columns: 76px 1fr 1fr 58px;
+      grid-template-columns: 82px 1fr 1fr 64px;
       gap: 6px;
       align-items: center;
     }
@@ -462,9 +474,9 @@
       background: #181b20;
       color: #cbd5e1;
       border: 1px solid #323846;
-      border-radius: 4px;
+      border-radius: 5px;
       padding: 4px 5px;
-      font-size: 11.5px;
+      font-size: 12.5px;
     }
 
     .card-date-input {
@@ -472,10 +484,9 @@
       background: #181b20;
       color: #f3f4f6;
       border: 1px solid #323846;
-      border-radius: 4px;
-      padding: 4px 5px;
-      font-size: 12px;
-      font-family: inherit;
+      border-radius: 5px;
+      padding: 4px 6px;
+      font-size: 12.5px;
     }
 
     .card-date-input:focus {
@@ -500,22 +511,22 @@
       background: #181b20;
       color: #f3f4f6;
       border: 1px solid #323846;
-      border-radius: 4px;
-      padding: 4px 15px 4px 5px;
-      font-size: 12px;
+      border-radius: 5px;
+      padding: 4px 16px 4px 5px;
+      font-size: 12.5px;
       text-align: right;
     }
 
     .card-prog-unit {
       position: absolute;
       right: 5px;
-      font-size: 10.5px;
+      font-size: 11px;
       color: #9ca3af;
       pointer-events: none;
     }
 
     .sb-footer {
-      padding: 10px 12px;
+      padding: 10px 13px;
       background: #14171c;
       border-top: 1px solid var(--sb-border);
       display: grid;
@@ -542,7 +553,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      padding: 10px 14px 12px;
+      padding: 11px 15px 13px;
       gap: 10px;
     }
 
@@ -550,8 +561,8 @@
     .info-strip {
       background: var(--card-bg);
       border: 1px solid var(--border-light);
-      border-radius: 7px;
-      padding: 9px 14px;
+      border-radius: 8px;
+      padding: 10px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -570,8 +581,8 @@
     .info-pair {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 13px;
+      gap: 7px;
+      font-size: 14px;
     }
 
     .info-pair .k {
@@ -586,7 +597,7 @@
 
     .info-divider {
       width: 1px;
-      height: 13px;
+      height: 14px;
       background: var(--border-light);
     }
 
@@ -602,8 +613,8 @@
       background: var(--card-bg);
       border: 1px solid var(--border-light);
       border-top: 3px solid var(--accent-blue);
-      border-radius: 7px;
-      padding: 11px 14px;
+      border-radius: 8px;
+      padding: 12px 15px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -616,13 +627,13 @@
     .kpi-card.c-navy { border-top-color: #1e3a8a; }
 
     .kpi-title {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-sub);
     }
 
     .kpi-main-val {
-      font-size: 16.5px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -631,7 +642,7 @@
     .kpi-main-val.blue { color: #2563eb; }
 
     .kpi-sub-val {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #64748b;
     }
 
@@ -639,7 +650,7 @@
     .schedule-card {
       background: var(--card-bg);
       border: 1px solid var(--border-light);
-      border-radius: 7px;
+      border-radius: 8px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -648,7 +659,7 @@
     }
 
     .schedule-card-head {
-      padding: 9px 14px;
+      padding: 10px 15px;
       border-bottom: 1px solid var(--border-light);
       display: flex;
       align-items: center;
@@ -661,29 +672,29 @@
 
     .schedule-card-head-title {
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: #162238;
     }
 
     .legend-bar {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 12px;
+      gap: 5px;
+      font-size: 13px;
       color: var(--text-sub);
       font-weight: 600;
     }
 
     .legend-swatch {
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 2px;
     }
 
@@ -715,24 +726,24 @@
       background: var(--table-head-bg);
       color: #ffffff;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 13px;
       border-bottom: 1px solid #243656 !important;
     }
 
     thead tr.month-row th {
       top: 0;
-      height: 28px;
+      height: 30px;
       background: #111b2e;
       border-right: 1px solid #243656;
     }
 
     thead tr.day-row th {
-      top: 28px;
-      height: 30px;
+      top: 30px;
+      height: 32px;
       background: var(--table-head-bg);
       color: #cbd5e1;
       font-weight: 600;
-      font-size: 11.5px;
+      font-size: 12.5px;
     }
 
     .sticky-c1 {
@@ -740,28 +751,28 @@
       left: 0;
       z-index: 6;
       background: #ffffff;
-      min-width: 245px;
-      max-width: 245px;
+      min-width: 265px;
+      max-width: 265px;
       border-right: 1px solid var(--border-mid) !important;
     }
 
     .sticky-c2 {
       position: sticky;
-      left: 245px;
+      left: 265px;
       z-index: 6;
       background: #ffffff;
-      min-width: 140px;
-      max-width: 140px;
+      min-width: 150px;
+      max-width: 150px;
       border-right: 1px solid var(--border-mid) !important;
     }
 
     .sticky-c3 {
       position: sticky;
-      left: 385px;
+      left: 415px;
       z-index: 6;
       background: #ffffff;
-      min-width: 58px;
-      max-width: 58px;
+      min-width: 64px;
+      max-width: 64px;
       border-right: 2px solid var(--border-mid) !important;
       text-align: center;
     }
@@ -781,24 +792,24 @@
     }
 
     .c1-inner {
-      height: 40px;
-      padding: 0 10px;
+      height: 44px;
+      padding: 0 11px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .phase-badge {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #ffffff;
-      padding: 2px 6px;
-      border-radius: 3px;
+      padding: 2px 7px;
+      border-radius: 4px;
       flex-shrink: 0;
     }
 
     .c1-title {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text-main);
       white-space: nowrap;
@@ -808,27 +819,27 @@
 
     .c2-inner {
       padding: 0 8px;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-sub);
       text-align: center;
       white-space: nowrap;
     }
 
     .c3-inner {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .time-th {
-      min-width: 32px;
-      width: 32px;
+      min-width: 36px;
+      width: 36px;
       text-align: center;
     }
 
     .time-th.week-mode {
-      min-width: 60px;
-      width: 60px;
+      min-width: 66px;
+      width: 66px;
     }
 
     .time-th.wknd {
@@ -843,7 +854,7 @@
 
     .timeline-td {
       position: relative;
-      height: 40px;
+      height: 44px;
       padding: 0 !important;
     }
 
@@ -875,9 +886,9 @@
 
     .gantt-bar {
       position: absolute;
-      top: 8px;
-      height: 24px;
-      border-radius: 4px;
+      top: 9px;
+      height: 26px;
+      border-radius: 5px;
       display: flex;
       align-items: center;
       z-index: 3;
@@ -888,20 +899,20 @@
     .gantt-bar-track {
       position: absolute;
       inset: 0;
-      border-radius: 4px;
+      border-radius: 5px;
       opacity: 0.24;
     }
 
     .gantt-bar-done {
       height: 100%;
-      border-radius: 4px;
+      border-radius: 5px;
       transition: width 0.18s ease;
     }
 
     .gantt-bar-pct {
       position: absolute;
-      left: calc(100% + 7px);
-      font-size: 11.5px;
+      left: calc(100% + 8px);
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
@@ -910,20 +921,20 @@
 
     .gantt-diamond {
       position: absolute;
-      top: 12px;
-      width: 16px;
-      height: 16px;
+      top: 14px;
+      width: 17px;
+      height: 17px;
       transform: translateX(-50%) rotate(45deg);
-      border-radius: 2px;
+      border-radius: 3px;
       z-index: 4;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
     }
 
     .gantt-diamond-text {
       position: absolute;
-      top: 12px;
-      transform: translateX(14px);
-      font-size: 11.5px;
+      top: 13px;
+      transform: translateX(15px);
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
@@ -948,9 +959,9 @@
 
     .modal-panel {
       background: #ffffff;
-      border-radius: 9px;
+      border-radius: 10px;
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       max-height: 86vh;
       display: flex;
       flex-direction: column;
@@ -959,11 +970,11 @@
     }
 
     .modal-panel.sm {
-      max-width: 490px;
+      max-width: 510px;
     }
 
     .modal-head {
-      padding: 14px 18px;
+      padding: 15px 18px;
       background: #162238;
       color: #ffffff;
       display: flex;
@@ -972,7 +983,7 @@
     }
 
     .modal-head h3 {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
     }
 
@@ -980,7 +991,7 @@
       background: transparent;
       border: none;
       color: #cbd5e1;
-      font-size: 19px;
+      font-size: 20px;
       cursor: pointer;
       padding: 0 4px;
     }
@@ -994,7 +1005,7 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 14px;
     }
 
     .field-col {
@@ -1004,18 +1015,17 @@
     }
 
     .field-col label {
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .field-input {
       border: 1px solid var(--border-mid);
-      border-radius: 5px;
-      padding: 8px 10px;
-      font-size: 13.5px;
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 14px;
       color: var(--text-main);
-      font-family: inherit;
     }
 
     .field-input:focus {
@@ -1037,8 +1047,8 @@
 
     .proj-row-card {
       border: 1px solid var(--border-light);
-      border-radius: 7px;
-      padding: 11px 13px;
+      border-radius: 8px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1066,23 +1076,23 @@
     .proj-code-badge {
       background: #dbeafe;
       color: #1d4ed8;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 4px;
     }
 
     .proj-active-badge {
       background: #2563eb;
       color: #ffffff;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
     .proj-row-name {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
@@ -1091,13 +1101,13 @@
     }
 
     .proj-row-meta {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-sub);
     }
 
     .proj-row-btns {
       display: flex;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -1117,9 +1127,9 @@
       right: 18px;
       background: #162238;
       color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 7px;
-      font-size: 13px;
+      padding: 11px 17px;
+      border-radius: 8px;
+      font-size: 14px;
       font-weight: 600;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
       opacity: 0;
@@ -1330,7 +1340,7 @@
         </div>
       </div>
       <div class="modal-foot">
-        <span style="font-size:12px; color:var(--text-sub);">생성 즉시 해당 프로젝트 화면으로 전환됩니다.</span>
+        <span style="font-size:12.5px; color:var(--text-sub);">생성 즉시 해당 프로젝트 화면으로 전환됩니다.</span>
         <div style="display:flex; gap:6px;">
           <button type="button" class="btn btn-sm" data-close-modal="newProjModal">취소</button>
           <button type="button" class="btn btn-primary btn-sm" id="btnCreateNewProjConfirm">프로젝트 생성</button>
@@ -1348,7 +1358,7 @@
       </div>
       <div class="modal-body">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <span style="font-size:12.5px; font-weight:700; color:var(--text-sub);" id="modalProjCountText">총 0개 프로젝트</span>
+          <span style="font-size:13.5px; font-weight:700; color:var(--text-sub);" id="modalProjCountText">총 0개 프로젝트</span>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn btn-save btn-sm" id="btnModalSaveNow">현재 프로젝트 저장</button>
             <button type="button" class="btn btn-sm" id="btnModalExportAll">전체 JSON 내보내기</button>
@@ -1377,7 +1387,7 @@
       SAT: { label: '시운전',    color: '#db2777' }
     };
 
-    const STORAGE_KEY = 'prj_schedule_slate_v4';
+    const STORAGE_KEY = 'prj_schedule_slate_v5';
 
     function parseDate(str) {
       if (!str) return new Date();
@@ -1873,7 +1883,7 @@
         }
       }
 
-      const colW = store.scale === 'day' ? 32 : 60;
+      const colW = store.scale === 'day' ? 36 : 66;
       const totalW = slots.length * colW;
 
       const monthGroups = [];
@@ -1885,7 +1895,7 @@
 
       document.getElementById('ganttThead').innerHTML = `
         <tr class="month-row">
-          <th class="sticky-c1" rowspan="2" style="padding:0 10px; text-align:left;">단계 / 공정 항목</th>
+          <th class="sticky-c1" rowspan="2" style="padding:0 11px; text-align:left;">단계 / 공정 항목</th>
           <th class="sticky-c2" rowspan="2">일정 (시작~종료)</th>
           <th class="sticky-c3" rowspan="2">소요</th>
           ${monthGroups.map(m => `<th colspan="${m.count}">${m.label}</th>`).join('')}
@@ -2131,7 +2141,7 @@
 
       window.addEventListener('mousemove', (e) => {
         if (!dragging) return;
-        sidebar.style.width = `${Math.min(680, Math.max(360, e.clientX))}px`;
+        sidebar.style.width = `${Math.min(720, Math.max(390, e.clientX))}px`;
       });
 
       window.addEventListener('mouseup', () => {
