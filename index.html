@@ -3,28 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>프로젝트 상세 일정 관리표 (발주 ~ 시운전)</title>
+  <title>Project Schedule &amp; Milestone Planner (발주 ~ 시운전)</title>
   <style>
     :root {
-      --bg-app: #f4f6f9;
-      --bg-panel: #ffffff;
-      --border-color: #dce1e8;
-      --border-light: #edf0f5;
+      --sb-bg: #181b20;
+      --sb-surface: #22262f;
+      --sb-surface-hover: #2a2f3a;
+      --sb-active-bg: #1f293d;
+      --sb-border: #2e3440;
+      --sb-text: #e5e7eb;
+      --sb-muted: #9ca3af;
+
+      --main-bg: #eef1f5;
+      --card-bg: #ffffff;
+      --header-bg: #ffffff;
+      --table-head-bg: #162238;
+      --border-light: #e2e8f0;
+      --border-mid: #cbd5e1;
+
       --text-main: #1e293b;
       --text-sub: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent-red: #e11d48;
-      --phase-po: #3b82f6;
-      --phase-eng: #8b5cf6;
-      --phase-mfg: #f59e0b;
-      --phase-fat: #10b981;
-      --phase-del: #06b6d4;
-      --phase-sat: #ec4899;
-      --today-line: #ef4444;
-      --weekend-bg: #f8fafc;
-      --header-height: 54px;
-      --sidebar-width: 460px;
+
+      --accent-blue: #2563eb;
+      --accent-teal: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #06b6d4;
+      --accent-pink: #ec4899;
+      --accent-red: #ef4444;
+
+      --sidebar-width: 440px;
+      --topbar-height: 50px;
     }
 
     * {
@@ -35,129 +44,159 @@
 
     body {
       font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-app);
+      background-color: var(--main-bg);
       color: var(--text-main);
       height: 100vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
-    /* 상단 툴바 */
+    /* 상단 헤더바 */
     .topbar {
-      height: var(--header-height);
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border-color);
-      padding: 0 16px;
+      height: var(--topbar-height);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-shrink: 0;
-      z-index: 20;
+      z-index: 25;
     }
 
-    .project-meta {
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
       min-width: 0;
+      flex-wrap: wrap;
     }
 
-    .badge-title {
-      background: #1e293b;
-      color: #fff;
+    .doc-badge {
+      background: #162238;
+      color: #ffffff;
       font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 5px;
-      font-size: 11.5px;
-      letter-spacing: 0.3px;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.2px;
       white-space: nowrap;
     }
 
-    .meta-input {
-      border: 1px solid transparent;
+    .phase-tag-chip {
+      background: #ede9fe;
+      color: #6d28d9;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .date-pill-chip {
       background: #f1f5f9;
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 12.5px;
+      color: #475569;
+      border: 1px solid var(--border-light);
+      font-size: 11px;
       font-weight: 600;
-      color: var(--text-main);
-      transition: all 0.15s;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
     }
 
-    .meta-input:hover, .meta-input:focus {
-      background: #fff;
-      border-color: var(--primary);
-      outline: none;
-    }
-
-    .meta-input.wbs { width: 115px; color: var(--primary); }
-    .meta-input.proj-name { width: 210px; }
-    .meta-input.customer { width: 135px; }
-
-    .toolbar-actions {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: nowrap;
       overflow-x: auto;
     }
 
     .btn {
-      border: 1px solid var(--border-color);
-      background: #fff;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
       color: var(--text-main);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: all 0.15s;
+      transition: all 0.14s ease;
       white-space: nowrap;
     }
 
-    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
-    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-success { background: #0f766e; color: #fff; border-color: #0f766e; }
-    .btn-success:hover { background: #115e59; }
-    .btn-danger { color: var(--accent-red); }
-    .btn-danger:hover { background: #fff1f2; border-color: #fecdd3; }
-    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
-
-    .view-toggle {
-      display: inline-flex;
-      background: #f1f5f9;
-      padding: 2px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
+    .btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
     }
 
-    .view-toggle button {
+    .btn-primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-save {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .btn-save:hover {
+      background: #115e59;
+    }
+
+    .btn-danger {
+      color: #dc2626;
+      border-color: #fecaca;
+      background: #fff5f5;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 3px 8px;
+      font-size: 11px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 2px;
+    }
+
+    .seg-btn {
       border: none;
       background: transparent;
-      padding: 4px 9px;
-      font-size: 11.5px;
-      font-weight: 600;
       color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .view-toggle button.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--accent-blue);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
-    /* 메인 작업 영역 */
+    /* 워크스페이스 */
     .workspace {
       display: flex;
       flex: 1;
@@ -165,211 +204,323 @@
       position: relative;
     }
 
-    /* 왼쪽 사이드바 */
+    /* 좌측 다크 사이드바 */
     .sidebar {
       width: var(--sidebar-width);
       min-width: 340px;
-      max-width: 680px;
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border-color);
+      max-width: 660px;
+      background: var(--sb-bg);
+      color: var(--sb-text);
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      z-index: 10;
+      border-right: 1px solid var(--sb-border);
+      z-index: 12;
     }
 
-    .sidebar-header {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border-color);
+    .sb-top-header {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--sb-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #f8fafc;
     }
 
-    .sidebar-header h2 {
-      font-size: 13px;
+    .sb-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
       font-weight: 700;
-      color: var(--text-main);
+      font-size: 13.5px;
+      color: #f9fafb;
     }
 
-    .sidebar-sub {
+    .sb-count-pill {
       font-size: 11px;
-      color: var(--text-sub);
-      margin-top: 2px;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
-    .task-list-container {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
+    .sb-section {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--sb-border);
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .task-card {
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 9px 10px;
-      background: #fff;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      position: relative;
-    }
-
-    .task-card:hover {
-      border-color: #94a3b8;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-    }
-
-    .task-card.is-milestone {
-      background: #fcfaff;
-    }
-
-    .task-row-top {
+    .sb-label-row {
       display: flex;
       align-items: center;
-      gap: 5px;
-      margin-bottom: 7px;
-    }
-
-    .phase-select {
+      justify-content: space-between;
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
-      background: #f8fafc;
-      color: var(--text-main);
-      cursor: pointer;
+      color: var(--sb-muted);
     }
 
-    .task-name-input {
-      flex: 1;
-      min-width: 0;
-      border: 1px solid transparent;
-      border-bottom: 1px solid var(--border-light);
-      padding: 3px 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-main);
-      border-radius: 4px;
-    }
-
-    .task-name-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #f8fafc;
-    }
-
-    .icon-btn {
-      border: 1px solid transparent;
-      background: #f8fafc;
-      color: #475569;
-      cursor: pointer;
-      padding: 3px 6px;
-      border-radius: 4px;
-      font-size: 11px;
-      line-height: 1;
-      user-select: none;
-    }
-
-    .icon-btn:hover:not(:disabled) {
-      background: #e2e8f0;
-      color: #0f172a;
-      border-color: #cbd5e1;
-    }
-
-    .icon-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .icon-btn.del {
-      color: var(--accent-red);
-      background: #fff5f7;
-    }
-
-    .icon-btn.del:hover:not(:disabled) {
-      background: #ffe4e6;
-      border-color: #fecdd3;
-      color: #be123c;
-    }
-
-    .task-row-dates {
+    .sb-grid-2 {
       display: grid;
-      grid-template-columns: 74px 1fr 1fr 56px;
+      grid-template-columns: 1fr 1fr;
       gap: 6px;
-      align-items: center;
     }
 
-    .type-select {
-      font-size: 11px;
-      padding: 4px 4px;
-      border: 1px solid var(--border-color);
-      border-radius: 5px;
-      background: #fff;
-      color: var(--text-sub);
-    }
-
-    .date-field {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .date-input {
+    .sb-input, .sb-select {
       width: 100%;
-      font-size: 11.5px;
-      padding: 4px 5px;
-      border: 1px solid var(--border-color);
+      background: var(--sb-surface);
+      border: 1px solid var(--sb-border);
+      color: #f3f4f6;
       border-radius: 5px;
-      color: var(--text-main);
+      padding: 5px 8px;
+      font-size: 11.5px;
       font-family: inherit;
     }
 
-    .date-input:focus {
+    .sb-input:focus, .sb-select:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: #3b82f6;
     }
 
-    .date-input:disabled {
-      background: #f1f5f9;
-      color: #94a3b8;
+    .sb-quick-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .sb-dark-btn {
+      background: var(--sb-surface);
+      border: 1px solid var(--sb-border);
+      color: #e5e7eb;
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .sb-dark-btn:hover {
+      background: var(--sb-surface-hover);
+      border-color: #4b5563;
+    }
+
+    .sb-dark-btn.accent-teal {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .sb-dark-btn.accent-blue {
+      border-color: rgba(59, 130, 246, 0.5);
+      color: #93c5fd;
+    }
+
+    .sb-filter-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .sb-filter-btn {
+      background: var(--sb-surface);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-muted);
+      border-radius: 4px;
+      padding: 4px 0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sb-filter-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .sb-list-toolbar {
+      padding: 8px 14px;
+      background: #14171c;
+      border-bottom: 1px solid var(--sb-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sb-list-toolbar span {
+      font-size: 11px;
+      color: var(--sb-muted);
+    }
+
+    /* 사이드바 일정 카드 리스트 */
+    .task-list-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .task-card {
+      background: var(--sb-surface);
+      border: 1px solid var(--sb-border);
+      border-radius: 7px;
+      padding: 8px 9px;
+      transition: border-color 0.14s, background 0.14s;
+    }
+
+    .task-card:hover {
+      border-color: #4b5563;
+      background: #262b35;
+    }
+
+    .task-card.is-milestone {
+      background: #232032;
+      border-color: #43386b;
+    }
+
+    .task-card-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .card-phase-select {
+      background: #181b20;
+      color: #f3f4f6;
+      border: 1px solid #374151;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-name-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom-color: #323846;
+      color: #f9fafb;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .card-name-input:focus {
+      outline: none;
+      background: #181b20;
+      border-color: #3b82f6;
+    }
+
+    .sb-icon-btn {
+      background: #181b20;
+      border: 1px solid #323846;
+      color: #cbd5e1;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      line-height: 1.2;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sb-icon-btn:hover:not(:disabled) {
+      background: #374151;
+      color: #ffffff;
+    }
+
+    .sb-icon-btn:disabled {
+      opacity: 0.3;
       cursor: not-allowed;
     }
 
-    .prog-wrap {
-      display: flex;
-      align-items: center;
-      position: relative;
+    .sb-icon-btn.del {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.12);
     }
 
-    .prog-input {
+    .sb-icon-btn.del:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.28);
+      color: #ffffff;
+    }
+
+    .task-card-bottom {
+      display: grid;
+      grid-template-columns: 70px 1fr 1fr 52px;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .card-type-select {
+      background: #181b20;
+      color: #cbd5e1;
+      border: 1px solid #323846;
+      border-radius: 4px;
+      padding: 3px 4px;
+      font-size: 10.5px;
+    }
+
+    .card-date-input {
       width: 100%;
-      font-size: 11.5px;
-      padding: 4px 14px 4px 5px;
-      border: 1px solid var(--border-color);
-      border-radius: 5px;
+      background: #181b20;
+      color: #f3f4f6;
+      border: 1px solid #323846;
+      border-radius: 4px;
+      padding: 3px 4px;
+      font-size: 11px;
+      font-family: inherit;
+    }
+
+    .card-date-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    .card-date-input:disabled {
+      background: #14171c;
+      color: #6b7280;
+      cursor: not-allowed;
+    }
+
+    .card-prog-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .card-prog-input {
+      width: 100%;
+      background: #181b20;
+      color: #f3f4f6;
+      border: 1px solid #323846;
+      border-radius: 4px;
+      padding: 3px 13px 3px 4px;
+      font-size: 11px;
       text-align: right;
     }
 
-    .prog-unit {
+    .card-prog-unit {
       position: absolute;
-      right: 5px;
-      font-size: 10px;
-      color: var(--text-sub);
+      right: 4px;
+      font-size: 9.5px;
+      color: #9ca3af;
       pointer-events: none;
     }
 
-    .sidebar-footer {
-      padding: 10px 14px;
-      border-top: 1px solid var(--border-color);
-      background: #f8fafc;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .sb-footer {
+      padding: 9px 12px;
+      background: #14171c;
+      border-top: 1px solid var(--sb-border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     /* 리사이저 */
@@ -377,28 +528,30 @@
       width: 5px;
       background: transparent;
       cursor: col-resize;
-      transition: background 0.15s;
+      transition: background 0.14s;
       z-index: 15;
     }
 
     .resizer:hover, .resizer.dragging {
-      background: var(--primary);
+      background: var(--accent-blue);
     }
 
-    /* 오른쪽 메인 스케줄 영역 */
-    .main-schedule {
+    /* 우측 메인 영역 */
+    .main-area {
       flex: 1;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: var(--bg-panel);
+      padding: 10px 14px 12px;
+      gap: 10px;
     }
 
-    /* 요약 KPI 바 */
-    .summary-bar {
-      padding: 10px 18px;
-      border-bottom: 1px solid var(--border-color);
-      background: #fafbfd;
+    /* 프로젝트 요약 메타 바 */
+    .info-strip {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -407,30 +560,106 @@
       flex-shrink: 0;
     }
 
-    .kpi-group {
+    .info-items {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
-    .kpi-item {
+    .info-pair {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .info-pair .k {
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .info-pair .v {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .info-divider {
+      width: 1px;
+      height: 12px;
+      background: var(--border-light);
+    }
+
+    /* 4개 KPI 요약 카드 (첨부 이미지 상단 카드 스타일) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: 7px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
-    .kpi-label {
+    .kpi-card.c-blue { border-top-color: #2563eb; }
+    .kpi-card.c-red  { border-top-color: #ef4444; }
+    .kpi-card.c-teal { border-top-color: #10b981; }
+    .kpi-card.c-navy { border-top-color: #1e3a8a; }
+
+    .kpi-title {
       font-size: 11px;
+      font-weight: 600;
       color: var(--text-sub);
     }
 
-    .kpi-value {
-      font-size: 14px;
-      font-weight: 700;
+    .kpi-main-val {
+      font-size: 15px;
+      font-weight: 800;
       color: var(--text-main);
     }
 
-    .legend {
+    .kpi-main-val.teal { color: #059669; }
+    .kpi-main-val.blue { color: #2563eb; }
+
+    .kpi-sub-val {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* 간트 차트 메인 카드 */
+    .schedule-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .schedule-card-head {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fafbfd;
+      flex-shrink: 0;
+    }
+
+    .legend-bar {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -443,16 +672,16 @@
       gap: 4px;
       font-size: 11px;
       color: var(--text-sub);
+      font-weight: 600;
     }
 
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
     }
 
-    /* 간트 차트 컨테이너 */
-    .gantt-wrapper {
+    .gantt-scroll {
       flex: 1;
       overflow: auto;
       position: relative;
@@ -466,235 +695,244 @@
     }
 
     .gantt-table th, .gantt-table td {
-      border-right: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid #edf2f7;
+      border-bottom: 1px solid #edf2f7;
       padding: 0;
       vertical-align: middle;
     }
 
-    .sticky-col-1 {
-      position: sticky;
-      left: 0;
-      z-index: 6;
-      background: #fff;
-      min-width: 210px;
-      max-width: 210px;
-      border-right: 1px solid var(--border-color) !important;
-    }
-
-    .sticky-col-2 {
-      position: sticky;
-      left: 210px;
-      z-index: 6;
-      background: #fff;
-      min-width: 135px;
-      max-width: 135px;
-      border-right: 1px solid var(--border-color) !important;
-    }
-
-    .sticky-col-3 {
-      position: sticky;
-      left: 345px;
-      z-index: 6;
-      background: #fff;
-      min-width: 52px;
-      max-width: 52px;
-      border-right: 2px solid var(--border-color) !important;
-      text-align: center;
-    }
-
+    /* 다크 네이비 헤더 */
     thead th {
       position: sticky;
       top: 0;
       z-index: 8;
-      background: #f1f5f9;
-      color: var(--text-main);
+      background: var(--table-head-bg);
+      color: #ffffff;
       font-weight: 700;
-      font-size: 11.5px;
-      border-bottom: 1px solid var(--border-color) !important;
+      font-size: 11px;
+      border-bottom: 1px solid #243656 !important;
     }
 
     thead tr.month-row th {
       top: 0;
-      height: 26px;
-      background: #e2e8f0;
-      border-right: 1px solid #cbd5e1;
+      height: 25px;
+      background: #111b2e;
+      border-right: 1px solid #243656;
     }
 
     thead tr.day-row th {
-      top: 26px;
-      height: 28px;
+      top: 25px;
+      height: 27px;
+      background: var(--table-head-bg);
+      color: #cbd5e1;
       font-weight: 600;
-      font-size: 11px;
-      color: var(--text-sub);
+      font-size: 10.5px;
     }
 
-    thead th.sticky-col-1,
-    thead th.sticky-col-2,
-    thead th.sticky-col-3 {
+    .sticky-c1 {
+      position: sticky;
+      left: 0;
+      z-index: 6;
+      background: #ffffff;
+      min-width: 225px;
+      max-width: 225px;
+      border-right: 1px solid var(--border-mid) !important;
+    }
+
+    .sticky-c2 {
+      position: sticky;
+      left: 225px;
+      z-index: 6;
+      background: #ffffff;
+      min-width: 125px;
+      max-width: 125px;
+      border-right: 1px solid var(--border-mid) !important;
+    }
+
+    .sticky-c3 {
+      position: sticky;
+      left: 350px;
+      z-index: 6;
+      background: #ffffff;
+      min-width: 52px;
+      max-width: 52px;
+      border-right: 2px solid var(--border-mid) !important;
+      text-align: center;
+    }
+
+    thead th.sticky-c1,
+    thead th.sticky-c2,
+    thead th.sticky-c3 {
       z-index: 12;
-      background: #e2e8f0;
+      background: #111b2e;
+      color: #ffffff;
     }
 
-    .task-cell-info {
-      padding: 8px 10px;
+    .row-milestone-bg .sticky-c1,
+    .row-milestone-bg .sticky-c2,
+    .row-milestone-bg .sticky-c3 {
+      background: #f8fafc;
+    }
+
+    .c1-inner {
+      height: 36px;
+      padding: 0 9px;
       display: flex;
       align-items: center;
-      gap: 7px;
-      height: 40px;
+      gap: 6px;
     }
 
-    .phase-pill {
+    .phase-badge {
       font-size: 10px;
       font-weight: 700;
-      color: #fff;
-      padding: 2px 6px;
-      border-radius: 4px;
+      color: #ffffff;
+      padding: 2px 5px;
+      border-radius: 3px;
       flex-shrink: 0;
     }
 
-    .task-cell-title {
+    .c1-title {
+      font-size: 12px;
       font-weight: 600;
-      font-size: 12.5px;
+      color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .task-cell-dates {
-      padding: 0 8px;
+    .c2-inner {
+      padding: 0 7px;
       font-size: 11px;
       color: var(--text-sub);
       text-align: center;
       white-space: nowrap;
     }
 
-    .task-cell-days {
-      font-size: 11.5px;
-      font-weight: 600;
+    .c3-inner {
+      font-size: 11px;
+      font-weight: 700;
       color: var(--text-main);
     }
 
-    .time-col {
-      min-width: 30px;
-      width: 30px;
+    .time-th {
+      min-width: 28px;
+      width: 28px;
       text-align: center;
     }
 
-    .time-col.week-mode {
-      min-width: 56px;
-      width: 56px;
+    .time-th.week-mode {
+      min-width: 54px;
+      width: 54px;
     }
 
-    .is-weekend {
-      background-color: var(--weekend-bg);
+    .time-th.wknd {
+      background: #1e2d4a !important;
+      color: #94a3b8 !important;
     }
 
-    .is-today-header {
-      background-color: #fee2e2 !important;
-      color: var(--today-line) !important;
-      font-weight: 700 !important;
+    .time-th.today-col {
+      background: #991b1b !important;
+      color: #fecaca !important;
     }
 
-    .timeline-row-cell {
+    .timeline-td {
       position: relative;
-      height: 40px;
+      height: 36px;
       padding: 0 !important;
     }
 
-    .grid-bg {
+    .grid-track {
       display: flex;
       height: 100%;
       width: 100%;
     }
 
-    .grid-cell {
+    .grid-unit {
       flex-shrink: 0;
       height: 100%;
-      border-right: 1px solid var(--border-light);
+      border-right: 1px solid #f1f5f9;
     }
 
-    .grid-cell.weekend {
-      background-color: var(--weekend-bg);
+    .grid-unit.wknd {
+      background: #f8fafc;
     }
 
-    .today-marker {
+    .today-line {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 2px;
-      background-color: var(--today-line);
+      background: #ef4444;
       z-index: 4;
       pointer-events: none;
     }
 
-    .gantt-bar-wrap {
+    .gantt-bar {
       position: absolute;
-      top: 8px;
-      height: 24px;
-      border-radius: 5px;
+      top: 7px;
+      height: 22px;
+      border-radius: 4px;
       display: flex;
       align-items: center;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.14);
       z-index: 3;
-      overflow: visible;
-      transition: left 0.15s ease, width 0.15s ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+      transition: left 0.14s ease, width 0.14s ease;
     }
 
-    .gantt-bar-bg {
+    .gantt-bar-track {
       position: absolute;
       inset: 0;
-      border-radius: 5px;
-      opacity: 0.28;
+      border-radius: 4px;
+      opacity: 0.24;
     }
 
-    .gantt-bar-fill {
+    .gantt-bar-done {
       height: 100%;
-      border-radius: 5px;
-      transition: width 0.2s ease;
+      border-radius: 4px;
+      transition: width 0.18s ease;
     }
 
-    .gantt-bar-label {
+    .gantt-bar-pct {
       position: absolute;
-      left: calc(100% + 7px);
-      white-space: nowrap;
-      font-size: 11px;
-      font-weight: 600;
+      left: calc(100% + 6px);
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--text-main);
+      white-space: nowrap;
       pointer-events: none;
     }
 
-    .gantt-milestone {
+    .gantt-diamond {
       position: absolute;
-      top: 11px;
-      width: 18px;
-      height: 18px;
+      top: 10px;
+      width: 15px;
+      height: 15px;
       transform: translateX(-50%) rotate(45deg);
-      border-radius: 3px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      border-radius: 2px;
       z-index: 4;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
     }
 
-    .gantt-milestone-label {
+    .gantt-diamond-text {
       position: absolute;
-      top: 12px;
-      transform: translateX(14px);
-      white-space: nowrap;
-      font-size: 11px;
+      top: 10px;
+      transform: translateX(13px);
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-main);
+      white-space: nowrap;
       z-index: 4;
     }
 
-    /* 모달 스타일 */
+    /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 60;
+      z-index: 70;
       padding: 16px;
     }
 
@@ -702,146 +940,143 @@
       display: flex;
     }
 
-    .modal-dialog {
-      background: #fff;
-      border-radius: 10px;
+    .modal-panel {
+      background: #ffffff;
+      border-radius: 9px;
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
       max-height: 86vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
       overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
     }
 
-    .modal-dialog.sm {
-      max-width: 480px;
+    .modal-panel.sm {
+      max-width: 470px;
     }
 
-    .modal-header {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-color);
+    .modal-head {
+      padding: 13px 16px;
+      background: #162238;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #f8fafc;
     }
 
-    .modal-header h3 {
-      font-size: 15px;
+    .modal-head h3 {
+      font-size: 14px;
       font-weight: 700;
-      color: var(--text-main);
     }
 
-    .modal-close {
-      border: none;
+    .modal-x {
       background: transparent;
+      border: none;
+      color: #cbd5e1;
       font-size: 18px;
-      color: var(--text-sub);
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 0 4px;
     }
 
-    .modal-close:hover {
-      background: #e2e8f0;
-      color: var(--text-main);
+    .modal-x:hover {
+      color: #ffffff;
     }
 
     .modal-body {
-      padding: 16px 18px;
+      padding: 15px 16px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .form-group {
+    .field-col {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .form-group label {
-      font-size: 12px;
+    .field-col label {
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-main);
     }
 
-    .form-control {
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 13px;
+    .field-input {
+      border: 1px solid var(--border-mid);
+      border-radius: 5px;
+      padding: 7px 9px;
+      font-size: 12.5px;
       color: var(--text-main);
       font-family: inherit;
     }
 
-    .form-control:focus {
+    .field-input:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--accent-blue);
     }
 
-    .form-row-2 {
+    .field-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .project-cards {
+    .proj-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .project-item-card {
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 11px 13px;
+    .proj-row-card {
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: #fff;
+      gap: 10px;
+      background: #ffffff;
     }
 
-    .project-item-card.active-project {
-      border-color: var(--primary);
+    .proj-row-card.is-current {
+      border-color: var(--accent-blue);
       background: #eff6ff;
     }
 
-    .project-item-main {
+    .proj-row-main {
       min-width: 0;
       flex: 1;
     }
 
-    .project-item-title-row {
+    .proj-row-title {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       margin-bottom: 3px;
     }
 
-    .project-wbs-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
+    .proj-code-badge {
       background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 10.5px;
+      font-weight: 700;
       padding: 2px 6px;
       border-radius: 4px;
     }
 
-    .current-badge {
-      font-size: 10.5px;
+    .proj-active-badge {
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 10px;
       font-weight: 700;
-      color: #fff;
-      background: var(--primary);
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
     }
 
-    .project-item-name {
-      font-size: 13.5px;
+    .proj-row-name {
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
@@ -849,49 +1084,43 @@
       text-overflow: ellipsis;
     }
 
-    .project-item-sub {
-      font-size: 11.5px;
+    .proj-row-meta {
+      font-size: 11px;
       color: var(--text-sub);
     }
 
-    .project-item-actions {
+    .proj-row-btns {
       display: flex;
-      align-items: center;
       gap: 5px;
       flex-shrink: 0;
     }
 
-    .modal-footer {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border-color);
+    .modal-foot {
+      padding: 11px 16px;
       background: #f8fafc;
+      border-top: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .modal-footer-right {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* 토스트 알림 */
     .toast {
       position: fixed;
       bottom: 18px;
       right: 18px;
-      background: #1e293b;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      background: #162238;
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
       opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s;
+      transform: translateY(8px);
+      transition: all 0.18s ease;
       pointer-events: none;
-      z-index: 100;
+      z-index: 120;
     }
 
     .toast.show {
@@ -900,162 +1129,232 @@
     }
 
     @media print {
-      .sidebar, .resizer, .toolbar-actions, .modal-backdrop { display: none !important; }
-      body { height: auto; overflow: visible; }
-      .workspace, .main-schedule, .gantt-wrapper { overflow: visible !important; height: auto !important; }
-      .topbar { border-bottom: 2px solid #000; }
+      .sidebar, .resizer, .topbar-right, .modal-backdrop { display: none !important; }
+      body { height: auto; overflow: visible; background: #ffffff; }
+      .workspace, .main-area, .schedule-card, .gantt-scroll { overflow: visible !important; height: auto !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 상단 헤더 -->
+  <!-- 상단 타이틀 바 -->
   <header class="topbar">
-    <div class="project-meta">
-      <span class="badge-title">PROJECT SCHEDULE</span>
-      <input type="text" id="metaWbs" class="meta-input wbs" value="" title="프로젝트 코드 / WBS" />
-      <input type="text" id="metaProject" class="meta-input proj-name" value="" title="프로젝트명" />
-      <input type="text" id="metaCustomer" class="meta-input customer" value="" title="고객사" />
+    <div class="topbar-left">
+      <span class="doc-badge">Project Schedule 설정</span>
+      <span class="phase-tag-chip" id="topPhaseChip">PO ~ SAT</span>
+      <span class="date-pill-chip" id="topUpdatedChip">저장일시: -</span>
     </div>
 
-    <div class="toolbar-actions">
-      <button type="button" class="btn btn-primary" id="btnNewProjectModal">+ 새 프로젝트</button>
-      <button type="button" class="btn btn-success" id="btnSaveCurrentProject">저장</button>
-      <button type="button" class="btn" id="btnManageProjectsModal">프로젝트 관리</button>
-      <div class="view-toggle" title="타임라인 축척 전환">
-        <button type="button" id="btnViewDay" class="active">일별 보기</button>
-        <button type="button" id="btnViewWeek">주별 보기</button>
+    <div class="topbar-right">
+      <button type="button" class="btn btn-primary" id="btnOpenNewProj">+ 새 프로젝트</button>
+      <button type="button" class="btn btn-save" id="btnQuickSave">저장</button>
+      <button type="button" class="btn" id="btnOpenManageProj">프로젝트 관리</button>
+      <div class="seg-group" title="타임라인 표시 단위">
+        <button type="button" class="seg-btn active" id="btnScaleDay">일별</button>
+        <button type="button" class="seg-btn" id="btnScaleWeek">주별</button>
       </div>
-      <button type="button" class="btn" id="btnScrollToday">오늘 위치</button>
-      <button type="button" class="btn" id="btnCopyTSV">엑셀용 복사</button>
-      <button type="button" class="btn" id="btnPrint">인쇄 / PDF</button>
+      <button type="button" class="btn" id="btnGoToday">오늘 위치</button>
+      <button type="button" class="btn" id="btnCopyExcel">엑셀 복사</button>
+      <button type="button" class="btn" id="btnPrintDoc">인쇄 / PDF</button>
     </div>
   </header>
 
-  <!-- 메인 작업 공간 -->
   <div class="workspace">
-    <!-- 왼쪽 사이드바: 일정 입력 및 정리 -->
+    <!-- 좌측 다크 사이드바 -->
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <div>
-          <h2>공정별 상세 일정 입력</h2>
-          <div class="sidebar-sub">날짜를 변경하면 우측 일정표에 즉시 반영됩니다.</div>
+      <div class="sb-top-header">
+        <div class="sb-title-wrap">
+          <span>프로젝트 일정 설정</span>
+          <span class="sb-count-pill" id="sbTaskCountBadge">0건 등록</span>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="btnAddTask">+ 항목 추가</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddScheduleItem">+ 항목 추가</button>
       </div>
 
+      <!-- 프로젝트 기본 정보 입력 -->
+      <div class="sb-section">
+        <div class="sb-label-row">
+          <span>프로젝트 코드(WBS) &amp; 고객사</span>
+          <span id="sbActiveProjCode" style="color:#60a5fa; font-weight:700;">-</span>
+        </div>
+        <div class="sb-grid-2">
+          <input type="text" id="sbWbsInput" class="sb-input" placeholder="WBS 코드" title="프로젝트 코드 / WBS" />
+          <input type="text" id="sbCustomerInput" class="sb-input" placeholder="고객사명" title="고객사명" />
+        </div>
+        <div class="sb-label-row" style="margin-top:2px;">
+          <span>프로젝트명</span>
+        </div>
+        <input type="text" id="sbProjNameInput" class="sb-input" placeholder="프로젝트명 입력" title="프로젝트명" />
+
+        <div class="sb-quick-btns" style="margin-top:2px;">
+          <button type="button" class="sb-dark-btn accent-blue" id="sbBtnNewProj">+ 새 프로젝트</button>
+          <button type="button" class="sb-dark-btn accent-teal" id="sbBtnSaveProj">현재 저장</button>
+          <button type="button" class="sb-dark-btn" id="sbBtnShift7">+7일 순연</button>
+        </div>
+
+        <div class="sb-filter-row" id="sbPhaseFilterRow" style="margin-top:2px;">
+          <button type="button" class="sb-filter-btn active" data-phase-filter="ALL">전체</button>
+          <button type="button" class="sb-filter-btn" data-phase-filter="PO">발주/설계</button>
+          <button type="button" class="sb-filter-btn" data-phase-filter="MFG">제작/FAT</button>
+          <button type="button" class="sb-filter-btn" data-phase-filter="SAT">납품/시운전</button>
+        </div>
+      </div>
+
+      <div class="sb-list-toolbar">
+        <span>공정 항목 (▲/▼ 순서이동 · ✕ 삭제)</span>
+        <span id="sbFilterHint">전체 표시</span>
+      </div>
+
+      <!-- 공정 항목 목록 -->
       <div class="task-list-container" id="taskListContainer"></div>
 
-      <div class="sidebar-footer">
-        <span style="font-size:11px; color:var(--text-sub);" id="saveStatusLabel">로컬 자동 저장 활성화됨</span>
-        <button type="button" class="btn btn-sm" id="btnShift7Days">전체 일정 +7일 순연</button>
+      <!-- 사이드바 하단 백업/관리 버튼 -->
+      <div class="sb-footer">
+        <button type="button" class="sb-dark-btn" id="sbBtnManageModal">프로젝트 관리</button>
+        <button type="button" class="sb-dark-btn" id="sbBtnExportJson">JSON 백업</button>
+        <button type="button" class="sb-dark-btn" id="sbBtnImportJson">JSON 복원</button>
       </div>
     </aside>
 
-    <!-- 크기 조절 핸들 -->
+    <!-- 리사이저 -->
     <div class="resizer" id="resizer"></div>
 
-    <!-- 오른쪽 메인 화면: 상세 일정표 & 간트 차트 -->
-    <main class="main-schedule">
-      <div class="summary-bar">
-        <div class="kpi-group">
-          <div class="kpi-item">
-            <span class="kpi-label">전체 프로젝트 기간</span>
-            <span class="kpi-value" id="kpiRange">-</span>
+    <!-- 우측 메인 일정표 영역 -->
+    <main class="main-area">
+      <!-- 상단 메타 요약 스트립 -->
+      <section class="info-strip">
+        <div class="info-items">
+          <div class="info-pair">
+            <span class="k">Project Code</span>
+            <span class="v" id="stripWbs">-</span>
           </div>
-          <div class="kpi-item">
-            <span class="kpi-label">총 소요 일수</span>
-            <span class="kpi-value" id="kpiTotalDays">-</span>
+          <span class="info-divider"></span>
+          <div class="info-pair">
+            <span class="k">Project Name</span>
+            <span class="v" id="stripProjName">-</span>
           </div>
-          <div class="kpi-item">
-            <span class="kpi-label">전체 평균 진행률</span>
-            <span class="kpi-value" id="kpiAvgProgress" style="color:var(--primary);">0%</span>
+          <span class="info-divider"></span>
+          <div class="info-pair">
+            <span class="k">Customer</span>
+            <span class="v" id="stripCustomer">-</span>
           </div>
         </div>
+        <div class="info-items">
+          <div class="info-pair">
+            <span class="k">Timeline</span>
+            <span class="v" id="stripPeriod">-</span>
+          </div>
+        </div>
+      </section>
 
-        <div class="legend" id="phaseLegend"></div>
-      </div>
+      <!-- 상단 4분할 KPI 카드 -->
+      <section class="kpi-grid">
+        <div class="kpi-card c-blue">
+          <span class="kpi-title">전체 일정 기간</span>
+          <span class="kpi-main-val blue" id="kpiDateSpan">-</span>
+          <span class="kpi-sub-val" id="kpiSpanSub">발주 착수 ~ 최종 시운전</span>
+        </div>
+        <div class="kpi-card c-red">
+          <span class="kpi-title">총 소요 일수</span>
+          <span class="kpi-main-val" id="kpiTotalDays">-</span>
+          <span class="kpi-sub-val" id="kpiItemCountSub">등록 공정 0건</span>
+        </div>
+        <div class="kpi-card c-teal">
+          <span class="kpi-title">전체 평균 진행률</span>
+          <span class="kpi-main-val teal" id="kpiAvgPct">0%</span>
+          <span class="kpi-sub-val" id="kpiCompletedSub">완료 항목 0건</span>
+        </div>
+        <div class="kpi-card c-navy">
+          <span class="kpi-title">주요 마일스톤(단일일)</span>
+          <span class="kpi-main-val" id="kpiMilestoneCount">0개</span>
+          <span class="kpi-sub-val" id="kpiNextMilestone">다음 마일스톤: -</span>
+        </div>
+      </section>
 
-      <div class="gantt-wrapper" id="ganttWrapper">
-        <table class="gantt-table" id="ganttTable">
-          <thead id="ganttHead"></thead>
-          <tbody id="ganttBody"></tbody>
-        </table>
-      </div>
+      <!-- 간트 차트 & 상세 일정표 -->
+      <section class="schedule-card">
+        <div class="schedule-card-head">
+          <span style="font-weight:700; font-size:12.5px; color:#162238;">상세 공정 간트 스케줄 (발주 ~ 시운전)</span>
+          <div class="legend-bar" id="legendBar"></div>
+        </div>
+
+        <div class="gantt-scroll" id="ganttScroll">
+          <table class="gantt-table" id="ganttTable">
+            <thead id="ganttThead"></thead>
+            <tbody id="ganttTbody"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
   </div>
 
-  <!-- 모달 1: 새 프로젝트 만들기 -->
-  <div class="modal-backdrop" id="newProjectModal" aria-hidden="true">
-    <div class="modal-dialog sm">
-      <div class="modal-header">
-        <h3>새 프로젝트 일정 생성</h3>
-        <button type="button" class="modal-close" data-close-modal="newProjectModal">✕</button>
+  <!-- 모달 1: 새 프로젝트 생성 -->
+  <div class="modal-backdrop" id="newProjModal" aria-hidden="true">
+    <div class="modal-panel sm">
+      <div class="modal-head">
+        <h3>새 프로젝트 일정 만들기</h3>
+        <button type="button" class="modal-x" data-close-modal="newProjModal">✕</button>
       </div>
       <div class="modal-body">
-        <div class="form-row-2">
-          <div class="form-group">
-            <label for="newProjWbs">프로젝트 코드 / WBS</label>
-            <input type="text" id="newProjWbs" class="form-control" placeholder="예: PRJ-2026-02" />
+        <div class="field-grid-2">
+          <div class="field-col">
+            <label for="mNewWbs">프로젝트 코드 / WBS</label>
+            <input type="text" id="mNewWbs" class="field-input" placeholder="예: PRJ-2026-03" />
           </div>
-          <div class="form-group">
-            <label for="newProjCustomer">고객사명</label>
-            <input type="text" id="newProjCustomer" class="form-control" placeholder="예: (주)대한중공업" />
+          <div class="field-col">
+            <label for="mNewCustomer">고객사명</label>
+            <input type="text" id="mNewCustomer" class="field-input" placeholder="예: (주)현대제철" />
           </div>
         </div>
-        <div class="form-group">
-          <label for="newProjName">프로젝트명</label>
-          <input type="text" id="newProjName" class="form-control" placeholder="예: 3호기 인버터 설비 교체 및 시운전" />
+        <div class="field-col">
+          <label for="mNewName">프로젝트명</label>
+          <input type="text" id="mNewName" class="field-input" placeholder="예: 고압 인버터 패널 교체 및 시운전" />
         </div>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label for="newProjStartDate">발주(착수) 기준일</label>
-            <input type="date" id="newProjStartDate" class="form-control" />
+        <div class="field-grid-2">
+          <div class="field-col">
+            <label for="mNewStart">발주(착수) 기준일</label>
+            <input type="date" id="mNewStart" class="field-input" />
           </div>
-          <div class="form-group">
-            <label for="newProjTemplate">초기 공정 템플릿</label>
-            <select id="newProjTemplate" class="form-control">
-              <option value="standard">발주 ~ 시운전 표준 공정 (11개 항목)</option>
-              <option value="blank">빈 공정으로 시작 (1개 기본 항목)</option>
+          <div class="field-col">
+            <label for="mNewTemplate">초기 공정 구성</label>
+            <select id="mNewTemplate" class="field-input">
+              <option value="standard">발주 ~ 시운전 표준 공정 (11개)</option>
+              <option value="blank">빈 공정 시작 (1개 기본 항목)</option>
             </select>
           </div>
         </div>
       </div>
-      <div class="modal-footer">
-        <span style="font-size:11.5px; color:var(--text-sub);">새 프로젝트가 목록에 추가되고 전환됩니다.</span>
-        <div class="modal-footer-right">
-          <button type="button" class="btn" data-close-modal="newProjectModal">취소</button>
-          <button type="button" class="btn btn-primary" id="btnConfirmNewProject">생성하기</button>
+      <div class="modal-foot">
+        <span style="font-size:11px; color:var(--text-sub);">생성 즉시 해당 프로젝트 화면으로 전환됩니다.</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-sm" data-close-modal="newProjModal">취소</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnCreateNewProjConfirm">프로젝트 생성</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 모달 2: 프로젝트 저장 및 관리 -->
-  <div class="modal-backdrop" id="manageProjectsModal" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-header">
+  <div class="modal-backdrop" id="manageProjModal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-head">
         <h3>프로젝트 저장 및 관리</h3>
-        <button type="button" class="modal-close" data-close-modal="manageProjectsModal">✕</button>
+        <button type="button" class="modal-x" data-close-modal="manageProjModal">✕</button>
       </div>
       <div class="modal-body">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span style="font-size:12px; color:var(--text-sub);" id="projectCountLabel">총 0개 프로젝트</span>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:12px; font-weight:700; color:var(--text-sub);" id="modalProjCountText">총 0개 프로젝트</span>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-sm btn-success" id="btnModalSaveCurrent">현재 프로젝트 저장</button>
-            <button type="button" class="btn btn-sm" id="btnExportAllJSON">전체 JSON 백업</button>
-            <button type="button" class="btn btn-sm" id="btnImportJSONTrigger">JSON 불러오기</button>
-            <input type="file" id="jsonFileInput" accept=".json" style="display:none" />
+            <button type="button" class="btn btn-save btn-sm" id="btnModalSaveNow">현재 프로젝트 저장</button>
+            <button type="button" class="btn btn-sm" id="btnModalExportAll">전체 JSON 내보내기</button>
+            <button type="button" class="btn btn-sm" id="btnModalImportTrigger">JSON 불러오기</button>
+            <input type="file" id="jsonUploadInput" accept=".json" style="display:none;" />
           </div>
         </div>
-
-        <div class="project-cards" id="projectListModalContainer"></div>
+        <div class="proj-list" id="modalProjList"></div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-danger btn-sm" id="btnResetAllSample">기본 샘플 데이터로 초기화</button>
-        <div class="modal-footer-right">
-          <button type="button" class="btn" data-close-modal="manageProjectsModal">닫기</button>
-        </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-danger btn-sm" id="btnModalResetSample">샘플 데이터 초기화</button>
+        <button type="button" class="btn btn-sm" data-close-modal="manageProjModal">닫기</button>
       </div>
     </div>
   </div>
@@ -1064,17 +1363,16 @@
 
   <script>
     const PHASES = {
-      PO:  { label: '발주/착수', color: '#3b82f6' },
-      ENG: { label: '설계',      color: '#8b5cf6' },
-      MFG: { label: '제작/조달', color: '#f59e0b' },
-      FAT: { label: '공장시험',  color: '#10b981' },
-      DEL: { label: '납품/설치', color: '#06b6d4' },
-      SAT: { label: '시운전',    color: '#ec4899' }
+      PO:  { label: '발주/착수', color: '#2563eb' },
+      ENG: { label: '설계',      color: '#7c3aed' },
+      MFG: { label: '제작/조달', color: '#d97706' },
+      FAT: { label: '공장시험',  color: '#059669' },
+      DEL: { label: '납품/설치', color: '#0891b2' },
+      SAT: { label: '시운전',    color: '#db2777' }
     };
 
-    const STORAGE_KEY = 'prj_schedule_multi_v2';
+    const STORAGE_KEY = 'prj_schedule_slate_v3';
 
-    // 날짜 유틸리티
     function parseDate(str) {
       if (!str) return new Date();
       const [y, m, d] = str.split('-').map(Number);
@@ -1101,9 +1399,9 @@
     }
 
     function diffDays(d1, d2) {
-      const utc1 = Date.UTC(d1.getFullYear(), d1.getMonth(), d1.getDate());
-      const utc2 = Date.UTC(d2.getFullYear(), d2.getMonth(), d2.getDate());
-      return Math.floor((utc2 - utc1) / (1000 * 60 * 60 * 24));
+      const u1 = Date.UTC(d1.getFullYear(), d1.getMonth(), d1.getDate());
+      const u2 = Date.UTC(d2.getFullYear(), d2.getMonth(), d2.getDate());
+      return Math.floor((u2 - u1) / (1000 * 60 * 60 * 24));
     }
 
     function escapeHtml(str) {
@@ -1118,17 +1416,21 @@
       return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
     }
 
-    // 기준일로부터 표준 발주~시운전 일정 생성
-    function buildStandardTasks(baseDateStr) {
-      const base = parseDate(baseDateStr || '2026-12-10');
-      const d = (offset) => formatDate(addDays(base, offset));
+    function nowStamp() {
+      const dt = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      return `${dt.getFullYear()}-${p(dt.getMonth() + 1)}-${p(dt.getDate())} ${p(dt.getHours())}:${p(dt.getMinutes())}`;
+    }
 
+    function buildStandardTasks(baseStr) {
+      const base = parseDate(baseStr || '2026-12-10');
+      const d = (offset) => formatDate(addDays(base, offset));
       return [
         { id: uid('t'), phase: 'PO',  name: '고객 발주 접수 (PO Receipt)', type: 'milestone', start: d(0),  end: d(0),  progress: 100 },
         { id: uid('t'), phase: 'PO',  name: 'Kick-off 미팅 및 사양 확정',  type: 'range',     start: d(1),  end: d(5),  progress: 100 },
-        { id: uid('t'), phase: 'ENG', name: '기본 및 상세 회로 설계',       type: 'range',     start: d(6),  end: d(16), progress: 50 },
+        { id: uid('t'), phase: 'ENG', name: '기본 및 상세 회로 설계',       type: 'range',     start: d(6),  end: d(16), progress: 60 },
         { id: uid('t'), phase: 'ENG', name: '도면 승인 (Customer Approval)', type: 'milestone', start: d(19), end: d(19), progress: 0 },
-        { id: uid('t'), phase: 'MFG', name: '주요 자재 및 드라이브 발주/입고', type: 'range',  start: d(12), end: d(29), progress: 20 },
+        { id: uid('t'), phase: 'MFG', name: '주요 자재 및 드라이브 발주/입고', type: 'range',  start: d(12), end: d(29), progress: 25 },
         { id: uid('t'), phase: 'MFG', name: '제어반 판넬 제작 및 배선',    type: 'range',     start: d(26), end: d(40), progress: 0 },
         { id: uid('t'), phase: 'FAT', name: '공장 검수 시험 (FAT)',        type: 'range',     start: d(41), end: d(43), progress: 0 },
         { id: uid('t'), phase: 'DEL', name: '포장 및 현장 납품 (Delivery)', type: 'milestone', start: d(46), end: d(46), progress: 0 },
@@ -1139,27 +1441,28 @@
     }
 
     function createDefaultStore() {
-      const p1Id = 'proj_default_1';
-      const p2Id = 'proj_default_2';
+      const p1 = 'proj_1';
+      const p2 = 'proj_2';
       return {
-        activeProjectId: p1Id,
+        activeProjectId: p1,
         scale: 'day',
+        phaseFilter: 'ALL',
         projects: [
           {
-            id: p1Id,
+            id: p1,
             wbs: 'PRJ-2026-01',
             name: '자동화 제어반 및 드라이브 시스템 구축',
             customer: '(주)한국산업플랜트',
-            updatedAt: '2026-12-10 13:00',
+            updatedAt: '2026-12-10 14:00',
             tasks: buildStandardTasks('2026-12-10')
           },
           {
-            id: p2Id,
+            id: p2,
             wbs: 'PRJ-2026-02',
             name: '압연 라인 PLC 업그레이드 및 시운전',
             customer: '포항스틸테크',
-            updatedAt: '2026-12-10 13:00',
-            tasks: buildStandardTasks('2026-12-15')
+            updatedAt: '2026-12-10 14:00',
+            tasks: buildStandardTasks('2026-12-16')
           }
         ]
       };
@@ -1176,6 +1479,7 @@
             if (!parsed.projects.some(p => p.id === parsed.activeProjectId)) {
               parsed.activeProjectId = parsed.projects[0].id;
             }
+            parsed.phaseFilter = parsed.phaseFilter || 'ALL';
             return parsed;
           }
         }
@@ -1183,23 +1487,13 @@
       return createDefaultStore();
     }
 
-    function nowStamp() {
-      const dt = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
-    }
-
-    function saveStore(updateTimestamp = false) {
-      if (updateTimestamp) {
-        const cur = getActiveProject();
-        if (cur) cur.updatedAt = nowStamp();
+    function saveStore(stamp = false) {
+      const cur = getActiveProject();
+      if (stamp && cur) {
+        cur.updatedAt = nowStamp();
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-      const label = document.getElementById('saveStatusLabel');
-      if (label) {
-        const cur = getActiveProject();
-        label.textContent = `저장됨 (${cur?.updatedAt || nowStamp()})`;
-      }
+      syncHeaderAndStrip();
     }
 
     function getActiveProject() {
@@ -1210,11 +1504,10 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 2300);
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    // 모달 제어
     function openModal(id) {
       const el = document.getElementById(id);
       if (el) {
@@ -1231,222 +1524,111 @@
       }
     }
 
-    // 새 프로젝트 모달 열기
-    function openNewProjectModal() {
-      const nextNum = String(store.projects.length + 1).padStart(2, '0');
-      document.getElementById('newProjWbs').value = `PRJ-2026-${nextNum}`;
-      document.getElementById('newProjName').value = '';
-      document.getElementById('newProjCustomer').value = '';
-      document.getElementById('newProjStartDate').value = formatDate(new Date());
-      document.getElementById('newProjTemplate').value = 'standard';
-      openModal('newProjectModal');
-      setTimeout(() => document.getElementById('newProjName').focus(), 50);
-    }
-
-    // 새 프로젝트 생성 실행
-    function confirmNewProject() {
-      const wbs = document.getElementById('newProjWbs').value.trim() || `PRJ-${store.projects.length + 1}`;
-      const name = document.getElementById('newProjName').value.trim() || `신규 프로젝트 ${store.projects.length + 1}`;
-      const customer = document.getElementById('newProjCustomer').value.trim() || '고객사 미지정';
-      const startDate = document.getElementById('newProjStartDate').value || formatDate(new Date());
-      const template = document.getElementById('newProjTemplate').value;
-
-      const tasks = template === 'blank'
-        ? [{ id: uid('t'), phase: 'PO', name: '착수 및 일정 수립', type: 'range', start: startDate, end: formatDate(addDays(parseDate(startDate), 5)), progress: 0 }]
-        : buildStandardTasks(startDate);
-
-      const newProj = {
-        id: uid('proj'),
-        wbs,
-        name,
-        customer,
-        updatedAt: nowStamp(),
-        tasks
-      };
-
-      store.projects.push(newProj);
-      store.activeProjectId = newProj.id;
-      saveStore(false);
-      closeModal('newProjectModal');
-      syncMetaInputs();
-      renderSidebar();
-      renderSchedule();
-      showToast(`'${name}' 프로젝트가 생성되었습니다.`);
-    }
-
-    // 프로젝트 관리 모달 렌더링
-    function openManageProjectsModal() {
-      renderProjectManageList();
-      openModal('manageProjectsModal');
-    }
-
-    function renderProjectManageList() {
-      const container = document.getElementById('projectListModalContainer');
-      const countLabel = document.getElementById('projectCountLabel');
-      countLabel.textContent = `총 ${store.projects.length}개 프로젝트`;
-
-      container.innerHTML = store.projects.map((proj) => {
-        const isCurrent = proj.id === store.activeProjectId;
-        const taskCount = Array.isArray(proj.tasks) ? proj.tasks.length : 0;
-        return `
-          <div class="project-item-card ${isCurrent ? 'active-project' : ''}">
-            <div class="project-item-main">
-              <div class="project-item-title-row">
-                <span class="project-wbs-tag">${escapeHtml(proj.wbs)}</span>
-                <span class="project-item-name" title="${escapeHtml(proj.name)}">${escapeHtml(proj.name)}</span>
-                ${isCurrent ? '<span class="current-badge">현재 작업 중</span>' : ''}
-              </div>
-              <div class="project-item-sub">
-                고객사: ${escapeHtml(proj.customer || '-')} · 공정 ${taskCount}건 · 최종저장: ${escapeHtml(proj.updatedAt || '-')}
-              </div>
-            </div>
-            <div class="project-item-actions">
-              ${!isCurrent ? `<button type="button" class="btn btn-sm btn-primary" data-proj-action="select" data-proj-id="${proj.id}">불러오기</button>` : ''}
-              <button type="button" class="btn btn-sm" data-proj-action="duplicate" data-proj-id="${proj.id}">복제</button>
-              <button type="button" class="btn btn-sm btn-danger" data-proj-action="delete" data-proj-id="${proj.id}">삭제</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function switchProject(projId) {
-      if (!store.projects.some(p => p.id === projId)) return;
-      store.activeProjectId = projId;
-      saveStore(false);
-      syncMetaInputs();
-      renderSidebar();
-      renderSchedule();
-      renderProjectManageList();
-      closeModal('manageProjectsModal');
+    function syncHeaderAndStrip() {
       const proj = getActiveProject();
-      showToast(`'${proj.name}' 일정으로 전환했습니다.`);
+      if (!proj) return;
+
+      document.getElementById('sbWbsInput').value = proj.wbs || '';
+      document.getElementById('sbCustomerInput').value = proj.customer || '';
+      document.getElementById('sbProjNameInput').value = proj.name || '';
+      document.getElementById('sbActiveProjCode').textContent = proj.wbs || '-';
+      document.getElementById('sbTaskCountBadge').textContent = `${(proj.tasks || []).length}건 등록`;
+
+      document.getElementById('stripWbs').textContent = proj.wbs || '-';
+      document.getElementById('stripProjName').textContent = proj.name || '-';
+      document.getElementById('stripCustomer').textContent = proj.customer || '-';
+      document.getElementById('topUpdatedChip').textContent = `저장일시: ${proj.updatedAt || '-'}`;
     }
 
-    function duplicateProject(projId) {
-      const src = store.projects.find(p => p.id === projId);
-      if (!src) return;
-      const clonedTasks = (src.tasks || []).map(t => ({ ...t, id: uid('t') }));
-      const copyProj = {
-        id: uid('proj'),
-        wbs: src.wbs,
-        name: `${src.name} (사본)`,
-        customer: src.customer,
-        updatedAt: nowStamp(),
-        tasks: clonedTasks
-      };
-      store.projects.push(copyProj);
-      store.activeProjectId = copyProj.id;
-      saveStore(false);
-      syncMetaInputs();
-      renderSidebar();
-      renderSchedule();
-      renderProjectManageList();
-      showToast('프로젝트가 복제되었습니다.');
-    }
-
-    function deleteProject(projId) {
-      if (store.projects.length <= 1) {
-        showToast('최소 1개 이상의 프로젝트는 남아 있어야 합니다.');
-        return;
-      }
-      const target = store.projects.find(p => p.id === projId);
-      if (!target) return;
-      if (!confirm(`'${target.name}' 프로젝트를 삭제하시겠습니까?`)) return;
-
-      store.projects = store.projects.filter(p => p.id !== projId);
-      if (store.activeProjectId === projId) {
-        store.activeProjectId = store.projects[0].id;
-      }
-      saveStore(false);
-      syncMetaInputs();
-      renderSidebar();
-      renderSchedule();
-      renderProjectManageList();
-      showToast('프로젝트가 삭제되었습니다.');
-    }
-
-    function syncMetaInputs() {
-      const proj = getActiveProject();
-      document.getElementById('metaWbs').value = proj.wbs || '';
-      document.getElementById('metaProject').value = proj.name || '';
-      document.getElementById('metaCustomer').value = proj.customer || '';
-      document.getElementById('saveStatusLabel').textContent = `저장됨 (${proj.updatedAt || nowStamp()})`;
-    }
-
-    // 범례
     function renderLegend() {
-      const container = document.getElementById('phaseLegend');
-      container.innerHTML = Object.entries(PHASES).map(([key, val]) => `
+      const el = document.getElementById('legendBar');
+      el.innerHTML = Object.entries(PHASES).map(([, v]) => `
         <span class="legend-item">
-          <span class="legend-dot" style="background:${val.color}"></span>
-          ${val.label}
+          <span class="legend-swatch" style="background:${v.color};"></span>
+          ${v.label}
         </span>
       `).join('') + `
-        <span class="legend-item" style="margin-left:6px;">
-          <span style="display:inline-block;width:8px;height:8px;background:#475569;transform:rotate(45deg);margin-right:2px;"></span>
+        <span class="legend-item" style="margin-left:4px;">
+          <span style="display:inline-block;width:8px;height:8px;background:#162238;transform:rotate(45deg);margin-right:2px;"></span>
           단일 일자(마일스톤)
         </span>
       `;
     }
 
-    function setScale(scale) {
-      store.scale = scale;
+    function setScale(mode) {
+      store.scale = mode;
       saveStore(false);
-      updateScaleButtons();
+      document.getElementById('btnScaleDay').classList.toggle('active', mode === 'day');
+      document.getElementById('btnScaleWeek').classList.toggle('active', mode === 'week');
       renderSchedule();
     }
 
-    function updateScaleButtons() {
-      document.getElementById('btnViewDay').classList.toggle('active', store.scale === 'day');
-      document.getElementById('btnViewWeek').classList.toggle('active', store.scale === 'week');
+    function matchesPhaseFilter(phase) {
+      const f = store.phaseFilter || 'ALL';
+      if (f === 'ALL') return true;
+      if (f === 'PO') return phase === 'PO' || phase === 'ENG';
+      if (f === 'MFG') return phase === 'MFG' || phase === 'FAT';
+      if (f === 'SAT') return phase === 'DEL' || phase === 'SAT';
+      return true;
     }
 
-    // 왼쪽 사이드바 렌더링
+    function setPhaseFilter(filterKey) {
+      store.phaseFilter = filterKey;
+      saveStore(false);
+      document.querySelectorAll('#sbPhaseFilterRow .sb-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.phaseFilter === filterKey);
+      });
+      const labelMap = {
+        ALL: '전체 표시',
+        PO: '발주/설계 필터',
+        MFG: '제작/FAT 필터',
+        SAT: '납품/시운전 필터'
+      };
+      document.getElementById('sbFilterHint').textContent = labelMap[filterKey] || '전체 표시';
+      renderSidebar();
+      renderSchedule();
+    }
+
     function renderSidebar() {
       const proj = getActiveProject();
-      const tasks = proj.tasks || [];
+      const allTasks = proj.tasks || [];
       const container = document.getElementById('taskListContainer');
 
-      container.innerHTML = tasks.map((task, index) => {
+      const filteredEntries = allTasks
+        .map((task, realIndex) => ({ task, realIndex }))
+        .filter(({ task }) => matchesPhaseFilter(task.phase));
+
+      container.innerHTML = filteredEntries.map(({ task, realIndex }) => {
         const isMilestone = task.type === 'milestone';
         const phaseInfo = PHASES[task.phase] || PHASES.PO;
-        const isFirst = index === 0;
-        const isLast = index === tasks.length - 1;
+        const isFirst = realIndex === 0;
+        const isLast = realIndex === allTasks.length - 1;
 
-        const phaseOptions = Object.entries(PHASES).map(([k, v]) =>
+        const phaseOpts = Object.entries(PHASES).map(([k, v]) =>
           `<option value="${k}" ${task.phase === k ? 'selected' : ''}>${v.label}</option>`
         ).join('');
 
         return `
-          <div class="task-card ${isMilestone ? 'is-milestone' : ''}" data-task-id="${task.id}" style="border-left: 4px solid ${phaseInfo.color};">
-            <div class="task-row-top">
-              <select class="phase-select" data-field="phase" title="공정 단계">
-                ${phaseOptions}
+          <div class="task-card ${isMilestone ? 'is-milestone' : ''}" data-task-id="${task.id}" style="border-left:3px solid ${phaseInfo.color};">
+            <div class="task-card-top">
+              <select class="card-phase-select" data-field="phase" title="공정 단계">
+                ${phaseOpts}
               </select>
-              <input type="text" class="task-name-input" data-field="name" value="${escapeHtml(task.name)}"
-                placeholder="작업 항목명 입력" />
-              <button type="button" class="icon-btn" data-action="move-up" ${isFirst ? 'disabled' : ''} title="위로 이동">▲</button>
-              <button type="button" class="icon-btn" data-action="move-down" ${isLast ? 'disabled' : ''} title="아래로 이동">▼</button>
-              <button type="button" class="icon-btn del" data-action="delete" title="항목 삭제">✕</button>
+              <input type="text" class="card-name-input" data-field="name" value="${escapeHtml(task.name)}" placeholder="공정명 입력" />
+              <button type="button" class="sb-icon-btn" data-action="move-up" ${isFirst ? 'disabled' : ''} title="위로 이동">▲</button>
+              <button type="button" class="sb-icon-btn" data-action="move-down" ${isLast ? 'disabled' : ''} title="아래로 이동">▼</button>
+              <button type="button" class="sb-icon-btn del" data-action="delete" title="항목 삭제">✕</button>
             </div>
-            <div class="task-row-dates">
-              <select class="type-select" data-field="type" title="일정 유형">
-                <option value="range" ${!isMilestone ? 'selected' : ''}>기간 설정</option>
-                <option value="milestone" ${isMilestone ? 'selected' : ''}>단일 일자</option>
+            <div class="task-card-bottom">
+              <select class="card-type-select" data-field="type" title="일정 유형">
+                <option value="range" ${!isMilestone ? 'selected' : ''}>기간</option>
+                <option value="milestone" ${isMilestone ? 'selected' : ''}>단일일</option>
               </select>
-              <div class="date-field">
-                <input type="date" class="date-input" data-field="start" value="${task.start}"
-                  title="${isMilestone ? '예상 일자' : '예상 시작일'}" />
-              </div>
-              <div class="date-field">
-                <input type="date" class="date-input" data-field="end" value="${isMilestone ? task.start : task.end}"
-                  ${isMilestone ? 'disabled' : ''}
-                  title="예상 종료일" />
-              </div>
-              <div class="prog-wrap" title="진행률 (%)">
-                <input type="number" class="prog-input" data-field="progress" min="0" max="100" value="${task.progress}" />
-                <span class="prog-unit">%</span>
+              <input type="date" class="card-date-input" data-field="start" value="${task.start}" title="${isMilestone ? '예상 일자' : '예상 시작일'}" />
+              <input type="date" class="card-date-input" data-field="end" value="${isMilestone ? task.start : task.end}" ${isMilestone ? 'disabled' : ''} title="예상 종료일" />
+              <div class="card-prog-wrap" title="진행률 (%)">
+                <input type="number" class="card-prog-input" data-field="progress" min="0" max="100" value="${task.progress}" />
+                <span class="card-prog-unit">%</span>
               </div>
             </div>
           </div>
@@ -1454,7 +1636,6 @@
       }).join('');
     }
 
-    // 사이드바 이벤트 위임 (삭제, 위/아래 이동, 필드 수정)
     function initSidebarEvents() {
       const container = document.getElementById('taskListContainer');
 
@@ -1464,60 +1645,52 @@
 
         const card = btn.closest('.task-card');
         if (!card) return;
-        const taskId = card.dataset.taskId;
         const proj = getActiveProject();
-        const index = proj.tasks.findIndex(t => t.id === taskId);
-        if (index === -1) return;
+        const idx = proj.tasks.findIndex(t => t.id === card.dataset.taskId);
+        if (idx === -1) return;
 
         const action = btn.dataset.action;
 
-        if (action === 'move-up') {
-          if (index > 0) {
-            const temp = proj.tasks[index - 1];
-            proj.tasks[index - 1] = proj.tasks[index];
-            proj.tasks[index] = temp;
-            saveStore(true);
-            renderSidebar();
-            renderSchedule();
-          }
-        } else if (action === 'move-down') {
-          if (index < proj.tasks.length - 1) {
-            const temp = proj.tasks[index + 1];
-            proj.tasks[index + 1] = proj.tasks[index];
-            proj.tasks[index] = temp;
-            saveStore(true);
-            renderSidebar();
-            renderSchedule();
-          }
-        } else if (action === 'delete') {
-          if (proj.tasks.length <= 1) {
-            showToast('최소 1개 이상의 일정 항목이 필요합니다.');
-            return;
-          }
-          const removed = proj.tasks[index];
-          proj.tasks.splice(index, 1);
+        if (action === 'move-up' && idx > 0) {
+          const tmp = proj.tasks[idx - 1];
+          proj.tasks[idx - 1] = proj.tasks[idx];
+          proj.tasks[idx] = tmp;
           saveStore(true);
           renderSidebar();
           renderSchedule();
-          showToast(`'${removed.name || '항목'}'이(가) 삭제되었습니다.`);
+        } else if (action === 'move-down' && idx < proj.tasks.length - 1) {
+          const tmp = proj.tasks[idx + 1];
+          proj.tasks[idx + 1] = proj.tasks[idx];
+          proj.tasks[idx] = tmp;
+          saveStore(true);
+          renderSidebar();
+          renderSchedule();
+        } else if (action === 'delete') {
+          if (proj.tasks.length <= 1) {
+            showToast('최소 1개 이상의 공정 항목이 필요합니다.');
+            return;
+          }
+          const targetName = proj.tasks[idx].name || '항목';
+          proj.tasks.splice(idx, 1);
+          saveStore(true);
+          renderSidebar();
+          renderSchedule();
+          showToast(`'${targetName}' 항목을 삭제했습니다.`);
         }
       });
 
       container.addEventListener('input', (e) => {
         const target = e.target;
-        const field = target.dataset.field;
-        if (!field) return;
+        if (target.dataset.field !== 'name') return;
         const card = target.closest('.task-card');
         if (!card) return;
         const proj = getActiveProject();
         const task = proj.tasks.find(t => t.id === card.dataset.taskId);
         if (!task) return;
 
-        if (field === 'name') {
-          task.name = target.value;
-          saveStore(false);
-          renderSchedule();
-        }
+        task.name = target.value;
+        saveStore(false);
+        renderSchedule();
       });
 
       container.addEventListener('change', (e) => {
@@ -1537,9 +1710,7 @@
           renderSchedule();
         } else if (field === 'type') {
           task.type = target.value;
-          if (task.type === 'milestone') {
-            task.end = task.start;
-          }
+          if (task.type === 'milestone') task.end = task.start;
           saveStore(true);
           renderSidebar();
           renderSchedule();
@@ -1573,31 +1744,31 @@
       });
     }
 
-    function addTask() {
+    function addScheduleItem() {
       const proj = getActiveProject();
-      const lastTask = proj.tasks[proj.tasks.length - 1];
-      const baseDate = lastTask && lastTask.end ? parseDate(lastTask.end) : new Date();
-      const startStr = formatDate(addDays(baseDate, 1));
-      const endStr = formatDate(addDays(baseDate, 5));
+      const last = proj.tasks[proj.tasks.length - 1];
+      const base = last && last.end ? parseDate(last.end) : new Date();
+      const start = formatDate(addDays(base, 1));
+      const end = formatDate(addDays(base, 5));
 
       proj.tasks.push({
         id: uid('t'),
-        phase: lastTask ? lastTask.phase : 'PO',
+        phase: last ? last.phase : 'PO',
         name: '신규 공정 항목',
         type: 'range',
-        start: startStr,
-        end: endStr,
+        start,
+        end,
         progress: 0
       });
 
       saveStore(true);
       renderSidebar();
       renderSchedule();
-      const container = document.getElementById('taskListContainer');
-      container.scrollTop = container.scrollHeight;
+      const listEl = document.getElementById('taskListContainer');
+      listEl.scrollTop = listEl.scrollHeight;
     }
 
-    function autoShiftDates() {
+    function shiftAllDates7Days() {
       const proj = getActiveProject();
       proj.tasks.forEach(t => {
         if (t.start) t.start = formatDate(addDays(parseDate(t.start), 7));
@@ -1606,351 +1777,495 @@
       saveStore(true);
       renderSidebar();
       renderSchedule();
-      showToast('현재 프로젝트 일정이 7일씩 순연되었습니다.');
+      showToast('현재 프로젝트 일정이 +7일 순연되었습니다.');
     }
 
-    // 우측 메인 간트 차트 및 상세 일정표 렌더링
     function renderSchedule() {
       const proj = getActiveProject();
-      const tasks = proj.tasks || [];
-      const validTasks = tasks.filter(t => t.start && t.end);
-      if (validTasks.length === 0) return;
+      const allTasks = (proj.tasks || []).filter(t => t.start && t.end);
+      const visibleTasks = allTasks.filter(t => matchesPhaseFilter(t.phase));
+      const chartTasks = visibleTasks.length > 0 ? visibleTasks : allTasks;
+      if (chartTasks.length === 0) return;
 
-      let minDate = parseDate(validTasks[0].start);
-      let maxDate = parseDate(validTasks[0].end);
-      let sumProgress = 0;
+      let minD = parseDate(chartTasks[0].start);
+      let maxD = parseDate(chartTasks[0].end);
+      let sumPct = 0;
+      let doneCount = 0;
+      let milestoneCount = 0;
+      const todayStr = formatDate(new Date());
+      const todayDate = parseDate(todayStr);
 
-      validTasks.forEach(t => {
+      let nextMilestone = null;
+
+      allTasks.forEach(t => {
         const s = parseDate(t.start);
         const e = parseDate(t.end);
-        if (s < minDate) minDate = s;
-        if (e > maxDate) maxDate = e;
-        sumProgress += Number(t.progress || 0);
+        if (s < minD) minD = s;
+        if (e > maxD) maxD = e;
+        const p = Number(t.progress || 0);
+        sumPct += p;
+        if (p >= 100) doneCount++;
+        if (t.type === 'milestone') {
+          milestoneCount++;
+          if (s >= todayDate && (!nextMilestone || s < parseDate(nextMilestone.start))) {
+            nextMilestone = t;
+          }
+        }
       });
 
-      const totalSpanDays = diffDays(minDate, maxDate) + 1;
-      const avgProgress = Math.round(sumProgress / validTasks.length);
-      document.getElementById('kpiRange').textContent = `${formatDate(minDate)} ~ ${formatDate(maxDate)}`;
-      document.getElementById('kpiTotalDays').textContent = `${totalSpanDays}일`;
-      document.getElementById('kpiAvgProgress').textContent = `${avgProgress}%`;
+      const spanDays = diffDays(minD, maxD) + 1;
+      const avgPct = Math.round(sumPct / allTasks.length);
 
-      const chartStart = addDays(minDate, -3);
-      const chartEnd = addDays(maxDate, 5);
-      const todayStr = formatDate(new Date());
+      document.getElementById('stripPeriod').textContent = `${formatDate(minD)} ~ ${formatDate(maxD)} (${spanDays}d)`;
+      document.getElementById('kpiDateSpan').textContent = `${formatShortDate(formatDate(minD))} ~ ${formatShortDate(formatDate(maxD))}`;
+      document.getElementById('kpiSpanSub').textContent = `${formatDate(minD)} ~ ${formatDate(maxD)}`;
+      document.getElementById('kpiTotalDays').textContent = `${spanDays}일`;
+      document.getElementById('kpiItemCountSub').textContent = `전체 ${allTasks.length}건 · 표시 ${chartTasks.length}건`;
+      document.getElementById('kpiAvgPct').textContent = `${avgPct}%`;
+      document.getElementById('kpiCompletedSub').textContent = `완료 ${doneCount}건 / 전체 ${allTasks.length}건`;
+      document.getElementById('kpiMilestoneCount').textContent = `${milestoneCount}개`;
+      document.getElementById('kpiNextMilestone').textContent = nextMilestone
+        ? `다음: ${formatShortDate(nextMilestone.start)} ${nextMilestone.name}`
+        : '예정된 단일 마일스톤 없음';
+
+      const chartStart = addDays(minD, -3);
+      const chartEnd = addDays(maxD, 5);
 
       const slots = [];
       if (store.scale === 'day') {
         let cur = new Date(chartStart);
         while (cur <= chartEnd) {
           const dStr = formatDate(cur);
-          const dayOfWeek = cur.getDay();
+          const dow = cur.getDay();
           slots.push({
             start: new Date(cur),
             end: new Date(cur),
             monthLabel: `${cur.getFullYear()}.${String(cur.getMonth() + 1).padStart(2, '0')}`,
             subLabel: `${cur.getDate()}`,
-            isWeekend: dayOfWeek === 0 || dayOfWeek === 6,
+            isWknd: dow === 0 || dow === 6,
             isToday: dStr === todayStr
           });
           cur = addDays(cur, 1);
         }
       } else {
         let cur = new Date(chartStart);
-        const day = cur.getDay();
-        const diffToMon = day === 0 ? -6 : 1 - day;
-        cur = addDays(cur, diffToMon);
+        const dow = cur.getDay();
+        const diffMon = dow === 0 ? -6 : 1 - dow;
+        cur = addDays(cur, diffMon);
 
         while (cur <= chartEnd) {
-          const weekEnd = addDays(cur, 6);
-          const tDate = parseDate(todayStr);
+          const wEnd = addDays(cur, 6);
           slots.push({
             start: new Date(cur),
-            end: weekEnd,
+            end: wEnd,
             monthLabel: `${cur.getFullYear()}.${String(cur.getMonth() + 1).padStart(2, '0')}`,
             subLabel: `${cur.getMonth() + 1}/${cur.getDate()}~`,
-            isWeekend: false,
-            isToday: tDate >= cur && tDate <= weekEnd
+            isWknd: false,
+            isToday: todayDate >= cur && todayDate <= wEnd
           });
           cur = addDays(cur, 7);
         }
       }
 
-      const colWidth = store.scale === 'day' ? 30 : 56;
-      const totalTimelineWidth = slots.length * colWidth;
+      const colW = store.scale === 'day' ? 28 : 54;
+      const totalW = slots.length * colW;
 
       const monthGroups = [];
       slots.forEach(s => {
         const last = monthGroups[monthGroups.length - 1];
-        if (last && last.label === s.monthLabel) {
-          last.count++;
-        } else {
-          monthGroups.push({ label: s.monthLabel, count: 1 });
-        }
+        if (last && last.label === s.monthLabel) last.count++;
+        else monthGroups.push({ label: s.monthLabel, count: 1 });
       });
 
-      const thead = document.getElementById('ganttHead');
-      thead.innerHTML = `
+      document.getElementById('ganttThead').innerHTML = `
         <tr class="month-row">
-          <th class="sticky-col-1" rowspan="2" style="padding:0 10px; text-align:left;">단계 / 공정 항목</th>
-          <th class="sticky-col-2" rowspan="2">일정 (시작~종료)</th>
-          <th class="sticky-col-3" rowspan="2">소요</th>
+          <th class="sticky-c1" rowspan="2" style="padding:0 10px; text-align:left;">단계 / 공정 항목</th>
+          <th class="sticky-c2" rowspan="2">일정 (시작~종료)</th>
+          <th class="sticky-c3" rowspan="2">소요</th>
           ${monthGroups.map(m => `<th colspan="${m.count}">${m.label}</th>`).join('')}
         </tr>
         <tr class="day-row">
           ${slots.map(s => `
-            <th class="time-col ${store.scale === 'week' ? 'week-mode' : ''} ${s.isWeekend ? 'is-weekend' : ''} ${s.isToday ? 'is-today-header' : ''}">
+            <th class="time-th ${store.scale === 'week' ? 'week-mode' : ''} ${s.isWknd ? 'wknd' : ''} ${s.isToday ? 'today-col' : ''}">
               ${s.subLabel}
             </th>
           `).join('')}
         </tr>
       `;
 
-      const timelineStartMs = slots[0].start.getTime();
-      const timelineEndMs = addDays(slots[slots.length - 1].end, 1).getTime();
-      const totalMs = timelineEndMs - timelineStartMs;
+      const startMs = slots[0].start.getTime();
+      const endMs = addDays(slots[slots.length - 1].end, 1).getTime();
+      const spanMs = endMs - startMs;
 
-      const todayMs = parseDate(todayStr).getTime() + (12 * 3600 * 1000);
-      const showTodayLine = todayMs >= timelineStartMs && todayMs <= timelineEndMs;
-      const todayLeftPx = ((todayMs - timelineStartMs) / totalMs) * totalTimelineWidth;
+      const todayMidMs = todayDate.getTime() + (12 * 3600 * 1000);
+      const showToday = todayMidMs >= startMs && todayMidMs <= endMs;
+      const todayPx = ((todayMidMs - startMs) / spanMs) * totalW;
 
-      const tbody = document.getElementById('ganttBody');
-      tbody.innerHTML = tasks.map(task => {
-        const phaseInfo = PHASES[task.phase] || PHASES.PO;
-        const sDate = parseDate(task.start);
-        const eDate = parseDate(task.end);
-        const isMilestone = task.type === 'milestone';
-        const duration = isMilestone ? 1 : Math.max(1, diffDays(sDate, eDate) + 1);
+      document.getElementById('ganttTbody').innerHTML = chartTasks.map(task => {
+        const pInfo = PHASES[task.phase] || PHASES.PO;
+        const sD = parseDate(task.start);
+        const eD = parseDate(task.end);
+        const isMs = task.type === 'milestone';
+        const days = isMs ? 1 : Math.max(1, diffDays(sD, eD) + 1);
 
-        const dateText = isMilestone
+        const dateDisp = isMs
           ? `${formatShortDate(task.start)} (예상일)`
           : `${formatShortDate(task.start)} ~ ${formatShortDate(task.end)}`;
 
-        const barStartMs = sDate.getTime();
-        const barEndMs = addDays(eDate, 1).getTime();
-        const leftPx = Math.max(0, ((barStartMs - timelineStartMs) / totalMs) * totalTimelineWidth);
-        const widthPx = Math.max(8, ((barEndMs - barStartMs) / totalMs) * totalTimelineWidth);
+        const bStart = sD.getTime();
+        const bEnd = addDays(eD, 1).getTime();
+        const leftPx = Math.max(0, ((bStart - startMs) / spanMs) * totalW);
+        const widthPx = Math.max(8, ((bEnd - bStart) / spanMs) * totalW);
 
-        let barHtml = '';
-        if (isMilestone) {
-          const centerPx = leftPx + (colWidth / 2);
-          barHtml = `
-            <div class="gantt-milestone" style="left:${centerPx}px; background:${phaseInfo.color};" title="${escapeHtml(task.name)} (${task.start})"></div>
-            <span class="gantt-milestone-label" style="left:${centerPx}px;">${formatShortDate(task.start)} ${escapeHtml(task.name)}</span>
+        let visualHtml = '';
+        if (isMs) {
+          const cx = leftPx + (colW / 2);
+          visualHtml = `
+            <div class="gantt-diamond" style="left:${cx}px; background:${pInfo.color};" title="${escapeHtml(task.name)} (${task.start})"></div>
+            <span class="gantt-diamond-text" style="left:${cx}px;">${formatShortDate(task.start)} ${escapeHtml(task.name)}</span>
           `;
         } else {
-          barHtml = `
-            <div class="gantt-bar-wrap" style="left:${leftPx}px; width:${widthPx}px;" title="${escapeHtml(task.name)}: ${task.start} ~ ${task.end} (${task.progress}%)">
-              <div class="gantt-bar-bg" style="background:${phaseInfo.color};"></div>
-              <div class="gantt-bar-fill" style="width:${task.progress}%; background:${phaseInfo.color};"></div>
-              <span class="gantt-bar-label">${task.progress}%</span>
+          visualHtml = `
+            <div class="gantt-bar" style="left:${leftPx}px; width:${widthPx}px;" title="${escapeHtml(task.name)}: ${task.start} ~ ${task.end} (${task.progress}%)">
+              <div class="gantt-bar-track" style="background:${pInfo.color};"></div>
+              <div class="gantt-bar-done" style="width:${task.progress}%; background:${pInfo.color};"></div>
+              <span class="gantt-bar-pct">${task.progress}%</span>
             </div>
           `;
         }
 
-        const gridCellsHtml = slots.map(s =>
-          `<div class="grid-cell ${s.isWeekend ? 'weekend' : ''}" style="width:${colWidth}px;"></div>`
+        const gridHtml = slots.map(s =>
+          `<div class="grid-unit ${s.isWknd ? 'wknd' : ''}" style="width:${colW}px;"></div>`
         ).join('');
 
         return `
-          <tr>
-            <td class="sticky-col-1">
-              <div class="task-cell-info">
-                <span class="phase-pill" style="background:${phaseInfo.color};">${phaseInfo.label}</span>
-                <span class="task-cell-title" title="${escapeHtml(task.name)}">${escapeHtml(task.name)}</span>
+          <tr class="${isMs ? 'row-milestone-bg' : ''}">
+            <td class="sticky-c1">
+              <div class="c1-inner">
+                <span class="phase-badge" style="background:${pInfo.color};">${pInfo.label}</span>
+                <span class="c1-title" title="${escapeHtml(task.name)}">${escapeHtml(task.name)}</span>
               </div>
             </td>
-            <td class="sticky-col-2">
-              <div class="task-cell-dates">${dateText}</div>
+            <td class="sticky-c2">
+              <div class="c2-inner">${dateDisp}</div>
             </td>
-            <td class="sticky-col-3">
-              <span class="task-cell-days">${isMilestone ? 'M/S' : duration + '일'}</span>
+            <td class="sticky-c3">
+              <span class="c3-inner">${isMs ? 'M/S' : days + '일'}</span>
             </td>
-            <td colspan="${slots.length}" class="timeline-row-cell" style="width:${totalTimelineWidth}px;">
-              <div class="grid-bg">${gridCellsHtml}</div>
-              ${showTodayLine ? `<div class="today-marker" id="todayMarker" style="left:${todayLeftPx}px;"></div>` : ''}
-              ${barHtml}
+            <td colspan="${slots.length}" class="timeline-td" style="width:${totalW}px;">
+              <div class="grid-track">${gridHtml}</div>
+              ${showToday ? `<div class="today-line" id="todayLineEl" style="left:${todayPx}px;"></div>` : ''}
+              ${visualHtml}
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    function scrollToToday() {
-      const marker = document.getElementById('todayMarker');
-      const wrapper = document.getElementById('ganttWrapper');
-      if (marker && wrapper) {
-        const left = parseFloat(marker.style.left);
-        wrapper.scrollTo({ left: Math.max(0, left - 200), behavior: 'smooth' });
+    function goToToday() {
+      const line = document.getElementById('todayLineEl');
+      const scroller = document.getElementById('ganttScroll');
+      if (line && scroller) {
+        scroller.scrollTo({ left: Math.max(0, parseFloat(line.style.left) - 220), behavior: 'smooth' });
       } else {
-        showToast('현재 타임라인 범위에 오늘 날짜가 없습니다.');
+        showToast('현재 차트 범위 내에 오늘 날짜가 없습니다.');
       }
     }
 
-    function copyAsTSV() {
+    function copyExcelTsv() {
       const proj = getActiveProject();
-      const header = ['단계', '공정 항목', '유형', '예상 시작일', '예상 종료일', '소요일수', '진행률(%)'].join('\t');
+      const header = ['단계', '공정 항목', '유형', '시작일', '종료일', '소요일수', '진행률(%)'].join('\t');
       const rows = (proj.tasks || []).map(t => {
-        const phaseLabel = (PHASES[t.phase] || PHASES.PO).label;
-        const typeLabel = t.type === 'milestone' ? '단일 일자' : '기간';
+        const pLabel = (PHASES[t.phase] || PHASES.PO).label;
+        const tLabel = t.type === 'milestone' ? '단일일' : '기간';
         const days = t.type === 'milestone' ? 1 : diffDays(parseDate(t.start), parseDate(t.end)) + 1;
-        return [phaseLabel, t.name, typeLabel, t.start, t.end, days, t.progress].join('\t');
+        return [pLabel, t.name, tLabel, t.start, t.end, days, t.progress].join('\t');
       });
-      const text = [header, ...rows].join('\n');
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('일정표 데이터가 복사되었습니다. 엑셀에 Ctrl+V로 붙여넣으세요.');
+      navigator.clipboard.writeText([header, ...rows].join('\n')).then(() => {
+        showToast('엑셀 붙여넣기용 데이터(TSV)가 복사되었습니다.');
       });
     }
 
-    function exportAllJSON() {
+    // 새 프로젝트 모달
+    function openNewProjModal() {
+      const idx = String(store.projects.length + 1).padStart(2, '0');
+      document.getElementById('mNewWbs').value = `PRJ-2026-${idx}`;
+      document.getElementById('mNewCustomer').value = '';
+      document.getElementById('mNewName').value = '';
+      document.getElementById('mNewStart').value = formatDate(new Date());
+      document.getElementById('mNewTemplate').value = 'standard';
+      openModal('newProjModal');
+      setTimeout(() => document.getElementById('mNewName').focus(), 40);
+    }
+
+    function createNewProjConfirm() {
+      const wbs = document.getElementById('mNewWbs').value.trim() || `PRJ-${store.projects.length + 1}`;
+      const customer = document.getElementById('mNewCustomer').value.trim() || '고객사 미지정';
+      const name = document.getElementById('mNewName').value.trim() || `신규 프로젝트 ${store.projects.length + 1}`;
+      const start = document.getElementById('mNewStart').value || formatDate(new Date());
+      const tpl = document.getElementById('mNewTemplate').value;
+
+      const tasks = tpl === 'blank'
+        ? [{ id: uid('t'), phase: 'PO', name: '착수 및 일정 수립', type: 'range', start, end: formatDate(addDays(parseDate(start), 5)), progress: 0 }]
+        : buildStandardTasks(start);
+
+      const newProj = {
+        id: uid('proj'),
+        wbs,
+        customer,
+        name,
+        updatedAt: nowStamp(),
+        tasks
+      };
+
+      store.projects.push(newProj);
+      store.activeProjectId = newProj.id;
+      saveStore(false);
+      closeModal('newProjModal');
+      renderSidebar();
+      renderSchedule();
+      showToast(`'${name}' 프로젝트가 생성되었습니다.`);
+    }
+
+    // 프로젝트 관리 모달
+    function openManageProjModal() {
+      renderManageProjList();
+      openModal('manageProjModal');
+    }
+
+    function renderManageProjList() {
+      document.getElementById('modalProjCountText').textContent = `총 ${store.projects.length}개 프로젝트`;
+      document.getElementById('modalProjList').innerHTML = store.projects.map(p => {
+        const isCur = p.id === store.activeProjectId;
+        const cnt = (p.tasks || []).length;
+        return `
+          <div class="proj-row-card ${isCur ? 'is-current' : ''}">
+            <div class="proj-row-main">
+              <div class="proj-row-title">
+                <span class="proj-code-badge">${escapeHtml(p.wbs)}</span>
+                <span class="proj-row-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span>
+                ${isCur ? '<span class="proj-active-badge">작업 중</span>' : ''}
+              </div>
+              <div class="proj-row-meta">
+                고객사: ${escapeHtml(p.customer || '-')} · 공정 ${cnt}건 · 저장: ${escapeHtml(p.updatedAt || '-')}
+              </div>
+            </div>
+            <div class="proj-row-btns">
+              ${!isCur ? `<button type="button" class="btn btn-primary btn-sm" data-m-act="select" data-m-id="${p.id}">열기</button>` : ''}
+              <button type="button" class="btn btn-sm" data-m-act="copy" data-m-id="${p.id}">복제</button>
+              <button type="button" class="btn btn-danger btn-sm" data-m-act="del" data-m-id="${p.id}">삭제</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportAllJson() {
       const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `projects_schedule_${formatDate(new Date())}.json`;
+      a.download = `project_schedules_${formatDate(new Date())}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('전체 프로젝트 JSON 백업 파일이 다운로드되었습니다.');
+      showToast('전체 프로젝트 JSON 파일이 저장되었습니다.');
     }
 
-    function importJSON(event) {
-      const file = event.target.files[0];
+    function importJsonFile(e) {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = (ev) => {
         try {
-          const parsed = JSON.parse(e.target.result);
+          const parsed = JSON.parse(ev.target.result);
           if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
             store = parsed;
             if (!store.projects.some(p => p.id === store.activeProjectId)) {
               store.activeProjectId = store.projects[0].id;
             }
+            store.phaseFilter = store.phaseFilter || 'ALL';
             saveStore(false);
-            syncMetaInputs();
-            updateScaleButtons();
+            setScale(store.scale === 'week' ? 'week' : 'day');
+            setPhaseFilter(store.phaseFilter);
             renderSidebar();
             renderSchedule();
-            renderProjectManageList();
+            renderManageProjList();
             showToast('프로젝트 JSON 데이터를 불러왔습니다.');
           } else {
-            showToast('올바른 프로젝트 일정 JSON 형식이 아닙니다.');
+            showToast('유효한 프로젝트 일정 JSON 형식이 아닙니다.');
           }
-        } catch (err) {
-          showToast('파일을 읽는 중 오류가 발생했습니다.');
+        } catch (_) {
+          showToast('JSON 파일을 읽는 중 오류가 발생했습니다.');
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
+      e.target.value = '';
     }
 
-    function resetAllSample() {
-      if (!confirm('모든 프로젝트 데이터를 기본 샘플로 초기화하시겠습니까?')) return;
+    function resetSampleData() {
+      if (!confirm('모든 저장된 프로젝트를 기본 샘플 데이터로 초기화하시겠습니까?')) return;
       store = createDefaultStore();
       saveStore(false);
-      syncMetaInputs();
-      updateScaleButtons();
+      setScale('day');
+      setPhaseFilter('ALL');
       renderSidebar();
       renderSchedule();
-      renderProjectManageList();
+      renderManageProjList();
       showToast('기본 샘플 데이터로 초기화되었습니다.');
     }
 
     function initResizer() {
       const resizer = document.getElementById('resizer');
       const sidebar = document.getElementById('sidebar');
-      let isDragging = false;
+      let dragging = false;
 
       resizer.addEventListener('mousedown', () => {
-        isDragging = true;
+        dragging = true;
         resizer.classList.add('dragging');
         document.body.style.cursor = 'col-resize';
       });
 
       window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const newWidth = Math.min(680, Math.max(340, e.clientX));
-        sidebar.style.width = `${newWidth}px`;
+        if (!dragging) return;
+        sidebar.style.width = `${Math.min(660, Math.max(340, e.clientX))}px`;
       });
 
       window.addEventListener('mouseup', () => {
-        if (!isDragging) return;
-        isDragging = false;
+        if (!dragging) return;
+        dragging = false;
         resizer.classList.remove('dragging');
         document.body.style.cursor = '';
       });
     }
 
-    function bindGlobalEvents() {
-      // 메타 입력 실시간 반영 및 저장
-      ['metaWbs', 'metaProject', 'metaCustomer'].forEach(id => {
+    function bindEvents() {
+      ['sbWbsInput', 'sbCustomerInput', 'sbProjNameInput'].forEach(id => {
         document.getElementById(id).addEventListener('input', (e) => {
           const proj = getActiveProject();
-          if (id === 'metaWbs') proj.wbs = e.target.value;
-          if (id === 'metaProject') proj.name = e.target.value;
-          if (id === 'metaCustomer') proj.customer = e.target.value;
+          if (id === 'sbWbsInput') proj.wbs = e.target.value;
+          if (id === 'sbCustomerInput') proj.customer = e.target.value;
+          if (id === 'sbProjNameInput') proj.name = e.target.value;
           saveStore(false);
         });
       });
 
-      document.getElementById('btnNewProjectModal').addEventListener('click', openNewProjectModal);
-      document.getElementById('btnConfirmNewProject').addEventListener('click', confirmNewProject);
-      document.getElementById('btnSaveCurrentProject').addEventListener('click', () => {
+      document.getElementById('btnOpenNewProj').addEventListener('click', openNewProjModal);
+      document.getElementById('sbBtnNewProj').addEventListener('click', openNewProjModal);
+      document.getElementById('btnCreateNewProjConfirm').addEventListener('click', createNewProjConfirm);
+
+      document.getElementById('btnQuickSave').addEventListener('click', () => {
         saveStore(true);
         showToast('현재 프로젝트 일정이 저장되었습니다.');
       });
-      document.getElementById('btnModalSaveCurrent').addEventListener('click', () => {
+      document.getElementById('sbBtnSaveProj').addEventListener('click', () => {
         saveStore(true);
-        renderProjectManageList();
         showToast('현재 프로젝트 일정이 저장되었습니다.');
       });
-      document.getElementById('btnManageProjectsModal').addEventListener('click', openManageProjectsModal);
-
-      document.getElementById('btnViewDay').addEventListener('click', () => setScale('day'));
-      document.getElementById('btnViewWeek').addEventListener('click', () => setScale('week'));
-      document.getElementById('btnScrollToday').addEventListener('click', scrollToToday);
-      document.getElementById('btnCopyTSV').addEventListener('click', copyAsTSV);
-      document.getElementById('btnPrint').addEventListener('click', () => window.print());
-
-      document.getElementById('btnAddTask').addEventListener('click', addTask);
-      document.getElementById('btnShift7Days').addEventListener('click', autoShiftDates);
-
-      document.getElementById('btnExportAllJSON').addEventListener('click', exportAllJSON);
-      document.getElementById('btnImportJSONTrigger').addEventListener('click', () => {
-        document.getElementById('jsonFileInput').click();
+      document.getElementById('btnModalSaveNow').addEventListener('click', () => {
+        saveStore(true);
+        renderManageProjList();
+        showToast('현재 프로젝트 일정이 저장되었습니다.');
       });
-      document.getElementById('jsonFileInput').addEventListener('change', importJSON);
-      document.getElementById('btnResetAllSample').addEventListener('click', resetAllSample);
 
-      // 프로젝트 관리 모달 내 버튼 이벤트 위임
-      document.getElementById('projectListModalContainer').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-proj-action]');
+      document.getElementById('btnOpenManageProj').addEventListener('click', openManageProjModal);
+      document.getElementById('sbBtnManageModal').addEventListener('click', openManageProjModal);
+
+      document.getElementById('btnScaleDay').addEventListener('click', () => setScale('day'));
+      document.getElementById('btnScaleWeek').addEventListener('click', () => setScale('week'));
+      document.getElementById('btnGoToday').addEventListener('click', goToToday);
+      document.getElementById('btnCopyExcel').addEventListener('click', copyExcelTsv);
+      document.getElementById('btnPrintDoc').addEventListener('click', () => window.print());
+
+      document.getElementById('btnAddScheduleItem').addEventListener('click', addScheduleItem);
+      document.getElementById('sbBtnShift7').addEventListener('click', shiftAllDates7Days);
+
+      document.querySelectorAll('#sbPhaseFilterRow .sb-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => setPhaseFilter(btn.dataset.phaseFilter));
+      });
+
+      document.getElementById('sbBtnExportJson').addEventListener('click', exportAllJson);
+      document.getElementById('btnModalExportAll').addEventListener('click', exportAllJson);
+      document.getElementById('sbBtnImportJson').addEventListener('click', () => {
+        document.getElementById('jsonUploadInput').click();
+      });
+      document.getElementById('btnModalImportTrigger').addEventListener('click', () => {
+        document.getElementById('jsonUploadInput').click();
+      });
+      document.getElementById('jsonUploadInput').addEventListener('change', importJsonFile);
+      document.getElementById('btnModalResetSample').addEventListener('click', resetSampleData);
+
+      document.getElementById('modalProjList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-m-act]');
         if (!btn) return;
-        const projId = btn.dataset.projId;
-        const action = btn.dataset.projAction;
-        if (action === 'select') switchProject(projId);
-        else if (action === 'duplicate') duplicateProject(projId);
-        else if (action === 'delete') deleteProject(projId);
+        const pid = btn.dataset.mId;
+        const act = btn.dataset.mAct;
+
+        if (act === 'select') {
+          store.activeProjectId = pid;
+          saveStore(false);
+          renderSidebar();
+          renderSchedule();
+          renderManageProjList();
+          closeModal('manageProjModal');
+          showToast(`'${getActiveProject().name}' 프로젝트를 열었습니다.`);
+        } else if (act === 'copy') {
+          const src = store.projects.find(p => p.id === pid);
+          if (!src) return;
+          const copied = {
+            id: uid('proj'),
+            wbs: src.wbs,
+            customer: src.customer,
+            name: `${src.name} (복사본)`,
+            updatedAt: nowStamp(),
+            tasks: (src.tasks || []).map(t => ({ ...t, id: uid('t') }))
+          };
+          store.projects.push(copied);
+          store.activeProjectId = copied.id;
+          saveStore(false);
+          renderSidebar();
+          renderSchedule();
+          renderManageProjList();
+          showToast('프로젝트가 복제되었습니다.');
+        } else if (act === 'del') {
+          if (store.projects.length <= 1) {
+            showToast('최소 1개 이상의 프로젝트는 유지되어야 합니다.');
+            return;
+          }
+          const target = store.projects.find(p => p.id === pid);
+          if (!target) return;
+          if (!confirm(`'${target.name}' 프로젝트를 삭제하시겠습니까?`)) return;
+          store.projects = store.projects.filter(p => p.id !== pid);
+          if (store.activeProjectId === pid) {
+            store.activeProjectId = store.projects[0].id;
+          }
+          saveStore(false);
+          renderSidebar();
+          renderSchedule();
+          renderManageProjList();
+          showToast('프로젝트가 삭제되었습니다.');
+        }
       });
 
-      // 모달 닫기 및 배경 클릭 닫기
       document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
       });
-      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-        backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) closeModal(backdrop.id);
+      document.querySelectorAll('.modal-backdrop').forEach(bg => {
+        bg.addEventListener('click', (e) => {
+          if (e.target === bg) closeModal(bg.id);
         });
       });
     }
 
     function init() {
       renderLegend();
-      syncMetaInputs();
-      updateScaleButtons();
-      bindGlobalEvents();
+      bindEvents();
       initSidebarEvents();
+      initResizer();
+      setScale(store.scale === 'week' ? 'week' : 'day');
+      setPhaseFilter(store.phaseFilter || 'ALL');
+      syncHeaderAndStrip();
       renderSidebar();
       renderSchedule();
-      initResizer();
     }
 
     init();
