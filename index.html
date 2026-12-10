@@ -45,6 +45,49 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: #374151 #14171c;
+    }
+
+    *::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: #14171c;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 999px;
+      border: 2px solid #14171c;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: #4b5563;
+    }
+
+    *::-webkit-scrollbar-corner {
+      background: #14171c;
+    }
+
+    .gantt-scroll {
+      scrollbar-color: #94a3b8 #f1f5f9;
+    }
+
+    .gantt-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    .gantt-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+      border: 2px solid #f1f5f9;
+    }
+
+    .gantt-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
     }
 
     body {
@@ -229,6 +272,18 @@
       flex-shrink: 0;
       border-right: 1px solid var(--sb-border);
       z-index: 12;
+      transition: width 0.18s ease, min-width 0.18s ease;
+    }
+
+    .workspace.sidebar-hidden .sidebar {
+      width: 0 !important;
+      min-width: 0 !important;
+      border-right: none;
+      overflow: hidden;
+    }
+
+    .workspace.sidebar-hidden .resizer {
+      display: none;
     }
 
     .sb-top-header {
@@ -237,6 +292,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .sb-title-wrap {
@@ -246,6 +302,13 @@
       font-weight: 700;
       font-size: 15.5px;
       color: #f9fafb;
+      white-space: nowrap;
+    }
+
+    .sb-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .sb-count-pill {
@@ -310,6 +373,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.14s;
+      white-space: nowrap;
     }
 
     .sb-dark-btn:hover {
@@ -1156,6 +1220,7 @@
   <!-- 상단 타이틀 바 -->
   <header class="topbar">
     <div class="topbar-left">
+      <button type="button" class="btn" id="btnToggleSidebar" title="사이드바 숨기기/보이기">◀ 사이드바 숨기기</button>
       <span class="doc-badge">Project Schedule 설정</span>
       <span class="phase-tag-chip" id="topPhaseChip">PO ~ SAT</span>
       <span class="date-pill-chip" id="topUpdatedChip">저장일시: -</span>
@@ -1175,7 +1240,7 @@
     </div>
   </header>
 
-  <div class="workspace">
+  <div class="workspace" id="workspace">
     <!-- 좌측 다크 사이드바 -->
     <aside class="sidebar" id="sidebar">
       <div class="sb-top-header">
@@ -1183,7 +1248,10 @@
           <span>프로젝트 일정 설정</span>
           <span class="sb-count-pill" id="sbTaskCountBadge">0건 등록</span>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="btnAddScheduleItem">+ 항목 추가</button>
+        <div class="sb-header-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddScheduleItem">+ 항목 추가</button>
+          <button type="button" class="sb-icon-btn" id="sbBtnCollapse" title="사이드바 숨기기">◀</button>
+        </div>
       </div>
 
       <!-- 프로젝트 기본 정보 입력 -->
@@ -1387,7 +1455,7 @@
       SAT: { label: '시운전',    color: '#db2777' }
     };
 
-    const STORAGE_KEY = 'prj_schedule_slate_v5';
+    const STORAGE_KEY = 'prj_schedule_slate_v6';
 
     function parseDate(str) {
       if (!str) return new Date();
@@ -1463,6 +1531,7 @@
         activeProjectId: p1,
         scale: 'day',
         phaseFilter: 'ALL',
+        sidebarHidden: false,
         projects: [
           {
             id: p1,
@@ -1496,6 +1565,7 @@
               parsed.activeProjectId = parsed.projects[0].id;
             }
             parsed.phaseFilter = parsed.phaseFilter || 'ALL';
+            parsed.sidebarHidden = Boolean(parsed.sidebarHidden);
             return parsed;
           }
         }
@@ -1522,6 +1592,19 @@
       el.classList.add('show');
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function applySidebarVisibility(hidden) {
+      store.sidebarHidden = Boolean(hidden);
+      saveStore(false);
+      const ws = document.getElementById('workspace');
+      const topBtn = document.getElementById('btnToggleSidebar');
+      ws.classList.toggle('sidebar-hidden', store.sidebarHidden);
+      topBtn.textContent = store.sidebarHidden ? '▶ 사이드바 보이기' : '◀ 사이드바 숨기기';
+    }
+
+    function toggleSidebar() {
+      applySidebarVisibility(!store.sidebarHidden);
     }
 
     function openModal(id) {
@@ -2098,7 +2181,9 @@
               store.activeProjectId = store.projects[0].id;
             }
             store.phaseFilter = store.phaseFilter || 'ALL';
+            store.sidebarHidden = Boolean(store.sidebarHidden);
             saveStore(false);
+            applySidebarVisibility(store.sidebarHidden);
             setScale(store.scale === 'week' ? 'week' : 'day');
             setPhaseFilter(store.phaseFilter);
             renderSidebar();
@@ -2120,6 +2205,7 @@
       if (!confirm('모든 저장된 프로젝트를 기본 샘플 데이터로 초기화하시겠습니까?')) return;
       store = createDefaultStore();
       saveStore(false);
+      applySidebarVisibility(false);
       setScale('day');
       setPhaseFilter('ALL');
       renderSidebar();
@@ -2134,6 +2220,7 @@
       let dragging = false;
 
       resizer.addEventListener('mousedown', () => {
+        if (store.sidebarHidden) return;
         dragging = true;
         resizer.classList.add('dragging');
         document.body.style.cursor = 'col-resize';
@@ -2153,6 +2240,9 @@
     }
 
     function bindEvents() {
+      document.getElementById('btnToggleSidebar').addEventListener('click', toggleSidebar);
+      document.getElementById('sbBtnCollapse').addEventListener('click', () => applySidebarVisibility(true));
+
       ['sbWbsInput', 'sbCustomerInput', 'sbProjNameInput'].forEach(id => {
         document.getElementById(id).addEventListener('input', (e) => {
           const proj = getActiveProject();
@@ -2275,6 +2365,7 @@
       bindEvents();
       initSidebarEvents();
       initResizer();
+      applySidebarVisibility(store.sidebarHidden);
       setScale(store.scale === 'week' ? 'week' : 'day');
       setPhaseFilter(store.phaseFilter || 'ALL');
       syncHeaderAndStrip();
