@@ -32,8 +32,8 @@
       --accent-pink: #ec4899;
       --accent-red: #ef4444;
 
-      --sidebar-width: 440px;
-      --topbar-height: 50px;
+      --sidebar-width: 475px;
+      --topbar-height: 54px;
     }
 
     * {
@@ -50,7 +50,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      font-size: 12.5px;
+      font-size: 13.5px;
     }
 
     /* 상단 헤더바 */
@@ -58,7 +58,7 @@
       height: var(--topbar-height);
       background: var(--header-bg);
       border-bottom: 1px solid var(--border-light);
-      padding: 0 14px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -79,8 +79,8 @@
       background: #162238;
       color: #ffffff;
       font-weight: 700;
-      font-size: 11px;
-      padding: 4px 8px;
+      font-size: 12px;
+      padding: 5px 9px;
       border-radius: 4px;
       letter-spacing: 0.2px;
       white-space: nowrap;
@@ -89,9 +89,9 @@
     .phase-tag-chip {
       background: #ede9fe;
       color: #6d28d9;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 4px;
       white-space: nowrap;
     }
@@ -100,9 +100,9 @@
       background: #f1f5f9;
       color: #475569;
       border: 1px solid var(--border-light);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 4px;
       white-space: nowrap;
     }
@@ -118,9 +118,9 @@
       border: 1px solid var(--border-mid);
       background: #ffffff;
       color: var(--text-main);
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 5px;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -166,8 +166,8 @@
     }
 
     .btn-sm {
-      padding: 3px 8px;
-      font-size: 11px;
+      padding: 4px 9px;
+      font-size: 12px;
     }
 
     .seg-group {
@@ -182,9 +182,9 @@
       border: none;
       background: transparent;
       color: var(--text-sub);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
@@ -207,8 +207,8 @@
     /* 좌측 다크 사이드바 */
     .sidebar {
       width: var(--sidebar-width);
-      min-width: 340px;
-      max-width: 660px;
+      min-width: 360px;
+      max-width: 680px;
       background: var(--sb-bg);
       color: var(--sb-text);
       display: flex;
@@ -219,7 +219,7 @@
     }
 
     .sb-top-header {
-      padding: 12px 14px 10px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--sb-border);
       display: flex;
       align-items: center;
@@ -229,18 +229,18 @@
     .sb-title-wrap {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: #f9fafb;
     }
 
     .sb-count-pill {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #34d399;
       background: rgba(16, 185, 129, 0.14);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
@@ -256,7 +256,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--sb-muted);
     }
 
@@ -272,8 +272,8 @@
       border: 1px solid var(--sb-border);
       color: #f3f4f6;
       border-radius: 5px;
-      padding: 5px 8px;
-      font-size: 11.5px;
+      padding: 6px 9px;
+      font-size: 12.5px;
       font-family: inherit;
     }
 
@@ -293,8 +293,8 @@
       border: 1px solid var(--sb-border);
       color: #e5e7eb;
       border-radius: 5px;
-      padding: 6px 8px;
-      font-size: 11.5px;
+      padding: 7px 8px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.14s;
@@ -326,8 +326,8 @@
       border: 1px solid var(--sb-border);
       color: var(--sb-muted);
       border-radius: 4px;
-      padding: 4px 0;
-      font-size: 11px;
+      padding: 5px 0;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -349,7 +349,7 @@
     }
 
     .sb-list-toolbar span {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--sb-muted);
     }
 
@@ -360,14 +360,14 @@
       padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .task-card {
       background: var(--sb-surface);
       border: 1px solid var(--sb-border);
       border-radius: 7px;
-      padding: 8px 9px;
+      padding: 9px 10px;
       transition: border-color 0.14s, background 0.14s;
     }
 
@@ -384,8 +384,8 @@
     .task-card-top {
       display: flex;
       align-items: center;
-      gap: 5px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 7px;
     }
 
     .card-phase-select {
@@ -393,8 +393,8 @@
       color: #f3f4f6;
       border: 1px solid #374151;
       border-radius: 4px;
-      padding: 2px 5px;
-      font-size: 10.5px;
+      padding: 3px 6px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -406,9 +406,9 @@
       border: 1px solid transparent;
       border-bottom-color: #323846;
       color: #f9fafb;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 2px 5px;
+      padding: 3px 6px;
       border-radius: 4px;
     }
 
@@ -423,8 +423,8 @@
       border: 1px solid #323846;
       color: #cbd5e1;
       border-radius: 4px;
-      padding: 2px 6px;
-      font-size: 10.5px;
+      padding: 3px 7px;
+      font-size: 11.5px;
       line-height: 1.2;
       cursor: pointer;
       user-select: none;
@@ -453,8 +453,8 @@
 
     .task-card-bottom {
       display: grid;
-      grid-template-columns: 70px 1fr 1fr 52px;
-      gap: 5px;
+      grid-template-columns: 76px 1fr 1fr 58px;
+      gap: 6px;
       align-items: center;
     }
 
@@ -463,8 +463,8 @@
       color: #cbd5e1;
       border: 1px solid #323846;
       border-radius: 4px;
-      padding: 3px 4px;
-      font-size: 10.5px;
+      padding: 4px 5px;
+      font-size: 11.5px;
     }
 
     .card-date-input {
@@ -473,8 +473,8 @@
       color: #f3f4f6;
       border: 1px solid #323846;
       border-radius: 4px;
-      padding: 3px 4px;
-      font-size: 11px;
+      padding: 4px 5px;
+      font-size: 12px;
       font-family: inherit;
     }
 
@@ -501,21 +501,21 @@
       color: #f3f4f6;
       border: 1px solid #323846;
       border-radius: 4px;
-      padding: 3px 13px 3px 4px;
-      font-size: 11px;
+      padding: 4px 15px 4px 5px;
+      font-size: 12px;
       text-align: right;
     }
 
     .card-prog-unit {
       position: absolute;
-      right: 4px;
-      font-size: 9.5px;
+      right: 5px;
+      font-size: 10.5px;
       color: #9ca3af;
       pointer-events: none;
     }
 
     .sb-footer {
-      padding: 9px 12px;
+      padding: 10px 12px;
       background: #14171c;
       border-top: 1px solid var(--sb-border);
       display: grid;
@@ -551,7 +551,7 @@
       background: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 7px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -571,7 +571,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .info-pair .k {
@@ -586,11 +586,11 @@
 
     .info-divider {
       width: 1px;
-      height: 12px;
+      height: 13px;
       background: var(--border-light);
     }
 
-    /* 4개 KPI 요약 카드 (첨부 이미지 상단 카드 스타일) */
+    /* 4개 KPI 요약 카드 */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -603,7 +603,7 @@
       border: 1px solid var(--border-light);
       border-top: 3px solid var(--accent-blue);
       border-radius: 7px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -616,13 +616,13 @@
     .kpi-card.c-navy { border-top-color: #1e3a8a; }
 
     .kpi-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-sub);
     }
 
     .kpi-main-val {
-      font-size: 15px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -631,7 +631,7 @@
     .kpi-main-val.blue { color: #2563eb; }
 
     .kpi-sub-val {
-      font-size: 11px;
+      font-size: 12px;
       color: #64748b;
     }
 
@@ -648,7 +648,7 @@
     }
 
     .schedule-card-head {
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-bottom: 1px solid var(--border-light);
       display: flex;
       align-items: center;
@@ -659,10 +659,16 @@
       flex-shrink: 0;
     }
 
+    .schedule-card-head-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #162238;
+    }
+
     .legend-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       flex-wrap: wrap;
     }
 
@@ -670,14 +676,14 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-sub);
       font-weight: 600;
     }
 
     .legend-swatch {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 2px;
     }
 
@@ -709,24 +715,24 @@
       background: var(--table-head-bg);
       color: #ffffff;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 12px;
       border-bottom: 1px solid #243656 !important;
     }
 
     thead tr.month-row th {
       top: 0;
-      height: 25px;
+      height: 28px;
       background: #111b2e;
       border-right: 1px solid #243656;
     }
 
     thead tr.day-row th {
-      top: 25px;
-      height: 27px;
+      top: 28px;
+      height: 30px;
       background: var(--table-head-bg);
       color: #cbd5e1;
       font-weight: 600;
-      font-size: 10.5px;
+      font-size: 11.5px;
     }
 
     .sticky-c1 {
@@ -734,28 +740,28 @@
       left: 0;
       z-index: 6;
       background: #ffffff;
-      min-width: 225px;
-      max-width: 225px;
+      min-width: 245px;
+      max-width: 245px;
       border-right: 1px solid var(--border-mid) !important;
     }
 
     .sticky-c2 {
       position: sticky;
-      left: 225px;
+      left: 245px;
       z-index: 6;
       background: #ffffff;
-      min-width: 125px;
-      max-width: 125px;
+      min-width: 140px;
+      max-width: 140px;
       border-right: 1px solid var(--border-mid) !important;
     }
 
     .sticky-c3 {
       position: sticky;
-      left: 350px;
+      left: 385px;
       z-index: 6;
       background: #ffffff;
-      min-width: 52px;
-      max-width: 52px;
+      min-width: 58px;
+      max-width: 58px;
       border-right: 2px solid var(--border-mid) !important;
       text-align: center;
     }
@@ -775,24 +781,24 @@
     }
 
     .c1-inner {
-      height: 36px;
-      padding: 0 9px;
+      height: 40px;
+      padding: 0 10px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .phase-badge {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: #ffffff;
-      padding: 2px 5px;
+      padding: 2px 6px;
       border-radius: 3px;
       flex-shrink: 0;
     }
 
     .c1-title {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-main);
       white-space: nowrap;
@@ -801,28 +807,28 @@
     }
 
     .c2-inner {
-      padding: 0 7px;
-      font-size: 11px;
+      padding: 0 8px;
+      font-size: 12px;
       color: var(--text-sub);
       text-align: center;
       white-space: nowrap;
     }
 
     .c3-inner {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .time-th {
-      min-width: 28px;
-      width: 28px;
+      min-width: 32px;
+      width: 32px;
       text-align: center;
     }
 
     .time-th.week-mode {
-      min-width: 54px;
-      width: 54px;
+      min-width: 60px;
+      width: 60px;
     }
 
     .time-th.wknd {
@@ -837,7 +843,7 @@
 
     .timeline-td {
       position: relative;
-      height: 36px;
+      height: 40px;
       padding: 0 !important;
     }
 
@@ -869,8 +875,8 @@
 
     .gantt-bar {
       position: absolute;
-      top: 7px;
-      height: 22px;
+      top: 8px;
+      height: 24px;
       border-radius: 4px;
       display: flex;
       align-items: center;
@@ -894,8 +900,8 @@
 
     .gantt-bar-pct {
       position: absolute;
-      left: calc(100% + 6px);
-      font-size: 10.5px;
+      left: calc(100% + 7px);
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
@@ -904,9 +910,9 @@
 
     .gantt-diamond {
       position: absolute;
-      top: 10px;
-      width: 15px;
-      height: 15px;
+      top: 12px;
+      width: 16px;
+      height: 16px;
       transform: translateX(-50%) rotate(45deg);
       border-radius: 2px;
       z-index: 4;
@@ -915,9 +921,9 @@
 
     .gantt-diamond-text {
       position: absolute;
-      top: 10px;
-      transform: translateX(13px);
-      font-size: 10.5px;
+      top: 12px;
+      transform: translateX(14px);
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
@@ -944,7 +950,7 @@
       background: #ffffff;
       border-radius: 9px;
       width: 100%;
-      max-width: 660px;
+      max-width: 680px;
       max-height: 86vh;
       display: flex;
       flex-direction: column;
@@ -953,11 +959,11 @@
     }
 
     .modal-panel.sm {
-      max-width: 470px;
+      max-width: 490px;
     }
 
     .modal-head {
-      padding: 13px 16px;
+      padding: 14px 18px;
       background: #162238;
       color: #ffffff;
       display: flex;
@@ -966,7 +972,7 @@
     }
 
     .modal-head h3 {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
     }
 
@@ -974,7 +980,7 @@
       background: transparent;
       border: none;
       color: #cbd5e1;
-      font-size: 18px;
+      font-size: 19px;
       cursor: pointer;
       padding: 0 4px;
     }
@@ -984,21 +990,21 @@
     }
 
     .modal-body {
-      padding: 15px 16px;
+      padding: 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
     }
 
     .field-col {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .field-col label {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -1006,8 +1012,8 @@
     .field-input {
       border: 1px solid var(--border-mid);
       border-radius: 5px;
-      padding: 7px 9px;
-      font-size: 12.5px;
+      padding: 8px 10px;
+      font-size: 13.5px;
       color: var(--text-main);
       font-family: inherit;
     }
@@ -1032,7 +1038,7 @@
     .proj-row-card {
       border: 1px solid var(--border-light);
       border-radius: 7px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1053,30 +1059,30 @@
     .proj-row-title {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 3px;
+      gap: 7px;
+      margin-bottom: 4px;
     }
 
     .proj-code-badge {
       background: #dbeafe;
       color: #1d4ed8;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 4px;
     }
 
     .proj-active-badge {
       background: #2563eb;
       color: #ffffff;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
     .proj-row-name {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
@@ -1085,7 +1091,7 @@
     }
 
     .proj-row-meta {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-sub);
     }
 
@@ -1096,7 +1102,7 @@
     }
 
     .modal-foot {
-      padding: 11px 16px;
+      padding: 12px 18px;
       background: #f8fafc;
       border-top: 1px solid var(--border-light);
       display: flex;
@@ -1111,9 +1117,9 @@
       right: 18px;
       background: #162238;
       color: #ffffff;
-      padding: 9px 15px;
+      padding: 10px 16px;
       border-radius: 7px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
       opacity: 0;
@@ -1273,7 +1279,7 @@
       <!-- 간트 차트 & 상세 일정표 -->
       <section class="schedule-card">
         <div class="schedule-card-head">
-          <span style="font-weight:700; font-size:12.5px; color:#162238;">상세 공정 간트 스케줄 (발주 ~ 시운전)</span>
+          <span class="schedule-card-head-title">상세 공정 간트 스케줄 (발주 ~ 시운전)</span>
           <div class="legend-bar" id="legendBar"></div>
         </div>
 
@@ -1324,7 +1330,7 @@
         </div>
       </div>
       <div class="modal-foot">
-        <span style="font-size:11px; color:var(--text-sub);">생성 즉시 해당 프로젝트 화면으로 전환됩니다.</span>
+        <span style="font-size:12px; color:var(--text-sub);">생성 즉시 해당 프로젝트 화면으로 전환됩니다.</span>
         <div style="display:flex; gap:6px;">
           <button type="button" class="btn btn-sm" data-close-modal="newProjModal">취소</button>
           <button type="button" class="btn btn-primary btn-sm" id="btnCreateNewProjConfirm">프로젝트 생성</button>
@@ -1342,7 +1348,7 @@
       </div>
       <div class="modal-body">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <span style="font-size:12px; font-weight:700; color:var(--text-sub);" id="modalProjCountText">총 0개 프로젝트</span>
+          <span style="font-size:12.5px; font-weight:700; color:var(--text-sub);" id="modalProjCountText">총 0개 프로젝트</span>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn btn-save btn-sm" id="btnModalSaveNow">현재 프로젝트 저장</button>
             <button type="button" class="btn btn-sm" id="btnModalExportAll">전체 JSON 내보내기</button>
@@ -1371,7 +1377,7 @@
       SAT: { label: '시운전',    color: '#db2777' }
     };
 
-    const STORAGE_KEY = 'prj_schedule_slate_v3';
+    const STORAGE_KEY = 'prj_schedule_slate_v4';
 
     function parseDate(str) {
       if (!str) return new Date();
@@ -1549,7 +1555,7 @@
         </span>
       `).join('') + `
         <span class="legend-item" style="margin-left:4px;">
-          <span style="display:inline-block;width:8px;height:8px;background:#162238;transform:rotate(45deg);margin-right:2px;"></span>
+          <span style="display:inline-block;width:9px;height:9px;background:#162238;transform:rotate(45deg);margin-right:2px;"></span>
           단일 일자(마일스톤)
         </span>
       `;
@@ -1867,7 +1873,7 @@
         }
       }
 
-      const colW = store.scale === 'day' ? 28 : 54;
+      const colW = store.scale === 'day' ? 32 : 60;
       const totalW = slots.length * colW;
 
       const monthGroups = [];
@@ -1986,7 +1992,6 @@
       });
     }
 
-    // 새 프로젝트 모달
     function openNewProjModal() {
       const idx = String(store.projects.length + 1).padStart(2, '0');
       document.getElementById('mNewWbs').value = `PRJ-2026-${idx}`;
@@ -2027,7 +2032,6 @@
       showToast(`'${name}' 프로젝트가 생성되었습니다.`);
     }
 
-    // 프로젝트 관리 모달
     function openManageProjModal() {
       renderManageProjList();
       openModal('manageProjModal');
@@ -2127,7 +2131,7 @@
 
       window.addEventListener('mousemove', (e) => {
         if (!dragging) return;
-        sidebar.style.width = `${Math.min(660, Math.max(340, e.clientX))}px`;
+        sidebar.style.width = `${Math.min(680, Math.max(360, e.clientX))}px`;
       });
 
       window.addEventListener('mouseup', () => {
