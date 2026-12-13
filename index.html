@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>소시오그램 (Sociogram)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -93,14 +93,81 @@
       gap: 12px;
     }
 
-    /* 모바일 버전(767px 이하)에서만 모드 전환 토글 적용 */
+    /* 모바일 버전(아이폰 16 Pro 등 767px 이하): 좌우 꽉 차게 + 모드 전환 토글 + 세로 화면 채움 */
     @media (max-width: 767px) {
+      body {
+        padding:
+          max(8px, env(safe-area-inset-top))
+          max(8px, env(safe-area-inset-right))
+          max(8px, env(safe-area-inset-bottom))
+          max(8px, env(safe-area-inset-left));
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .wrap {
+        max-width: 100%;
+        width: 100%;
+        flex: 1;
+        min-height: 100%;
+        gap: 10px;
+      }
+
+      .col-right {
+        flex: 1;
+      }
+
+      .col-right > .card {
+        flex: 1;
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .graph-section {
+        flex: 1;
+        gap: 10px;
+      }
+
+      .svg-box {
+        flex: 1;
+        min-height: 360px;
+        height: auto;
+      }
+
       .mobile-only-btn {
         display: inline-flex;
       }
 
       .wrap.mobile-manage-mode .graph-section {
         display: none;
+      }
+
+      .wrap.mobile-manage-mode .col-right {
+        flex: 0 0 auto;
+      }
+
+      .wrap.mobile-manage-mode .col-right > .card {
+        flex: 0 0 auto;
+      }
+
+      .wrap.mobile-manage-mode .col-left {
+        flex: 1;
+        gap: 10px;
+      }
+
+      .wrap.mobile-manage-mode .manage-card {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .wrap.mobile-manage-mode .edge-card {
+        flex: 1;
+      }
+
+      .wrap.mobile-manage-mode .edge-items {
+        flex: 1;
+        max-height: none;
       }
 
       .wrap:not(.mobile-manage-mode) .manage-card {
