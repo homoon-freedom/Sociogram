@@ -2,219 +2,125 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Schedule &amp; Milestone Planner (발주 ~ 시운전)</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>소시오그램 (Sociogram) 관계·정서 연결망 시각화</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --font-soft: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --sb-bg: #181b20;
-      --sb-surface: #22262f;
-      --sb-surface-hover: #2a2f3a;
-      --sb-active-bg: #1f293d;
-      --sb-border: #2e3440;
-      --sb-text: #e5e7eb;
-      --sb-muted: #9ca3af;
-
-      --main-bg: #eef1f5;
-      --card-bg: #ffffff;
-      --header-bg: #ffffff;
-      --table-head-bg: #162238;
-      --border-light: #e2e8f0;
-      --border-mid: #cbd5e1;
-
-      --text-main: #1e293b;
-      --text-sub: #64748b;
-
-      --accent-blue: #2563eb;
-      --accent-teal: #10b981;
-      --accent-amber: #f59e0b;
-      --accent-purple: #8b5cf6;
-      --accent-cyan: #06b6d4;
-      --accent-pink: #ec4899;
-      --accent-red: #ef4444;
-
-      --sidebar-width: 530px;
-      --topbar-height: 58px;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --star-bg: #fef3c7;
+      --star-border: #f59e0b;
+      --star-text: #92400e;
+      --mutual-bg: #dcfce7;
+      --mutual-border: #16a34a;
+      --mutual-text: #166534;
+      --isolate-bg: #f1f5f9;
+      --isolate-border: #94a3b8;
+      --isolate-text: #475569;
+      --conflict-bg: #fee2e2;
+      --conflict-border: #ef4444;
+      --conflict-text: #991b1b;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      scrollbar-width: thin;
-      scrollbar-color: #374151 #14171c;
-    }
-
-    *::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    *::-webkit-scrollbar-track {
-      background: #14171c;
-    }
-
-    *::-webkit-scrollbar-thumb {
-      background: #374151;
-      border-radius: 999px;
-      border: 2px solid #14171c;
-    }
-
-    *::-webkit-scrollbar-thumb:hover {
-      background: #4b5563;
-    }
-
-    *::-webkit-scrollbar-corner {
-      background: #14171c;
-    }
-
-    .gantt-scroll {
-      scrollbar-color: #94a3b8 #f1f5f9;
-    }
-
-    .gantt-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-
-    .gantt-scroll::-webkit-scrollbar-thumb {
-      background: #94a3b8;
-      border-radius: 999px;
-      border: 2px solid #f1f5f9;
-    }
-
-    .gantt-scroll::-webkit-scrollbar-thumb:hover {
-      background: #64748b;
     }
 
     body {
-      font-family: var(--font-soft);
-      background-color: var(--main-bg);
-      color: var(--text-main);
-      height: 100vh;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      font-size: 14.5px;
-      line-height: 1.45;
-      letter-spacing: -0.015em;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      gap: 16px;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      letter-spacing: inherit;
-    }
-
-    /* 상단 헤더바 */
-    .topbar {
-      height: var(--topbar-height);
-      background: var(--header-bg);
-      border-bottom: 1px solid var(--border-light);
-      padding: 0 16px;
+    header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-      z-index: 25;
+      align-items: center;
+      gap: 12px;
     }
 
-    .topbar-left {
+    .title-box h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
       display: flex;
       align-items: center;
       gap: 8px;
-      min-width: 0;
-      flex-wrap: wrap;
     }
 
-    .doc-badge {
-      background: #162238;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 5px 10px;
-      border-radius: 5px;
-      white-space: nowrap;
+    .title-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    .phase-tag-chip {
-      background: #ede9fe;
-      color: #6d28d9;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 5px;
-      white-space: nowrap;
-    }
-
-    .date-pill-chip {
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid var(--border-light);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 5px;
-      white-space: nowrap;
-    }
-
-    .topbar-right {
+    .header-actions {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: 16px;
     }
 
     .btn {
-      border: 1px solid var(--border-mid);
-      background: #ffffff;
-      color: var(--text-main);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 13.5px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      transition: all 0.14s ease;
-      white-space: nowrap;
+      gap: 5px;
     }
 
     .btn:hover {
       background: #f8fafc;
-      border-color: #94a3b8;
-    }
-
-    .btn.is-pinned {
-      background: #eff6ff;
-      border-color: var(--accent-blue);
-      color: var(--accent-blue);
+      border-color: #cbd5e1;
     }
 
     .btn-primary {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #ffffff;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
 
     .btn-primary:hover {
       background: #1d4ed8;
-    }
-
-    .btn-save {
-      background: #0f766e;
-      border-color: #0f766e;
-      color: #ffffff;
-    }
-
-    .btn-save:hover {
-      background: #115e59;
     }
 
     .btn-danger {
@@ -227,2489 +133,929 @@
       background: #fee2e2;
     }
 
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 13px;
+    .main-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 16px;
+      align-items: start;
     }
 
-    .seg-group {
-      display: inline-flex;
-      background: #f1f5f9;
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
-      padding: 2px;
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.14s ease;
-    }
-
-    .seg-btn:hover {
-      color: var(--text-main);
-    }
-
-    .seg-btn.active {
-      background: #ffffff;
-      color: var(--accent-blue);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
-
-    /* 워크스페이스 */
-    .workspace {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-      position: relative;
-    }
-
-    /* 좌측 호버 트리거 존 (자동 숨김 상태일 때 마우스 감지) */
-    .sidebar-hover-edge {
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 14px;
-      z-index: 30;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(90deg, rgba(24, 27, 32, 0.22) 0%, rgba(24, 27, 32, 0.04) 70%, transparent 100%);
-      cursor: pointer;
-      transition: background 0.16s ease, width 0.16s ease;
-    }
-
-    .sidebar-hover-edge:hover {
-      width: 18px;
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.35) 0%, rgba(37, 99, 235, 0.08) 80%, transparent 100%);
-    }
-
-    .sidebar-hover-pill {
-      width: 4px;
-      height: 54px;
-      border-radius: 999px;
-      background: #3b82f6;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-      opacity: 0.85;
-    }
-
-    .workspace.sidebar-autohide:not(.sidebar-hover-open) .sidebar-hover-edge {
-      display: flex;
-    }
-
-    /* 좌측 다크 사이드바 */
-    .sidebar {
-      width: var(--sidebar-width);
-      min-width: 410px;
-      max-width: 760px;
-      background: var(--sb-bg);
-      color: var(--sb-text);
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      flex-shrink: 0;
-      border-right: 1px solid var(--sb-border);
-      z-index: 35;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      gap: 14px;
     }
 
-    .workspace.sidebar-autohide .sidebar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      transform: translateX(-100%);
-      box-shadow: none;
-    }
-
-    .workspace.sidebar-autohide.sidebar-hover-open .sidebar {
-      transform: translateX(0);
-      box-shadow: 14px 0 36px rgba(15, 23, 42, 0.38);
-    }
-
-    .workspace.sidebar-autohide .resizer {
-      display: none;
-    }
-
-    .sb-top-header {
-      padding: 13px 15px;
-      border-bottom: 1px solid var(--sb-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .sb-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .panel-title {
+      font-size: 0.96rem;
       font-weight: 700;
-      font-size: 15.5px;
-      color: #f9fafb;
-      white-space: nowrap;
+      color: #0f172a;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .sb-header-actions {
+    .form-group {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 6px;
     }
 
-    .sb-count-pill {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.14);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .sb-pin-btn {
-      background: #181b20;
-      border: 1px solid #374151;
-      color: #cbd5e1;
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.14s ease;
-      white-space: nowrap;
-    }
-
-    .sb-pin-btn:hover {
-      background: #2a2f3a;
-      border-color: #60a5fa;
-      color: #ffffff;
-    }
-
-    .sb-pin-btn.pinned {
-      background: rgba(37, 99, 235, 0.24);
-      border-color: #3b82f6;
-      color: #93c5fd;
-    }
-
-    .sb-section {
-      padding: 11px 15px;
-      border-bottom: 1px solid var(--sb-border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .sb-label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--sb-muted);
-    }
-
-    .sb-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
-    .sb-input, .sb-select {
-      width: 100%;
-      background: var(--sb-surface);
-      border: 1px solid var(--sb-border);
-      color: #f3f4f6;
-      border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 13.5px;
-    }
-
-    .sb-input:focus, .sb-select:focus {
-      outline: none;
-      border-color: #3b82f6;
-    }
-
-    .sb-quick-btns {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .sb-dark-btn {
-      background: var(--sb-surface);
-      border: 1px solid var(--sb-border);
-      color: #e5e7eb;
-      border-radius: 6px;
-      padding: 7px 9px;
-      font-size: 13px;
+    .form-group label {
+      font-size: 0.8rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.14s;
-      white-space: nowrap;
+      color: var(--muted);
     }
 
-    .sb-dark-btn:hover {
-      background: var(--sb-surface-hover);
-      border-color: #4b5563;
-    }
-
-    .sb-dark-btn.accent-teal {
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-    }
-
-    .sb-dark-btn.accent-blue {
-      border-color: rgba(59, 130, 246, 0.5);
-      color: #93c5fd;
-    }
-
-    .sb-filter-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
-
-    .sb-filter-btn {
-      background: var(--sb-surface);
-      border: 1px solid var(--sb-border);
-      color: var(--sb-muted);
-      border-radius: 5px;
-      padding: 6px 0;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sb-filter-btn.active {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #ffffff;
-    }
-
-    .sb-list-toolbar {
-      padding: 8px 15px;
-      background: #14171c;
-      border-bottom: 1px solid var(--sb-border);
+    .row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
     }
 
-    .sb-list-toolbar span {
-      font-size: 12.5px;
-      color: var(--sb-muted);
+    input[type="text"], select {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
     }
 
-    /* 사이드바 일정 카드 리스트 */
-    .task-list-container {
-      flex: 1;
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 150px;
       overflow-y: auto;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
-    .task-card {
-      background: var(--sb-surface);
-      border: 1px solid var(--sb-border);
-      border-radius: 8px;
-      padding: 10px 11px;
-      transition: border-color 0.14s, background 0.14s;
-    }
-
-    .task-card:hover {
-      border-color: #4b5563;
-      background: #262b35;
-    }
-
-    .task-card.is-milestone {
-      background: #232032;
-      border-color: #43386b;
-    }
-
-    .task-card-top {
-      display: flex;
+    .chip {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .card-phase-select {
-      background: #181b20;
-      color: #f3f4f6;
-      border: 1px solid #374151;
-      border-radius: 5px;
-      padding: 4px 7px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .card-name-input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: 1px solid transparent;
-      border-bottom-color: #323846;
-      color: #f9fafb;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 3px 6px;
-      border-radius: 4px;
-    }
-
-    .card-name-input:focus {
-      outline: none;
-      background: #181b20;
-      border-color: #3b82f6;
-    }
-
-    .sb-icon-btn {
-      background: #181b20;
-      border: 1px solid #323846;
-      color: #cbd5e1;
-      border-radius: 5px;
-      padding: 4px 8px;
-      font-size: 12px;
-      line-height: 1.2;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .sb-icon-btn:hover:not(:disabled) {
-      background: #374151;
-      color: #ffffff;
-    }
-
-    .sb-icon-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .sb-icon-btn.del {
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.35);
-      background: rgba(239, 68, 68, 0.12);
-    }
-
-    .sb-icon-btn.del:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.28);
-      color: #ffffff;
-    }
-
-    .task-card-bottom {
-      display: grid;
-      grid-template-columns: 74px 1fr 1fr 58px;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .card-dt-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .card-type-select {
-      background: #181b20;
-      color: #cbd5e1;
-      border: 1px solid #323846;
-      border-radius: 5px;
-      padding: 4px 5px;
-      font-size: 12.5px;
-    }
-
-    .card-date-input, .card-time-input {
-      width: 100%;
-      background: #181b20;
-      color: #f3f4f6;
-      border: 1px solid #323846;
-      border-radius: 5px;
-      padding: 3px 6px;
-      font-size: 12px;
-    }
-
-    .card-time-input {
-      color: #93c5fd;
-    }
-
-    .card-date-input:focus, .card-time-input:focus {
-      outline: none;
-      border-color: #3b82f6;
-    }
-
-    .card-date-input:disabled, .card-time-input:disabled {
-      background: #14171c;
-      color: #6b7280;
-      cursor: not-allowed;
-    }
-
-    .card-prog-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .card-prog-input {
-      width: 100%;
-      background: #181b20;
-      color: #f3f4f6;
-      border: 1px solid #323846;
-      border-radius: 5px;
-      padding: 4px 15px 4px 4px;
-      font-size: 12.5px;
-      text-align: right;
-    }
-
-    .card-prog-unit {
-      position: absolute;
-      right: 4px;
-      font-size: 11px;
-      color: #9ca3af;
-      pointer-events: none;
-    }
-
-    .sb-footer {
-      padding: 10px 13px;
-      background: #14171c;
-      border-top: 1px solid var(--sb-border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    /* 리사이저 */
-    .resizer {
-      width: 5px;
-      background: transparent;
-      cursor: col-resize;
-      transition: background 0.14s;
-      z-index: 15;
-    }
-
-    .resizer:hover, .resizer.dragging {
-      background: var(--accent-blue);
-    }
-
-    /* 우측 메인 영역 */
-    .main-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      padding: 11px 15px 13px;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    /* 프로젝트 요약 메타 바 */
-    .info-strip {
-      background: var(--card-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 10px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .info-items {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .info-pair {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 14px;
-    }
-
-    .info-pair .k {
-      color: var(--text-sub);
-      font-weight: 500;
-    }
-
-    .info-pair .v {
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    .info-divider {
-      width: 1px;
-      height: 14px;
-      background: var(--border-light);
-    }
-
-    /* 4개 KPI 요약 카드 */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .kpi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-light);
-      border-top: 3px solid var(--accent-blue);
-      border-radius: 8px;
-      padding: 12px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-
-    .kpi-card.c-blue { border-top-color: #2563eb; }
-    .kpi-card.c-red  { border-top-color: #ef4444; }
-    .kpi-card.c-teal { border-top-color: #10b981; }
-    .kpi-card.c-navy { border-top-color: #1e3a8a; }
-
-    .kpi-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .kpi-main-val {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .kpi-main-val.teal { color: #059669; }
-    .kpi-main-val.blue { color: #2563eb; }
-
-    .kpi-sub-val {
-      font-size: 12.5px;
-      color: #64748b;
-    }
-
-    /* 간트 차트 메인 카드 */
-    .schedule-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-
-    .schedule-card-head {
-      padding: 10px 15px;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #fafbfd;
-      flex-shrink: 0;
-    }
-
-    .schedule-card-head-title {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: #162238;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .scale-mode-badge {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .chip .del-x {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      padding: 0 2px;
+    }
+
+    .chip .del-x:hover {
+      color: #ef4444;
+    }
+
+    .edge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .edge-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 0.82rem;
+      background: #fafafa;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge-positive {
       background: #dbeafe;
-      color: #1d4ed8;
+      color: #1e40af;
+    }
+
+    .badge-mutual {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-conflict {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Canvas Card */
+    .canvas-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .legend-bar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
       display: flex;
-      align-items: center;
-      gap: 12px;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 13px;
-      color: var(--text-sub);
       font-weight: 600;
+      color: #334155;
     }
 
-    .legend-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 2px;
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 2px solid transparent;
     }
 
-    .gantt-scroll {
-      flex: 1;
-      overflow: auto;
+    .line-sample {
+      width: 22px;
+      height: 0;
+      border-top: 2.5px solid #2563eb;
+      display: inline-block;
+    }
+
+    .svg-wrap {
       position: relative;
+      width: 100%;
+      height: 540px;
+      background:
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 22px 22px;
+      touch-action: none;
     }
 
-    .gantt-table {
-      border-collapse: separate;
-      border-spacing: 0;
-      width: max-content;
-      min-width: 100%;
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .gantt-table th, .gantt-table td {
-      border-right: 1px solid #edf2f7;
-      border-bottom: 1px solid #edf2f7;
-      padding: 0;
-      vertical-align: middle;
+    .node-group {
+      cursor: grab;
     }
 
-    /* 다크 네이비 헤더 */
-    thead th {
-      position: sticky;
-      top: 0;
-      z-index: 8;
-      background: var(--table-head-bg);
-      color: #ffffff;
-      font-weight: 700;
+    .node-group:active {
+      cursor: grabbing;
+    }
+
+    .node-label {
       font-size: 13px;
-      border-bottom: 1px solid #243656 !important;
-    }
-
-    thead tr.month-row th {
-      top: 0;
-      height: 30px;
-      background: #111b2e;
-      border-right: 1px solid #243656;
-    }
-
-    thead tr.day-row th {
-      top: 30px;
-      height: 32px;
-      background: var(--table-head-bg);
-      color: #cbd5e1;
-      font-weight: 600;
-      font-size: 12px;
-    }
-
-    .sticky-c1 {
-      position: sticky;
-      left: 0;
-      z-index: 6;
-      background: #ffffff;
-      min-width: 265px;
-      max-width: 265px;
-      border-right: 1px solid var(--border-mid) !important;
-    }
-
-    .sticky-c2 {
-      position: sticky;
-      left: 265px;
-      z-index: 6;
-      background: #ffffff;
-      min-width: 170px;
-      max-width: 170px;
-      border-right: 1px solid var(--border-mid) !important;
-    }
-
-    .sticky-c3 {
-      position: sticky;
-      left: 435px;
-      z-index: 6;
-      background: #ffffff;
-      min-width: 72px;
-      max-width: 72px;
-      border-right: 2px solid var(--border-mid) !important;
-      text-align: center;
-    }
-
-    thead th.sticky-c1,
-    thead th.sticky-c2,
-    thead th.sticky-c3 {
-      z-index: 12;
-      background: #111b2e;
-      color: #ffffff;
-    }
-
-    .row-milestone-bg .sticky-c1,
-    .row-milestone-bg .sticky-c2,
-    .row-milestone-bg .sticky-c3 {
-      background: #f8fafc;
-    }
-
-    .c1-inner {
-      height: 46px;
-      padding: 0 11px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .phase-badge {
-      font-size: 11.5px;
       font-weight: 700;
-      color: #ffffff;
-      padding: 2px 7px;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-
-    .c1-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .c2-inner {
-      padding: 0 8px;
-      font-size: 12.5px;
-      color: var(--text-sub);
-      text-align: center;
-      white-space: nowrap;
-      line-height: 1.3;
-    }
-
-    .c3-inner {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .time-th {
-      min-width: 36px;
-      width: 36px;
-      text-align: center;
-    }
-
-    .time-th.hour-mode {
-      min-width: 34px;
-      width: 34px;
-      font-size: 11.5px;
-    }
-
-    .time-th.week-mode {
-      min-width: 72px;
-      width: 72px;
-    }
-
-    .time-th.wknd {
-      background: #1e2d4a !important;
-      color: #94a3b8 !important;
-    }
-
-    .time-th.work-hour {
-      background: #192b49 !important;
-      color: #f8fafc !important;
-    }
-
-    .time-th.off-hour {
-      background: #111927 !important;
-      color: #64748b !important;
-    }
-
-    .time-th.today-col {
-      background: #991b1b !important;
-      color: #fecaca !important;
-    }
-
-    .timeline-td {
-      position: relative;
-      height: 46px;
-      padding: 0 !important;
-    }
-
-    .grid-track {
-      display: flex;
-      height: 100%;
-      width: 100%;
-    }
-
-    .grid-unit {
-      flex-shrink: 0;
-      height: 100%;
-      border-right: 1px solid #f1f5f9;
-    }
-
-    .grid-unit.wknd,
-    .grid-unit.off-hour {
-      background: #f8fafc;
-    }
-
-    .grid-unit.day-sep {
-      border-right: 1px solid #cbd5e1;
-    }
-
-    .today-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: #ef4444;
-      z-index: 4;
+      text-anchor: middle;
+      dominant-baseline: central;
       pointer-events: none;
+      user-select: none;
     }
 
-    .gantt-bar {
-      position: absolute;
-      top: 10px;
-      height: 26px;
-      border-radius: 5px;
-      display: flex;
-      align-items: center;
-      z-index: 3;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
-      transition: left 0.14s ease, width 0.14s ease;
-    }
-
-    .gantt-bar-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 5px;
-      opacity: 0.24;
-    }
-
-    .gantt-bar-done {
-      height: 100%;
-      border-radius: 5px;
-      transition: width 0.18s ease;
-    }
-
-    .gantt-bar-pct {
-      position: absolute;
-      left: calc(100% + 8px);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
+    .node-role {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-anchor: middle;
       pointer-events: none;
+      user-select: none;
     }
 
-    .gantt-diamond {
-      position: absolute;
-      top: 15px;
-      width: 17px;
-      height: 17px;
-      transform: translateX(-50%) rotate(45deg);
-      border-radius: 3px;
-      z-index: 4;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
-    }
-
-    .gantt-diamond-text {
-      position: absolute;
-      top: 14px;
-      transform: translateX(15px);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      z-index: 4;
-    }
-
-    /* 모달 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 70;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-panel {
-      background: #ffffff;
-      border-radius: 10px;
-      width: 100%;
-      max-width: 700px;
-      max-height: 86vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
-    }
-
-    .modal-panel.sm {
-      max-width: 510px;
-    }
-
-    .modal-head {
-      padding: 15px 18px;
-      background: #162238;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-head h3 {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .modal-x {
-      background: transparent;
-      border: none;
-      color: #cbd5e1;
-      font-size: 20px;
-      cursor: pointer;
-      padding: 0 4px;
-    }
-
-    .modal-x:hover {
-      color: #ffffff;
-    }
-
-    .modal-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .field-col {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field-col label {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .field-input {
-      border: 1px solid var(--border-mid);
-      border-radius: 6px;
-      padding: 8px 11px;
-      font-size: 14px;
-      color: var(--text-main);
-    }
-
-    .field-input:focus {
-      outline: none;
-      border-color: var(--accent-blue);
-    }
-
-    .field-grid-2 {
+    .analysis-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 16px;
+      border-top: 1px solid var(--line);
+      background: #fcfdff;
     }
 
-    .proj-list {
+    @media (max-width: 900px) {
+      .analysis-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-
-    .proj-row-card {
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #ffffff;
-    }
-
-    .proj-row-card.is-current {
-      border-color: var(--accent-blue);
-      background: #eff6ff;
-    }
-
-    .proj-row-main {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .proj-row-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 4px;
-    }
-
-    .proj-code-badge {
-      background: #dbeafe;
-      color: #1d4ed8;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .proj-active-badge {
-      background: #2563eb;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .proj-row-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .proj-row-meta {
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-
-    .proj-row-btns {
-      display: flex;
       gap: 6px;
-      flex-shrink: 0;
     }
 
-    .modal-foot {
-      padding: 12px 18px;
-      background: #f8fafc;
-      border-top: 1px solid var(--border-light);
+    .stat-card h3 {
+      font-size: 0.84rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
+      gap: 6px;
+    }
+
+    .stat-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-members {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .detail-banner {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      background: #eff6ff;
+      font-size: 0.85rem;
+      color: #1e3a8a;
+      display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: #162238;
-      color: #ffffff;
-      padding: 11px 17px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
-      opacity: 0;
-      transform: translateY(8px);
-      transition: all 0.18s ease;
-      pointer-events: none;
-      z-index: 120;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media print {
-      .sidebar, .sidebar-hover-edge, .resizer, .topbar-right, .modal-backdrop { display: none !important; }
-      body { height: auto; overflow: visible; background: #ffffff; }
-      .workspace, .main-area, .schedule-card, .gantt-scroll { overflow: visible !important; height: auto !important; }
     }
   </style>
 </head>
 <body>
-
-  <!-- 상단 타이틀 바 -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <button type="button" class="btn" id="btnTogglePinTop" title="사이드바 고정 / 자동 숨김 전환">📌 사이드바 고정</button>
-      <span class="doc-badge">Project Schedule 설정</span>
-      <span class="phase-tag-chip" id="topPhaseChip">PO ~ SAT</span>
-      <span class="date-pill-chip" id="topUpdatedChip">저장일시: -</span>
-    </div>
-
-    <div class="topbar-right">
-      <button type="button" class="btn btn-primary" id="btnOpenNewProj">+ 새 프로젝트</button>
-      <button type="button" class="btn btn-save" id="btnQuickSave">저장</button>
-      <button type="button" class="btn" id="btnOpenManageProj">프로젝트 관리</button>
-      <div class="seg-group" title="타임라인 표시 단위 (시운전: 시간별 / 전체 공정: 일별·주별)">
-        <button type="button" class="seg-btn" id="btnScaleHour">시간별</button>
-        <button type="button" class="seg-btn active" id="btnScaleDay">일별</button>
-        <button type="button" class="seg-btn" id="btnScaleWeek">주별</button>
+  <div class="container">
+    <header>
+      <div class="title-box">
+        <h1>🕸️ 소시오그램 (Sociogram) 관계·정서 연결망 지도</h1>
+        <p>노드를 드래그해 배치하고, 구성원 간 선호·상호결속·갈등 패턴과 RULER 정서 기후 포인트를 한눈에 확인하세요.</p>
       </div>
-      <button type="button" class="btn" id="btnGoToday">오늘 위치</button>
-      <button type="button" class="btn" id="btnCopyExcel">엑셀 복사</button>
-      <button type="button" class="btn" id="btnPrintDoc">인쇄 / PDF</button>
-    </div>
-  </header>
-
-  <div class="workspace sidebar-autohide" id="workspace">
-    <!-- 자동 숨김 상태에서 마우스를 가져가면 사이드바가 열리게 하는 좌측 감지 존 -->
-    <div class="sidebar-hover-edge" id="sidebarHoverEdge" title="마우스를 가져가면 일정 설정 사이드바가 열립니다">
-      <div class="sidebar-hover-pill"></div>
-    </div>
-
-    <!-- 좌측 다크 사이드바 -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sb-top-header">
-        <div class="sb-title-wrap">
-          <span>프로젝트 일정 설정</span>
-          <span class="sb-count-pill" id="sbTaskCountBadge">0건 등록</span>
-        </div>
-        <div class="sb-header-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="btnAddScheduleItem">+ 항목 추가</button>
-          <button type="button" class="sb-pin-btn" id="sbBtnPin" title="사이드바 고정 / 자동 숨김 전환">📌 고정</button>
-        </div>
+      <div class="header-actions">
+        <button class="btn" onclick="loadSampleData()">📋 예시 데이터 불러오기</button>
+        <button class="btn" onclick="autoCircleLayout()">🔄 원형 자동 정렬</button>
+        <button class="btn" onclick="exportPNG()">🖼️ 이미지 저장</button>
+        <button class="btn btn-danger" onclick="clearAll()">🗑️ 전체 초기화</button>
       </div>
+    </header>
 
-      <!-- 프로젝트 기본 정보 입력 -->
-      <div class="sb-section">
-        <div class="sb-label-row">
-          <span>프로젝트 코드(WBS) &amp; 고객사</span>
-          <span id="sbActiveProjCode" style="color:#60a5fa; font-weight:700;">-</span>
+    <div class="main-grid">
+      <!-- 좌측 컨트롤 패널 -->
+      <aside class="panel">
+        <div class="panel-title">
+          <span>1. 구성원 추가 및 관리</span>
+          <span id="memberCount" style="font-size:0.8rem; color:var(--muted);">0명</span>
         </div>
-        <div class="sb-grid-2">
-          <input type="text" id="sbWbsInput" class="sb-input" placeholder="WBS 코드" title="프로젝트 코드 / WBS" />
-          <input type="text" id="sbCustomerInput" class="sb-input" placeholder="고객사명" title="고객사명" />
-        </div>
-        <div class="sb-label-row" style="margin-top:2px;">
-          <span>프로젝트명</span>
-        </div>
-        <input type="text" id="sbProjNameInput" class="sb-input" placeholder="프로젝트명 입력" title="프로젝트명" />
-
-        <div class="sb-quick-btns" style="margin-top:2px;">
-          <button type="button" class="sb-dark-btn accent-blue" id="sbBtnNewProj">+ 새 프로젝트</button>
-          <button type="button" class="sb-dark-btn accent-teal" id="sbBtnSaveProj">현재 저장</button>
-          <button type="button" class="sb-dark-btn" id="sbBtnShift7">+7일 순연</button>
-        </div>
-
-        <div class="sb-filter-row" id="sbPhaseFilterRow" style="margin-top:2px;">
-          <button type="button" class="sb-filter-btn active" data-phase-filter="ALL">전체</button>
-          <button type="button" class="sb-filter-btn" data-phase-filter="PO">발주/설계</button>
-          <button type="button" class="sb-filter-btn" data-phase-filter="MFG">제작/FAT</button>
-          <button type="button" class="sb-filter-btn" data-phase-filter="SAT">납품/시운전</button>
-        </div>
-      </div>
-
-      <div class="sb-list-toolbar">
-        <span>공정 항목 (날짜·시간 설정 · ▲/▼ 이동 · ✕ 삭제)</span>
-        <span id="sbFilterHint">전체 표시</span>
-      </div>
-
-      <!-- 공정 항목 목록 -->
-      <div class="task-list-container" id="taskListContainer"></div>
-
-      <!-- 사이드바 하단 백업/관리 버튼 -->
-      <div class="sb-footer">
-        <button type="button" class="sb-dark-btn" id="sbBtnManageModal">프로젝트 관리</button>
-        <button type="button" class="sb-dark-btn" id="sbBtnExportJson">JSON 백업</button>
-        <button type="button" class="sb-dark-btn" id="sbBtnImportJson">JSON 복원</button>
-      </div>
-    </aside>
-
-    <!-- 리사이저 (고정 모드에서만 활성화) -->
-    <div class="resizer" id="resizer"></div>
-
-    <!-- 우측 메인 일정표 영역 -->
-    <main class="main-area">
-      <!-- 상단 메타 요약 스트립 -->
-      <section class="info-strip">
-        <div class="info-items">
-          <div class="info-pair">
-            <span class="k">Project Code</span>
-            <span class="v" id="stripWbs">-</span>
+        <div class="form-group">
+          <div class="row">
+            <input type="text" id="memberNameInput" placeholder="이름 입력 (예: 지민)" maxlength="10" onkeydown="if(event.key==='Enter') addMember()" />
+            <button class="btn btn-primary" onclick="addMember()">추가</button>
           </div>
-          <span class="info-divider"></span>
-          <div class="info-pair">
-            <span class="k">Project Name</span>
-            <span class="v" id="stripProjName">-</span>
-          </div>
-          <span class="info-divider"></span>
-          <div class="info-pair">
-            <span class="k">Customer</span>
-            <span class="v" id="stripCustomer">-</span>
+          <div class="chip-list" id="memberChipList"></div>
+        </div>
+
+        <div class="panel-title">
+          <span>2. 관계 화살표 연결</span>
+        </div>
+        <div class="form-group">
+          <label>보내는 사람 → 받는 사람</label>
+          <div class="row">
+            <select id="fromSelect"></select>
+            <select id="toSelect"></select>
           </div>
         </div>
-        <div class="info-items">
-          <div class="info-pair">
-            <span class="k">Timeline</span>
-            <span class="v" id="stripPeriod">-</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 상단 4분할 KPI 카드 -->
-      <section class="kpi-grid">
-        <div class="kpi-card c-blue">
-          <span class="kpi-title">전체 일정 기간</span>
-          <span class="kpi-main-val blue" id="kpiDateSpan">-</span>
-          <span class="kpi-sub-val" id="kpiSpanSub">발주 착수 ~ 최종 시운전</span>
-        </div>
-        <div class="kpi-card c-red">
-          <span class="kpi-title">총 소요 일수</span>
-          <span class="kpi-main-val" id="kpiTotalDays">-</span>
-          <span class="kpi-sub-val" id="kpiItemCountSub">등록 공정 0건</span>
-        </div>
-        <div class="kpi-card c-teal">
-          <span class="kpi-title">전체 평균 진행률</span>
-          <span class="kpi-main-val teal" id="kpiAvgPct">0%</span>
-          <span class="kpi-sub-val" id="kpiCompletedSub">완료 항목 0건</span>
-        </div>
-        <div class="kpi-card c-navy">
-          <span class="kpi-title">주요 마일스톤(단일일)</span>
-          <span class="kpi-main-val" id="kpiMilestoneCount">0개</span>
-          <span class="kpi-sub-val" id="kpiNextMilestone">다음 마일스톤: -</span>
-        </div>
-      </section>
-
-      <!-- 간트 차트 & 상세 일정표 -->
-      <section class="schedule-card">
-        <div class="schedule-card-head">
-          <span class="schedule-card-head-title">
-            <span>상세 공정 간트 스케줄 (발주 ~ 시운전)</span>
-            <span class="scale-mode-badge" id="scaleModeBadge">일별 보기</span>
-          </span>
-          <div class="legend-bar" id="legendBar"></div>
-        </div>
-
-        <div class="gantt-scroll" id="ganttScroll">
-          <table class="gantt-table" id="ganttTable">
-            <thead id="ganttThead"></thead>
-            <tbody id="ganttTbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- 모달 1: 새 프로젝트 생성 -->
-  <div class="modal-backdrop" id="newProjModal" aria-hidden="true">
-    <div class="modal-panel sm">
-      <div class="modal-head">
-        <h3>새 프로젝트 일정 만들기</h3>
-        <button type="button" class="modal-x" data-close-modal="newProjModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="field-grid-2">
-          <div class="field-col">
-            <label for="mNewWbs">프로젝트 코드 / WBS</label>
-            <input type="text" id="mNewWbs" class="field-input" placeholder="예: PRJ-2026-03" />
-          </div>
-          <div class="field-col">
-            <label for="mNewCustomer">고객사명</label>
-            <input type="text" id="mNewCustomer" class="field-input" placeholder="예: (주)현대제철" />
-          </div>
-        </div>
-        <div class="field-col">
-          <label for="mNewName">프로젝트명</label>
-          <input type="text" id="mNewName" class="field-input" placeholder="예: 고압 인버터 패널 교체 및 시운전" />
-        </div>
-        <div class="field-grid-2">
-          <div class="field-col">
-            <label for="mNewStart">발주(착수) 기준일</label>
-            <input type="date" id="mNewStart" class="field-input" />
-          </div>
-          <div class="field-col">
-            <label for="mNewTemplate">초기 공정 구성</label>
-            <select id="mNewTemplate" class="field-input">
-              <option value="standard">발주 ~ 시운전 표준 공정 (11개)</option>
-              <option value="blank">빈 공정 시작 (1개 기본 항목)</option>
+        <div class="form-group">
+          <label>관계 유형</label>
+          <div class="row">
+            <select id="relationTypeSelect">
+              <option value="positive">💙 선호·신뢰 (단방향 선택)</option>
+              <option value="conflict">❤️ 갈등·거부 (긴장·거리두기)</option>
             </select>
+            <button class="btn btn-primary" onclick="addEdge()">연결</button>
+          </div>
+          <p style="font-size:0.76rem; color:var(--muted);">
+            * 두 사람이 서로 '선호·신뢰'로 연결하면 자동으로 <strong>상호 연결 쌍(초록 양방향)</strong>이 됩니다.
+          </p>
+        </div>
+
+        <div class="panel-title">
+          <span>3. 현재 연결 목록</span>
+          <span id="edgeCount" style="font-size:0.8rem; color:var(--muted);">0건</span>
+        </div>
+        <div class="edge-list" id="edgeList"></div>
+      </aside>
+
+      <!-- 우측 소시오그램 캔버스 및 분석 -->
+      <section class="canvas-card">
+        <div class="legend-bar">
+          <div class="legend-items">
+            <span class="legend-item"><span class="dot" style="background:var(--star-bg); border-color:var(--star-border);"></span>인기형·핵심 연결자</span>
+            <span class="legend-item"><span class="dot" style="background:var(--mutual-bg); border-color:var(--mutual-border);"></span>상호 연결 쌍·소그룹</span>
+            <span class="legend-item"><span class="dot" style="background:var(--isolate-bg); border-color:var(--isolate-border);"></span>주변부·고립형</span>
+            <span class="legend-item"><span class="dot" style="background:var(--conflict-bg); border-color:var(--conflict-border);"></span>갈등·거부 패턴</span>
+          </div>
+          <div class="legend-items">
+            <span class="legend-item"><span class="line-sample" style="border-color:#2563eb;"></span>선호(단방향)</span>
+            <span class="legend-item"><span class="line-sample" style="border-color:#16a34a; border-width:3px;"></span>상호연결(양방향)</span>
+            <span class="legend-item"><span class="line-sample" style="border-color:#ef4444; border-top-style:dashed;"></span>갈등·거부</span>
           </div>
         </div>
-      </div>
-      <div class="modal-foot">
-        <span style="font-size:12.5px; color:var(--text-sub);">생성 즉시 해당 프로젝트 화면으로 전환됩니다.</span>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn btn-sm" data-close-modal="newProjModal">취소</button>
-          <button type="button" class="btn btn-primary btn-sm" id="btnCreateNewProjConfirm">프로젝트 생성</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 모달 2: 프로젝트 저장 및 관리 -->
-  <div class="modal-backdrop" id="manageProjModal" aria-hidden="true">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <h3>프로젝트 저장 및 관리</h3>
-        <button type="button" class="modal-x" data-close-modal="manageProjModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <span style="font-size:13.5px; font-weight:700; color:var(--text-sub);" id="modalProjCountText">총 0개 프로젝트</span>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-save btn-sm" id="btnModalSaveNow">현재 프로젝트 저장</button>
-            <button type="button" class="btn btn-sm" id="btnModalExportAll">전체 JSON 내보내기</button>
-            <button type="button" class="btn btn-sm" id="btnModalImportTrigger">JSON 불러오기</button>
-            <input type="file" id="jsonUploadInput" accept=".json" style="display:none;" />
+        <div class="svg-wrap" id="svgWrap">
+          <svg id="sociogramSvg" viewBox="0 0 860 540" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <marker id="arrow-positive" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+              </marker>
+              <marker id="arrow-mutual" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
+              </marker>
+              <marker id="arrow-conflict" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ef4444" />
+              </marker>
+            </defs>
+            <g id="edgesLayer"></g>
+            <g id="nodesLayer"></g>
+          </svg>
+        </div>
+
+        <div class="detail-banner" id="detailBanner">
+          <span>💡 원을 클릭하면 해당 구성원의 관계 지표와 RULER 공동 조절 가이드를 확인할 수 있습니다.</span>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="stat-card" style="border-left: 4px solid var(--star-border);">
+            <h3>⭐ 인기형·핵심 연결자</h3>
+            <div class="stat-members" id="statStars">-</div>
+            <p>다수 신뢰·선택 허브. 가교 역할로 고립된 구성원 연결 촉진</p>
+          </div>
+          <div class="stat-card" style="border-left: 4px solid var(--mutual-border);">
+            <h3>🤝 상호 연결 쌍·소그룹</h3>
+            <div class="stat-members" id="statMutual">-</div>
+            <p>양방향 정서적 안전 기지. 배타적 파벌 고착 여부 점검</p>
+          </div>
+          <div class="stat-card" style="border-left: 4px solid var(--isolate-border);">
+            <h3>🌫️ 주변부·고립형</h3>
+            <div class="stat-members" id="statIsolates">-</div>
+            <p>비가시적 소외 위치. 1:1 안부·짝 활동으로 소속감 다리 놓기</p>
+          </div>
+          <div class="stat-card" style="border-left: 4px solid var(--conflict-border);">
+            <h3>⚡ 갈등·거부 패턴</h3>
+            <div class="stat-members" id="statConflict">-</div>
+            <p>마찰·거부 집중 지점. 낙인 대신 감정 헌장·구조적 중재 필요</p>
           </div>
         </div>
-        <div class="proj-list" id="modalProjList"></div>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-danger btn-sm" id="btnModalResetSample">샘플 데이터 초기화</button>
-        <button type="button" class="btn btn-sm" data-close-modal="manageProjModal">닫기</button>
-      </div>
+      </section>
     </div>
   </div>
-
-  <div class="toast" id="toast"></div>
 
   <script>
-    const PHASES = {
-      PO:  { label: '발주/착수', color: '#2563eb' },
-      ENG: { label: '설계',      color: '#7c3aed' },
-      MFG: { label: '제작/조달', color: '#d97706' },
-      FAT: { label: '공장시험',  color: '#059669' },
-      DEL: { label: '납품/설치', color: '#0891b2' },
-      SAT: { label: '시운전',    color: '#db2777' }
+    const STORAGE_KEY = 'ruler_sociogram_v1';
+
+    let state = {
+      nodes: [], // { id, name, x, y }
+      edges: []  // { id, from, to, type: 'positive' | 'conflict' }
     };
 
-    const STORAGE_KEY = 'prj_schedule_slate_v8';
-    let sidebarHideTimer = null;
-
-    function parseDate(str) {
-      if (!str) return new Date();
-      const [y, m, d] = str.split('-').map(Number);
-      return new Date(y, m - 1, d);
-    }
-
-    function parseDateTime(dateStr, timeStr, fallbackTime = '09:00') {
-      const base = parseDate(dateStr);
-      const tStr = (timeStr && /^\d{2}:\d{2}$/.test(timeStr)) ? timeStr : fallbackTime;
-      const [hh, mm] = tStr.split(':').map(Number);
-      return new Date(base.getFullYear(), base.getMonth(), base.getDate(), hh || 0, mm || 0, 0, 0);
-    }
-
-    function formatDate(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function formatShortDate(str) {
-      if (!str) return '-';
-      const [, m, d] = str.split('-');
-      return `${m}/${d}`;
-    }
-
-    function addDays(date, days) {
-      const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-      copy.setDate(copy.getDate() + Number(days || 0));
-      return copy;
-    }
-
-    function diffDays(d1, d2) {
-      const u1 = Date.UTC(d1.getFullYear(), d1.getMonth(), d1.getDate());
-      const u2 = Date.UTC(d2.getFullYear(), d2.getMonth(), d2.getDate());
-      return Math.floor((u2 - u1) / (1000 * 60 * 60 * 24));
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    function uid(prefix = 'id') {
-      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-    }
-
-    function nowStamp() {
-      const dt = new Date();
-      const p = (n) => String(n).padStart(2, '0');
-      return `${dt.getFullYear()}-${p(dt.getMonth() + 1)}-${p(dt.getDate())} ${p(dt.getHours())}:${p(dt.getMinutes())}`;
-    }
-
-    function normalizeTask(t) {
-      return {
-        ...t,
-        startTime: t.startTime || '09:00',
-        endTime: t.endTime || (t.type === 'milestone' ? (t.startTime || '14:00') : '18:00')
-      };
-    }
-
-    function buildStandardTasks(baseStr) {
-      const base = parseDate(baseStr || '2026-12-10');
-      const d = (offset) => formatDate(addDays(base, offset));
-      return [
-        { id: uid('t'), phase: 'PO',  name: '고객 발주 접수 (PO Receipt)', type: 'milestone', start: d(0),  startTime: '10:00', end: d(0),  endTime: '10:00', progress: 100 },
-        { id: uid('t'), phase: 'PO',  name: 'Kick-off 미팅 및 사양 확정',  type: 'range',     start: d(1),  startTime: '09:00', end: d(5),  endTime: '18:00', progress: 100 },
-        { id: uid('t'), phase: 'ENG', name: '기본 및 상세 회로 설계',       type: 'range',     start: d(6),  startTime: '09:00', end: d(16), endTime: '18:00', progress: 60 },
-        { id: uid('t'), phase: 'ENG', name: '도면 승인 (Customer Approval)', type: 'milestone', start: d(19), startTime: '15:00', end: d(19), endTime: '15:00', progress: 0 },
-        { id: uid('t'), phase: 'MFG', name: '주요 자재 및 드라이브 발주/입고', type: 'range',  start: d(12), startTime: '09:00', end: d(29), endTime: '18:00', progress: 25 },
-        { id: uid('t'), phase: 'MFG', name: '제어반 판넬 제작 및 배선',    type: 'range',     start: d(26), startTime: '09:00', end: d(40), endTime: '18:00', progress: 0 },
-        { id: uid('t'), phase: 'FAT', name: '공장 검수 시험 (FAT)',        type: 'range',     start: d(41), startTime: '09:00', end: d(43), endTime: '18:00', progress: 0 },
-        { id: uid('t'), phase: 'DEL', name: '포장 및 현장 납품 (Delivery)', type: 'milestone', start: d(46), startTime: '10:00', end: d(46), endTime: '10:00', progress: 0 },
-        { id: uid('t'), phase: 'DEL', name: '현장 설치 및 케이블 결선',    type: 'range',     start: d(47), startTime: '09:00', end: d(55), endTime: '18:00', progress: 0 },
-        { id: uid('t'), phase: 'SAT', name: '무부하/부하 시운전 (Commissioning)', type: 'range', start: d(56), startTime: '09:00', end: d(57), endTime: '18:00', progress: 0 },
-        { id: uid('t'), phase: 'SAT', name: '최종 검수 및 인수인계 (Handover)', type: 'milestone', start: d(58), startTime: '16:00', end: d(58), endTime: '16:00', progress: 0 }
-      ];
-    }
-
-    function createDefaultStore() {
-      const p1 = 'proj_1';
-      const p2 = 'proj_2';
-      return {
-        activeProjectId: p1,
-        scale: 'day',
-        phaseFilter: 'ALL',
-        sidebarPinned: false,
-        projects: [
-          {
-            id: p1,
-            wbs: 'PRJ-2026-01',
-            name: '자동화 제어반 및 드라이브 시스템 구축',
-            customer: '(주)한국산업플랜트',
-            updatedAt: '2026-12-10 14:00',
-            tasks: buildStandardTasks('2026-12-10')
-          },
-          {
-            id: p2,
-            wbs: 'PRJ-2026-02',
-            name: '압연 라인 PLC 업그레이드 및 시운전',
-            customer: '포항스틸테크',
-            updatedAt: '2026-12-10 14:00',
-            tasks: buildStandardTasks('2026-12-16')
-          }
-        ]
-      };
-    }
-
-    let store = loadStore();
-
-    function loadStore() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
-            if (!parsed.projects.some(p => p.id === parsed.activeProjectId)) {
-              parsed.activeProjectId = parsed.projects[0].id;
-            }
-            parsed.projects.forEach(p => {
-              p.tasks = (p.tasks || []).map(normalizeTask);
-            });
-            parsed.phaseFilter = parsed.phaseFilter || 'ALL';
-            parsed.sidebarPinned = Boolean(parsed.sidebarPinned);
-            parsed.scale = ['hour', 'day', 'week'].includes(parsed.scale) ? parsed.scale : 'day';
-            return parsed;
-          }
-        }
-      } catch (e) {}
-      return createDefaultStore();
-    }
-
-    function saveStore(stamp = false) {
-      const cur = getActiveProject();
-      if (stamp && cur) {
-        cur.updatedAt = nowStamp();
-      }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-      syncHeaderAndStrip();
-    }
-
-    function getActiveProject() {
-      return store.projects.find(p => p.id === store.activeProjectId) || store.projects[0];
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    /* 사이드바 고정 / 자동 숨김 제어 */
-    function openAutoHideSidebar() {
-      if (store.sidebarPinned) return;
-      clearTimeout(sidebarHideTimer);
-      document.getElementById('workspace').classList.add('sidebar-hover-open');
-    }
-
-    function scheduleCloseAutoHideSidebar() {
-      if (store.sidebarPinned) return;
-      clearTimeout(sidebarHideTimer);
-      sidebarHideTimer = setTimeout(() => {
-        const sidebarEl = document.getElementById('sidebar');
-        if (sidebarEl.matches(':hover')) return;
-        if (document.activeElement && sidebarEl.contains(document.activeElement)) return;
-        document.getElementById('workspace').classList.remove('sidebar-hover-open');
-      }, 220);
-    }
-
-    function applySidebarPinState(pinned, notify = false) {
-      store.sidebarPinned = Boolean(pinned);
-      saveStore(false);
-      clearTimeout(sidebarHideTimer);
-
-      const ws = document.getElementById('workspace');
-      const topPinBtn = document.getElementById('btnTogglePinTop');
-      const sbPinBtn = document.getElementById('sbBtnPin');
-
-      if (store.sidebarPinned) {
-        ws.classList.remove('sidebar-autohide', 'sidebar-hover-open');
-        topPinBtn.textContent = '📌 고정 해제 (자동숨김)';
-        topPinBtn.classList.add('is-pinned');
-        sbPinBtn.textContent = '📌 고정됨';
-        sbPinBtn.classList.add('pinned');
-        if (notify) showToast('사이드바가 화면에 고정되었습니다.');
-      } else {
-        ws.classList.add('sidebar-autohide');
-        ws.classList.remove('sidebar-hover-open');
-        topPinBtn.textContent = '📌 사이드바 고정';
-        topPinBtn.classList.remove('is-pinned');
-        sbPinBtn.textContent = '📌 고정';
-        sbPinBtn.classList.remove('pinned');
-        if (notify) showToast('사이드바 자동 숨김 모드입니다. 좌측 끝에 마우스를 올리면 열립니다.');
-      }
-    }
-
-    function toggleSidebarPin() {
-      applySidebarPinState(!store.sidebarPinned, true);
-    }
-
-    function initSidebarHoverBehavior() {
-      const hoverEdge = document.getElementById('sidebarHoverEdge');
-      const sidebar = document.getElementById('sidebar');
-
-      hoverEdge.addEventListener('mouseenter', openAutoHideSidebar);
-      hoverEdge.addEventListener('click', openAutoHideSidebar);
-
-      sidebar.addEventListener('mouseenter', () => {
-        if (!store.sidebarPinned) {
-          clearTimeout(sidebarHideTimer);
-        }
-      });
-
-      sidebar.addEventListener('mouseleave', () => {
-        if (!store.sidebarPinned) {
-          scheduleCloseAutoHideSidebar();
-        }
-      });
-
-      sidebar.addEventListener('focusout', () => {
-        if (!store.sidebarPinned) {
-          setTimeout(() => {
-            if (!sidebar.matches(':hover') && (!document.activeElement || !sidebar.contains(document.activeElement))) {
-              scheduleCloseAutoHideSidebar();
-            }
-          }, 120);
-        }
-      });
-    }
-
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.classList.add('open');
-        el.setAttribute('aria-hidden', 'false');
-      }
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.classList.remove('open');
-        el.setAttribute('aria-hidden', 'true');
-      }
-    }
-
-    function syncHeaderAndStrip() {
-      const proj = getActiveProject();
-      if (!proj) return;
-
-      document.getElementById('sbWbsInput').value = proj.wbs || '';
-      document.getElementById('sbCustomerInput').value = proj.customer || '';
-      document.getElementById('sbProjNameInput').value = proj.name || '';
-      document.getElementById('sbActiveProjCode').textContent = proj.wbs || '-';
-      document.getElementById('sbTaskCountBadge').textContent = `${(proj.tasks || []).length}건 등록`;
-
-      document.getElementById('stripWbs').textContent = proj.wbs || '-';
-      document.getElementById('stripProjName').textContent = proj.name || '-';
-      document.getElementById('stripCustomer').textContent = proj.customer || '-';
-      document.getElementById('topUpdatedChip').textContent = `저장일시: ${proj.updatedAt || '-'}`;
-    }
-
-    function renderLegend() {
-      const el = document.getElementById('legendBar');
-      el.innerHTML = Object.entries(PHASES).map(([, v]) => `
-        <span class="legend-item">
-          <span class="legend-swatch" style="background:${v.color};"></span>
-          ${v.label}
-        </span>
-      `).join('') + `
-        <span class="legend-item" style="margin-left:4px;">
-          <span style="display:inline-block;width:9px;height:9px;background:#162238;transform:rotate(45deg);margin-right:2px;"></span>
-          단일 시점(마일스톤)
-        </span>
-      `;
-    }
-
-    function setScale(mode) {
-      store.scale = ['hour', 'day', 'week'].includes(mode) ? mode : 'day';
-      saveStore(false);
-      document.getElementById('btnScaleHour').classList.toggle('active', store.scale === 'hour');
-      document.getElementById('btnScaleDay').classList.toggle('active', store.scale === 'day');
-      document.getElementById('btnScaleWeek').classList.toggle('active', store.scale === 'week');
-
-      const badgeText = {
-        hour: '시간별 보기 (시운전 정밀)',
-        day: '일별 보기',
-        week: '주별 보기 (발주~납품)'
-      }[store.scale];
-      document.getElementById('scaleModeBadge').textContent = badgeText;
-
-      renderSchedule();
-    }
-
-    function matchesPhaseFilter(phase) {
-      const f = store.phaseFilter || 'ALL';
-      if (f === 'ALL') return true;
-      if (f === 'PO') return phase === 'PO' || phase === 'ENG';
-      if (f === 'MFG') return phase === 'MFG' || phase === 'FAT';
-      if (f === 'SAT') return phase === 'DEL' || phase === 'SAT';
-      return true;
-    }
-
-    function setPhaseFilter(filterKey) {
-      store.phaseFilter = filterKey;
-      saveStore(false);
-      document.querySelectorAll('#sbPhaseFilterRow .sb-filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.phaseFilter === filterKey);
-      });
-      const labelMap = {
-        ALL: '전체 표시',
-        PO: '발주/설계 필터',
-        MFG: '제작/FAT 필터',
-        SAT: '납품/시운전 필터'
-      };
-      document.getElementById('sbFilterHint').textContent = labelMap[filterKey] || '전체 표시';
-      renderSidebar();
-      renderSchedule();
-    }
-
-    function renderSidebar() {
-      const proj = getActiveProject();
-      const allTasks = proj.tasks || [];
-      const container = document.getElementById('taskListContainer');
-
-      const filteredEntries = allTasks
-        .map((task, realIndex) => ({ task: normalizeTask(task), realIndex }))
-        .filter(({ task }) => matchesPhaseFilter(task.phase));
-
-      container.innerHTML = filteredEntries.map(({ task, realIndex }) => {
-        const isMilestone = task.type === 'milestone';
-        const phaseInfo = PHASES[task.phase] || PHASES.PO;
-        const isFirst = realIndex === 0;
-        const isLast = realIndex === allTasks.length - 1;
-
-        const phaseOpts = Object.entries(PHASES).map(([k, v]) =>
-          `<option value="${k}" ${task.phase === k ? 'selected' : ''}>${v.label}</option>`
-        ).join('');
-
-        return `
-          <div class="task-card ${isMilestone ? 'is-milestone' : ''}" data-task-id="${task.id}" style="border-left:3px solid ${phaseInfo.color};">
-            <div class="task-card-top">
-              <select class="card-phase-select" data-field="phase" title="공정 단계">
-                ${phaseOpts}
-              </select>
-              <input type="text" class="card-name-input" data-field="name" value="${escapeHtml(task.name)}" placeholder="공정명 입력" />
-              <button type="button" class="sb-icon-btn" data-action="move-up" ${isFirst ? 'disabled' : ''} title="위로 이동">▲</button>
-              <button type="button" class="sb-icon-btn" data-action="move-down" ${isLast ? 'disabled' : ''} title="아래로 이동">▼</button>
-              <button type="button" class="sb-icon-btn del" data-action="delete" title="항목 삭제">✕</button>
-            </div>
-            <div class="task-card-bottom">
-              <select class="card-type-select" data-field="type" title="일정 유형">
-                <option value="range" ${!isMilestone ? 'selected' : ''}>기간</option>
-                <option value="milestone" ${isMilestone ? 'selected' : ''}>단일시점</option>
-              </select>
-              <div class="card-dt-group">
-                <input type="date" class="card-date-input" data-field="start" value="${task.start}" title="${isMilestone ? '예상 일자' : '예상 시작일'}" />
-                <input type="time" class="card-time-input" data-field="startTime" value="${task.startTime || '09:00'}" title="${isMilestone ? '예상 시각' : '시작 시각'}" />
-              </div>
-              <div class="card-dt-group">
-                <input type="date" class="card-date-input" data-field="end" value="${isMilestone ? task.start : task.end}" ${isMilestone ? 'disabled' : ''} title="예상 종료일" />
-                <input type="time" class="card-time-input" data-field="endTime" value="${isMilestone ? (task.startTime || '09:00') : (task.endTime || '18:00')}" ${isMilestone ? 'disabled' : ''} title="종료 시각" />
-              </div>
-              <div class="card-prog-wrap" title="진행률 (%)">
-                <input type="number" class="card-prog-input" data-field="progress" min="0" max="100" value="${task.progress}" />
-                <span class="card-prog-unit">%</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function initSidebarEvents() {
-      const container = document.getElementById('taskListContainer');
-
-      container.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action]');
-        if (!btn || btn.disabled) return;
-
-        const card = btn.closest('.task-card');
-        if (!card) return;
-        const proj = getActiveProject();
-        const idx = proj.tasks.findIndex(t => t.id === card.dataset.taskId);
-        if (idx === -1) return;
-
-        const action = btn.dataset.action;
-
-        if (action === 'move-up' && idx > 0) {
-          const tmp = proj.tasks[idx - 1];
-          proj.tasks[idx - 1] = proj.tasks[idx];
-          proj.tasks[idx] = tmp;
-          saveStore(true);
-          renderSidebar();
-          renderSchedule();
-        } else if (action === 'move-down' && idx < proj.tasks.length - 1) {
-          const tmp = proj.tasks[idx + 1];
-          proj.tasks[idx + 1] = proj.tasks[idx];
-          proj.tasks[idx] = tmp;
-          saveStore(true);
-          renderSidebar();
-          renderSchedule();
-        } else if (action === 'delete') {
-          if (proj.tasks.length <= 1) {
-            showToast('최소 1개 이상의 공정 항목이 필요합니다.');
-            return;
-          }
-          const targetName = proj.tasks[idx].name || '항목';
-          proj.tasks.splice(idx, 1);
-          saveStore(true);
-          renderSidebar();
-          renderSchedule();
-          showToast(`'${targetName}' 항목을 삭제했습니다.`);
-        }
-      });
-
-      container.addEventListener('input', (e) => {
-        const target = e.target;
-        if (target.dataset.field !== 'name') return;
-        const card = target.closest('.task-card');
-        if (!card) return;
-        const proj = getActiveProject();
-        const task = proj.tasks.find(t => t.id === card.dataset.taskId);
-        if (!task) return;
-
-        task.name = target.value;
-        saveStore(false);
-        renderSchedule();
-      });
-
-      container.addEventListener('change', (e) => {
-        const target = e.target;
-        const field = target.dataset.field;
-        if (!field) return;
-        const card = target.closest('.task-card');
-        if (!card) return;
-        const proj = getActiveProject();
-        const task = proj.tasks.find(t => t.id === card.dataset.taskId);
-        if (!task) return;
-
-        if (field === 'phase') {
-          task.phase = target.value;
-          saveStore(true);
-          renderSidebar();
-          renderSchedule();
-        } else if (field === 'type') {
-          task.type = target.value;
-          if (task.type === 'milestone') {
-            task.end = task.start;
-            task.endTime = task.startTime || '09:00';
-          } else if (!task.endTime || task.endTime === task.startTime) {
-            task.endTime = '18:00';
-          }
-          saveStore(true);
-          renderSidebar();
-          renderSchedule();
-        } else if (field === 'start') {
-          if (!target.value) return;
-          task.start = target.value;
-          if (task.type === 'milestone') {
-            task.end = target.value;
-          } else if (task.end && task.start > task.end) {
-            task.end = task.start;
-          }
-          saveStore(true);
-          renderSidebar();
-          renderSchedule();
-        } else if (field === 'startTime') {
-          if (!target.value) return;
-          task.startTime = target.value;
-          if (task.type === 'milestone') {
-            task.endTime = target.value;
-          } else if (task.start === task.end && task.endTime && task.startTime > task.endTime) {
-            task.endTime = task.startTime;
-          }
-          saveStore(true);
-          renderSidebar();
-          renderSchedule();
-        } else if (field === 'end') {
-          if (!target.value) return;
-          task.end = target.value;
-          if (task.start && task.end < task.start) {
-            task.start = task.end;
-          }
-          saveStore(true);
-          renderSidebar();
-          renderSchedule();
-        } else if (field === 'endTime') {
-          if (!target.value) return;
-          task.endTime = target.value;
-          if (task.start === task.end && task.startTime && task.endTime < task.startTime) {
-            task.startTime = task.endTime;
-          }
-          saveStore(true);
-          renderSidebar();
-          renderSchedule();
-        } else if (field === 'progress') {
-          const val = Math.min(100, Math.max(0, Number(target.value) || 0));
-          task.progress = val;
-          target.value = val;
-          saveStore(true);
-          renderSchedule();
-        }
-      });
-    }
-
-    function addScheduleItem() {
-      const proj = getActiveProject();
-      const last = proj.tasks[proj.tasks.length - 1];
-      const base = last && last.end ? parseDate(last.end) : new Date();
-      const start = formatDate(addDays(base, 1));
-      const end = formatDate(addDays(base, 2));
-
-      proj.tasks.push({
-        id: uid('t'),
-        phase: last ? last.phase : 'SAT',
-        name: '신규 공정 항목',
-        type: 'range',
-        start,
-        startTime: '09:00',
-        end,
-        endTime: '18:00',
-        progress: 0
-      });
-
-      saveStore(true);
-      renderSidebar();
-      renderSchedule();
-      const listEl = document.getElementById('taskListContainer');
-      listEl.scrollTop = listEl.scrollHeight;
-    }
-
-    function shiftAllDates7Days() {
-      const proj = getActiveProject();
-      proj.tasks.forEach(t => {
-        if (t.start) t.start = formatDate(addDays(parseDate(t.start), 7));
-        if (t.end) t.end = formatDate(addDays(parseDate(t.end), 7));
-      });
-      saveStore(true);
-      renderSidebar();
-      renderSchedule();
-      showToast('현재 프로젝트 일정이 +7일 순연되었습니다.');
-    }
-
-    function renderSchedule() {
-      const proj = getActiveProject();
-      const allTasks = (proj.tasks || []).map(normalizeTask).filter(t => t.start && t.end);
-      const visibleTasks = allTasks.filter(t => matchesPhaseFilter(t.phase));
-      const chartTasks = visibleTasks.length > 0 ? visibleTasks : allTasks;
-      if (chartTasks.length === 0) return;
-
-      let minD = parseDate(chartTasks[0].start);
-      let maxD = parseDate(chartTasks[0].end);
-      let sumPct = 0;
-      let doneCount = 0;
-      let milestoneCount = 0;
-      const now = new Date();
-      const todayStr = formatDate(now);
-      const todayDate = parseDate(todayStr);
-
-      let nextMilestone = null;
-
-      allTasks.forEach(t => {
-        const s = parseDate(t.start);
-        const e = parseDate(t.end);
-        if (s < minD) minD = s;
-        if (e > maxD) maxD = e;
-        const p = Number(t.progress || 0);
-        sumPct += p;
-        if (p >= 100) doneCount++;
-        if (t.type === 'milestone') {
-          milestoneCount++;
-          if (s >= todayDate && (!nextMilestone || s < parseDate(nextMilestone.start))) {
-            nextMilestone = t;
-          }
-        }
-      });
-
-      const spanDays = diffDays(minD, maxD) + 1;
-      const avgPct = Math.round(sumPct / allTasks.length);
-
-      document.getElementById('stripPeriod').textContent = `${formatDate(minD)} ~ ${formatDate(maxD)} (${spanDays}d)`;
-      document.getElementById('kpiDateSpan').textContent = `${formatShortDate(formatDate(minD))} ~ ${formatShortDate(formatDate(maxD))}`;
-      document.getElementById('kpiSpanSub').textContent = `${formatDate(minD)} ~ ${formatDate(maxD)}`;
-      document.getElementById('kpiTotalDays').textContent = `${spanDays}일`;
-      document.getElementById('kpiItemCountSub').textContent = `전체 ${allTasks.length}건 · 표시 ${chartTasks.length}건`;
-      document.getElementById('kpiAvgPct').textContent = `${avgPct}%`;
-      document.getElementById('kpiCompletedSub').textContent = `완료 ${doneCount}건 / 전체 ${allTasks.length}건`;
-      document.getElementById('kpiMilestoneCount').textContent = `${milestoneCount}개`;
-      document.getElementById('kpiNextMilestone').textContent = nextMilestone
-        ? `다음: ${formatShortDate(nextMilestone.start)} ${nextMilestone.name}`
-        : '예정된 단일 마일스톤 없음';
-
-      const slots = [];
-      let colW = 36;
-
-      if (store.scale === 'hour') {
-        colW = 34;
-        // 시간별 보기는 표시 대상 공정의 시작일~종료일(최대 14일 범위)을 1시간 단위로 렌더링
-        const hStart = new Date(minD.getFullYear(), minD.getMonth(), minD.getDate(), 0, 0, 0);
-        const maxHourEnd = addDays(minD, 14);
-        const rawEnd = addDays(maxD, 1);
-        const hEnd = rawEnd > maxHourEnd ? maxHourEnd : rawEnd;
-
-        let cur = new Date(hStart);
-        while (cur < hEnd) {
-          const nextH = new Date(cur.getTime() + 3600 * 1000);
-          const hr = cur.getHours();
-          const dStr = formatDate(cur);
-          const isWork = hr >= 8 && hr < 18;
-          slots.push({
-            start: new Date(cur),
-            end: nextH,
-            groupLabel: `${dStr.slice(5).replace('-', '/')} (${['일','월','화','수','목','금','토'][cur.getDay()]})`,
-            subLabel: `${String(hr).padStart(2, '0')}시`,
-            isWknd: false,
-            isOffHour: !isWork,
-            isWorkHour: isWork,
-            isDayEnd: hr === 23,
-            isToday: dStr === todayStr && hr === now.getHours()
-          });
-          cur = nextH;
-        }
-      } else if (store.scale === 'day') {
-        colW = 36;
-        const chartStart = addDays(minD, -3);
-        const chartEnd = addDays(maxD, 5);
-        let cur = new Date(chartStart);
-        while (cur <= chartEnd) {
-          const dStr = formatDate(cur);
-          const dow = cur.getDay();
-          slots.push({
-            start: new Date(cur.getFullYear(), cur.getMonth(), cur.getDate(), 0, 0, 0),
-            end: addDays(cur, 1),
-            groupLabel: `${cur.getFullYear()}.${String(cur.getMonth() + 1).padStart(2, '0')}`,
-            subLabel: `${cur.getDate()}`,
-            isWknd: dow === 0 || dow === 6,
-            isOffHour: false,
-            isWorkHour: false,
-            isDayEnd: false,
-            isToday: dStr === todayStr
-          });
-          cur = addDays(cur, 1);
-        }
-      } else {
-        colW = 72;
-        const chartStart = addDays(minD, -3);
-        const chartEnd = addDays(maxD, 7);
-        let cur = new Date(chartStart);
-        const dow = cur.getDay();
-        const diffMon = dow === 0 ? -6 : 1 - dow;
-        cur = addDays(cur, diffMon);
-
-        while (cur <= chartEnd) {
-          const wEnd = addDays(cur, 6);
-          const wNext = addDays(cur, 7);
-          slots.push({
-            start: new Date(cur.getFullYear(), cur.getMonth(), cur.getDate(), 0, 0, 0),
-            end: wNext,
-            groupLabel: `${cur.getFullYear()}.${String(cur.getMonth() + 1).padStart(2, '0')}`,
-            subLabel: `${cur.getMonth() + 1}/${cur.getDate()}~`,
-            isWknd: false,
-            isOffHour: false,
-            isWorkHour: false,
-            isDayEnd: false,
-            isToday: todayDate >= cur && todayDate <= wEnd
-          });
-          cur = wNext;
-        }
-      }
-
-      const totalW = slots.length * colW;
-
-      const topGroups = [];
-      slots.forEach(s => {
-        const last = topGroups[topGroups.length - 1];
-        if (last && last.label === s.groupLabel) last.count++;
-        else topGroups.push({ label: s.groupLabel, count: 1 });
-      });
-
-      document.getElementById('ganttThead').innerHTML = `
-        <tr class="month-row">
-          <th class="sticky-c1" rowspan="2" style="padding:0 11px; text-align:left;">단계 / 공정 항목</th>
-          <th class="sticky-c2" rowspan="2">${store.scale === 'hour' ? '일정 (날짜·시각)' : '일정 (시작~종료)'}</th>
-          <th class="sticky-c3" rowspan="2">${store.scale === 'hour' ? '소요시간' : '소요'}</th>
-          ${topGroups.map(g => `<th colspan="${g.count}">${g.label}</th>`).join('')}
-        </tr>
-        <tr class="day-row">
-          ${slots.map(s => `
-            <th class="time-th ${store.scale === 'week' ? 'week-mode' : ''} ${store.scale === 'hour' ? 'hour-mode' : ''} ${s.isWknd ? 'wknd' : ''} ${s.isWorkHour ? 'work-hour' : ''} ${s.isOffHour ? 'off-hour' : ''} ${s.isToday ? 'today-col' : ''}">
-              ${s.subLabel}
-            </th>
-          `).join('')}
-        </tr>
-      `;
-
-      const startMs = slots[0].start.getTime();
-      const endMs = slots[slots.length - 1].end.getTime();
-      const spanMs = endMs - startMs;
-
-      const nowMs = now.getTime();
-      const showToday = nowMs >= startMs && nowMs <= endMs;
-      const todayPx = ((nowMs - startMs) / spanMs) * totalW;
-
-      document.getElementById('ganttTbody').innerHTML = chartTasks.map(task => {
-        const pInfo = PHASES[task.phase] || PHASES.PO;
-        const isMs = task.type === 'milestone';
-
-        const sDt = parseDateTime(task.start, task.startTime, '09:00');
-        const eDt = isMs
-          ? sDt
-          : parseDateTime(task.end, task.endTime, '18:00');
-
-        const sDayOnly = parseDate(task.start);
-        const eDayOnly = parseDate(task.end);
-        const days = isMs ? 1 : Math.max(1, diffDays(sDayOnly, eDayOnly) + 1);
-        const diffHours = Math.max(1, Math.round((eDt.getTime() - sDt.getTime()) / (1000 * 3600) * 10) / 10);
-
-        let dateDisp = '';
-        if (store.scale === 'hour') {
-          dateDisp = isMs
-            ? `${formatShortDate(task.start)} ${task.startTime || '09:00'}`
-            : `${formatShortDate(task.start)} ${task.startTime || '09:00'} ~ ${formatShortDate(task.end)} ${task.endTime || '18:00'}`;
-        } else {
-          dateDisp = isMs
-            ? `${formatShortDate(task.start)} (${task.startTime || '예상일'})`
-            : `${formatShortDate(task.start)} ~ ${formatShortDate(task.end)}`;
-        }
-
-        const durDisp = isMs
-          ? 'M/S'
-          : (store.scale === 'hour' ? `${diffHours}h` : `${days}일`);
-
-        let bStartMs, bEndMs;
-        if (store.scale === 'hour') {
-          bStartMs = sDt.getTime();
-          bEndMs = isMs ? sDt.getTime() : Math.max(sDt.getTime() + 1800 * 1000, eDt.getTime());
-        } else {
-          bStartMs = sDayOnly.getTime();
-          bEndMs = addDays(eDayOnly, 1).getTime();
-        }
-
-        const clampedStart = Math.max(startMs, bStartMs);
-        const clampedEnd = Math.min(endMs, bEndMs);
-        const isOutOfRange = clampedEnd < startMs || clampedStart > endMs;
-
-        const leftPx = ((clampedStart - startMs) / spanMs) * totalW;
-        const widthPx = Math.max(8, ((clampedEnd - clampedStart) / spanMs) * totalW);
-
-        let visualHtml = '';
-        if (!isOutOfRange) {
-          if (isMs) {
-            const cx = store.scale === 'hour' ? leftPx : (leftPx + colW / 2);
-            visualHtml = `
-              <div class="gantt-diamond" style="left:${cx}px; background:${pInfo.color};" title="${escapeHtml(task.name)} (${task.start} ${task.startTime || ''})"></div>
-              <span class="gantt-diamond-text" style="left:${cx}px;">${formatShortDate(task.start)} ${store.scale === 'hour' ? (task.startTime || '') : ''} ${escapeHtml(task.name)}</span>
-            `;
-          } else {
-            visualHtml = `
-              <div class="gantt-bar" style="left:${leftPx}px; width:${widthPx}px;" title="${escapeHtml(task.name)}: ${task.start} ${task.startTime || ''} ~ ${task.end} ${task.endTime || ''} (${task.progress}%)">
-                <div class="gantt-bar-track" style="background:${pInfo.color};"></div>
-                <div class="gantt-bar-done" style="width:${task.progress}%; background:${pInfo.color};"></div>
-                <span class="gantt-bar-pct">${task.progress}%</span>
-              </div>
-            `;
-          }
-        }
-
-        const gridHtml = slots.map(s =>
-          `<div class="grid-unit ${s.isWknd ? 'wknd' : ''} ${s.isOffHour ? 'off-hour' : ''} ${s.isDayEnd ? 'day-sep' : ''}" style="width:${colW}px;"></div>`
-        ).join('');
-
-        return `
-          <tr class="${isMs ? 'row-milestone-bg' : ''}">
-            <td class="sticky-c1">
-              <div class="c1-inner">
-                <span class="phase-badge" style="background:${pInfo.color};">${pInfo.label}</span>
-                <span class="c1-title" title="${escapeHtml(task.name)}">${escapeHtml(task.name)}</span>
-              </div>
-            </td>
-            <td class="sticky-c2">
-              <div class="c2-inner">${dateDisp}</div>
-            </td>
-            <td class="sticky-c3">
-              <span class="c3-inner">${durDisp}</span>
-            </td>
-            <td colspan="${slots.length}" class="timeline-td" style="width:${totalW}px;">
-              <div class="grid-track">${gridHtml}</div>
-              ${showToday ? `<div class="today-line" id="todayLineEl" style="left:${todayPx}px;"></div>` : ''}
-              ${visualHtml}
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function goToToday() {
-      const line = document.getElementById('todayLineEl');
-      const scroller = document.getElementById('ganttScroll');
-      if (line && scroller) {
-        scroller.scrollTo({ left: Math.max(0, parseFloat(line.style.left) - 220), behavior: 'smooth' });
-      } else {
-        showToast('현재 표시 범위 내에 오늘(현재 시각) 위치가 없습니다.');
-      }
-    }
-
-    function copyExcelTsv() {
-      const proj = getActiveProject();
-      const header = ['단계', '공정 항목', '유형', '시작일', '시작시각', '종료일', '종료시각', '소요일수', '진행률(%)'].join('\t');
-      const rows = (proj.tasks || []).map(t => {
-        const nt = normalizeTask(t);
-        const pLabel = (PHASES[nt.phase] || PHASES.PO).label;
-        const tLabel = nt.type === 'milestone' ? '단일시점' : '기간';
-        const days = nt.type === 'milestone' ? 1 : diffDays(parseDate(nt.start), parseDate(nt.end)) + 1;
-        return [pLabel, nt.name, tLabel, nt.start, nt.startTime, nt.end, nt.endTime, days, nt.progress].join('\t');
-      });
-      navigator.clipboard.writeText([header, ...rows].join('\n')).then(() => {
-        showToast('엑셀 붙여넣기용 데이터(TSV)가 복사되었습니다.');
-      });
-    }
-
-    function openNewProjModal() {
-      const idx = String(store.projects.length + 1).padStart(2, '0');
-      document.getElementById('mNewWbs').value = `PRJ-2026-${idx}`;
-      document.getElementById('mNewCustomer').value = '';
-      document.getElementById('mNewName').value = '';
-      document.getElementById('mNewStart').value = formatDate(new Date());
-      document.getElementById('mNewTemplate').value = 'standard';
-      openModal('newProjModal');
-      setTimeout(() => document.getElementById('mNewName').focus(), 40);
-    }
-
-    function createNewProjConfirm() {
-      const wbs = document.getElementById('mNewWbs').value.trim() || `PRJ-${store.projects.length + 1}`;
-      const customer = document.getElementById('mNewCustomer').value.trim() || '고객사 미지정';
-      const name = document.getElementById('mNewName').value.trim() || `신규 프로젝트 ${store.projects.length + 1}`;
-      const start = document.getElementById('mNewStart').value || formatDate(new Date());
-      const tpl = document.getElementById('mNewTemplate').value;
-
-      const tasks = tpl === 'blank'
-        ? [{ id: uid('t'), phase: 'PO', name: '착수 및 일정 수립', type: 'range', start, startTime: '09:00', end: formatDate(addDays(parseDate(start), 5)), endTime: '18:00', progress: 0 }]
-        : buildStandardTasks(start);
-
-      const newProj = {
-        id: uid('proj'),
-        wbs,
-        customer,
-        name,
-        updatedAt: nowStamp(),
-        tasks
-      };
-
-      store.projects.push(newProj);
-      store.activeProjectId = newProj.id;
-      saveStore(false);
-      closeModal('newProjModal');
-      renderSidebar();
-      renderSchedule();
-      showToast(`'${name}' 프로젝트가 생성되었습니다.`);
-    }
-
-    function openManageProjModal() {
-      renderManageProjList();
-      openModal('manageProjModal');
-    }
-
-    function renderManageProjList() {
-      document.getElementById('modalProjCountText').textContent = `총 ${store.projects.length}개 프로젝트`;
-      document.getElementById('modalProjList').innerHTML = store.projects.map(p => {
-        const isCur = p.id === store.activeProjectId;
-        const cnt = (p.tasks || []).length;
-        return `
-          <div class="proj-row-card ${isCur ? 'is-current' : ''}">
-            <div class="proj-row-main">
-              <div class="proj-row-title">
-                <span class="proj-code-badge">${escapeHtml(p.wbs)}</span>
-                <span class="proj-row-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span>
-                ${isCur ? '<span class="proj-active-badge">작업 중</span>' : ''}
-              </div>
-              <div class="proj-row-meta">
-                고객사: ${escapeHtml(p.customer || '-')} · 공정 ${cnt}건 · 저장: ${escapeHtml(p.updatedAt || '-')}
-              </div>
-            </div>
-            <div class="proj-row-btns">
-              ${!isCur ? `<button type="button" class="btn btn-primary btn-sm" data-m-act="select" data-m-id="${p.id}">열기</button>` : ''}
-              <button type="button" class="btn btn-sm" data-m-act="copy" data-m-id="${p.id}">복제</button>
-              <button type="button" class="btn btn-danger btn-sm" data-m-act="del" data-m-id="${p.id}">삭제</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function exportAllJson() {
-      const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `project_schedules_${formatDate(new Date())}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('전체 프로젝트 JSON 파일이 저장되었습니다.');
-    }
-
-    function importJsonFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
-            store = parsed;
-            if (!store.projects.some(p => p.id === store.activeProjectId)) {
-              store.activeProjectId = store.projects[0].id;
-            }
-            store.projects.forEach(p => {
-              p.tasks = (p.tasks || []).map(normalizeTask);
-            });
-            store.phaseFilter = store.phaseFilter || 'ALL';
-            store.sidebarPinned = Boolean(store.sidebarPinned);
-            store.scale = ['hour', 'day', 'week'].includes(store.scale) ? store.scale : 'day';
-            saveStore(false);
-            applySidebarPinState(store.sidebarPinned, false);
-            setScale(store.scale);
-            setPhaseFilter(store.phaseFilter);
-            renderSidebar();
-            renderSchedule();
-            renderManageProjList();
-            showToast('프로젝트 JSON 데이터를 불러왔습니다.');
-          } else {
-            showToast('유효한 프로젝트 일정 JSON 형식이 아닙니다.');
-          }
-        } catch (_) {
-          showToast('JSON 파일을 읽는 중 오류가 발생했습니다.');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    }
-
-    function resetSampleData() {
-      if (!confirm('모든 저장된 프로젝트를 기본 샘플 데이터로 초기화하시겠습니까?')) return;
-      store = createDefaultStore();
-      saveStore(false);
-      applySidebarPinState(false, false);
-      setScale('day');
-      setPhaseFilter('ALL');
-      renderSidebar();
-      renderSchedule();
-      renderManageProjList();
-      showToast('기본 샘플 데이터로 초기화되었습니다.');
-    }
-
-    function initResizer() {
-      const resizer = document.getElementById('resizer');
-      const sidebar = document.getElementById('sidebar');
-      let dragging = false;
-
-      resizer.addEventListener('mousedown', () => {
-        if (!store.sidebarPinned) return;
-        dragging = true;
-        resizer.classList.add('dragging');
-        document.body.style.cursor = 'col-resize';
-      });
-
-      window.addEventListener('mousemove', (e) => {
-        if (!dragging) return;
-        sidebar.style.width = `${Math.min(760, Math.max(410, e.clientX))}px`;
-      });
-
-      window.addEventListener('mouseup', () => {
-        if (!dragging) return;
-        dragging = false;
-        resizer.classList.remove('dragging');
-        document.body.style.cursor = '';
-      });
-    }
-
-    function bindEvents() {
-      document.getElementById('btnTogglePinTop').addEventListener('click', toggleSidebarPin);
-      document.getElementById('sbBtnPin').addEventListener('click', toggleSidebarPin);
-
-      ['sbWbsInput', 'sbCustomerInput', 'sbProjNameInput'].forEach(id => {
-        document.getElementById(id).addEventListener('input', (e) => {
-          const proj = getActiveProject();
-          if (id === 'sbWbsInput') proj.wbs = e.target.value;
-          if (id === 'sbCustomerInput') proj.customer = e.target.value;
-          if (id === 'sbProjNameInput') proj.name = e.target.value;
-          saveStore(false);
-        });
-      });
-
-      document.getElementById('btnOpenNewProj').addEventListener('click', openNewProjModal);
-      document.getElementById('sbBtnNewProj').addEventListener('click', openNewProjModal);
-      document.getElementById('btnCreateNewProjConfirm').addEventListener('click', createNewProjConfirm);
-
-      document.getElementById('btnQuickSave').addEventListener('click', () => {
-        saveStore(true);
-        showToast('현재 프로젝트 일정이 저장되었습니다.');
-      });
-      document.getElementById('sbBtnSaveProj').addEventListener('click', () => {
-        saveStore(true);
-        showToast('현재 프로젝트 일정이 저장되었습니다.');
-      });
-      document.getElementById('btnModalSaveNow').addEventListener('click', () => {
-        saveStore(true);
-        renderManageProjList();
-        showToast('현재 프로젝트 일정이 저장되었습니다.');
-      });
-
-      document.getElementById('btnOpenManageProj').addEventListener('click', openManageProjModal);
-      document.getElementById('sbBtnManageModal').addEventListener('click', openManageProjModal);
-
-      document.getElementById('btnScaleHour').addEventListener('click', () => setScale('hour'));
-      document.getElementById('btnScaleDay').addEventListener('click', () => setScale('day'));
-      document.getElementById('btnScaleWeek').addEventListener('click', () => setScale('week'));
-      document.getElementById('btnGoToday').addEventListener('click', goToToday);
-      document.getElementById('btnCopyExcel').addEventListener('click', copyExcelTsv);
-      document.getElementById('btnPrintDoc').addEventListener('click', () => window.print());
-
-      document.getElementById('btnAddScheduleItem').addEventListener('click', addScheduleItem);
-      document.getElementById('sbBtnShift7').addEventListener('click', shiftAllDates7Days);
-
-      document.querySelectorAll('#sbPhaseFilterRow .sb-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => setPhaseFilter(btn.dataset.phaseFilter));
-      });
-
-      document.getElementById('sbBtnExportJson').addEventListener('click', exportAllJson);
-      document.getElementById('btnModalExportAll').addEventListener('click', exportAllJson);
-      document.getElementById('sbBtnImportJson').addEventListener('click', () => {
-        document.getElementById('jsonUploadInput').click();
-      });
-      document.getElementById('btnModalImportTrigger').addEventListener('click', () => {
-        document.getElementById('jsonUploadInput').click();
-      });
-      document.getElementById('jsonUploadInput').addEventListener('change', importJsonFile);
-      document.getElementById('btnModalResetSample').addEventListener('click', resetSampleData);
-
-      document.getElementById('modalProjList').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-m-act]');
-        if (!btn) return;
-        const pid = btn.dataset.mId;
-        const act = btn.dataset.mAct;
-
-        if (act === 'select') {
-          store.activeProjectId = pid;
-          saveStore(false);
-          renderSidebar();
-          renderSchedule();
-          renderManageProjList();
-          closeModal('manageProjModal');
-          showToast(`'${getActiveProject().name}' 프로젝트를 열었습니다.`);
-        } else if (act === 'copy') {
-          const src = store.projects.find(p => p.id === pid);
-          if (!src) return;
-          const copied = {
-            id: uid('proj'),
-            wbs: src.wbs,
-            customer: src.customer,
-            name: `${src.name} (복사본)`,
-            updatedAt: nowStamp(),
-            tasks: (src.tasks || []).map(t => ({ ...t, id: uid('t') }))
-          };
-          store.projects.push(copied);
-          store.activeProjectId = copied.id;
-          saveStore(false);
-          renderSidebar();
-          renderSchedule();
-          renderManageProjList();
-          showToast('프로젝트가 복제되었습니다.');
-        } else if (act === 'del') {
-          if (store.projects.length <= 1) {
-            showToast('최소 1개 이상의 프로젝트는 유지되어야 합니다.');
-            return;
-          }
-          const target = store.projects.find(p => p.id === pid);
-          if (!target) return;
-          if (!confirm(`'${target.name}' 프로젝트를 삭제하시겠습니까?`)) return;
-          store.projects = store.projects.filter(p => p.id !== pid);
-          if (store.activeProjectId === pid) {
-            store.activeProjectId = store.projects[0].id;
-          }
-          saveStore(false);
-          renderSidebar();
-          renderSchedule();
-          renderManageProjList();
-          showToast('프로젝트가 삭제되었습니다.');
-        }
-      });
-
-      document.querySelectorAll('[data-close-modal]').forEach(btn => {
-        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-      });
-      document.querySelectorAll('.modal-backdrop').forEach(bg => {
-        bg.addEventListener('click', (e) => {
-          if (e.target === bg) closeModal(bg.id);
-        });
-      });
-    }
+    let selectedNodeId = null;
+    let draggingNodeId = null;
+    let dragOffset = { x: 0, y: 0 };
 
     function init() {
-      renderLegend();
-      bindEvents();
-      initSidebarHoverBehavior();
-      initSidebarEvents();
-      initResizer();
-      applySidebarPinState(store.sidebarPinned, false);
-      setScale(store.scale);
-      setPhaseFilter(store.phaseFilter || 'ALL');
-      syncHeaderAndStrip();
-      renderSidebar();
-      renderSchedule();
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+        } catch (e) {
+          loadSampleData(false);
+        }
+      } else {
+        loadSampleData(false);
+      }
+      renderAll();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadSampleData(confirmReset = true) {
+      if (confirmReset && state.nodes.length > 0 && !confirm('현재 데이터를 예시 데이터로 덮어쓸까요?')) return;
+
+      state = {
+        nodes: [
+          { id: 'n1', name: '서연', x: 430, y: 260 },
+          { id: 'n2', name: '민준', x: 300, y: 150 },
+          { id: 'n3', name: '지우', x: 560, y: 150 },
+          { id: 'n4', name: '하윤', x: 260, y: 340 },
+          { id: 'n5', name: '도윤', x: 590, y: 340 },
+          { id: 'n6', name: '수아', x: 740, y: 120 },
+          { id: 'n7', name: '현우', x: 130, y: 430 }
+        ],
+        edges: [
+          { id: 'e1', from: 'n2', to: 'n1', type: 'positive' },
+          { id: 'e2', from: 'n1', to: 'n2', type: 'positive' },
+          { id: 'e3', from: 'n3', to: 'n1', type: 'positive' },
+          { id: 'e4', from: 'n1', to: 'n3', type: 'positive' },
+          { id: 'e5', from: 'n2', to: 'n3', type: 'positive' },
+          { id: 'e6', from: 'n4', to: 'n1', type: 'positive' },
+          { id: 'e7', from: 'n5', to: 'n1', type: 'positive' },
+          { id: 'e8', from: 'n6', to: 'n3', type: 'positive' },
+          { id: 'e9', from: 'n2', to: 'n7', type: 'conflict' },
+          { id: 'e10', from: 'n4', to: 'n7', type: 'conflict' },
+          { id: 'e11', from: 'n7', to: 'n4', type: 'conflict' }
+        ]
+      };
+      selectedNodeId = 'n1';
+      saveState();
+      renderAll();
+    }
+
+    function clearAll() {
+      if (!confirm('모든 구성원과 연결 관계를 초기화할까요?')) return;
+      state = { nodes: [], edges: [] };
+      selectedNodeId = null;
+      saveState();
+      renderAll();
+    }
+
+    function addMember() {
+      const input = document.getElementById('memberNameInput');
+      const name = input.value.trim();
+      if (!name) return;
+      if (state.nodes.some(n => n.name === name)) {
+        alert('이미 등록된 이름입니다.');
+        return;
+      }
+      const angle = (state.nodes.length * 0.9) % (Math.PI * 2);
+      const x = Math.round(430 + Math.cos(angle) * 160);
+      const y = Math.round(270 + Math.sin(angle) * 140);
+      const id = 'n_' + Date.now();
+      state.nodes.push({ id, name, x, y });
+      input.value = '';
+      saveState();
+      renderAll();
+    }
+
+    function removeMember(id) {
+      state.nodes = state.nodes.filter(n => n.id !== id);
+      state.edges = state.edges.filter(e => e.from !== id && e.to !== id);
+      if (selectedNodeId === id) selectedNodeId = null;
+      saveState();
+      renderAll();
+    }
+
+    function addEdge() {
+      const from = document.getElementById('fromSelect').value;
+      const to = document.getElementById('toSelect').value;
+      const type = document.getElementById('relationTypeSelect').value;
+
+      if (!from || !to) return;
+      if (from === to) {
+        alert('서로 다른 구성원을 선택해 주세요.');
+        return;
+      }
+
+      const existingIdx = state.edges.findIndex(e => e.from === from && e.to === to);
+      if (existingIdx !== -1) {
+        state.edges[existingIdx].type = type;
+      } else {
+        state.edges.push({
+          id: 'e_' + Date.now(),
+          from,
+          to,
+          type
+        });
+      }
+      saveState();
+      renderAll();
+    }
+
+    function removeEdge(id) {
+      state.edges = state.edges.filter(e => e.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function autoCircleLayout() {
+      const count = state.nodes.length;
+      if (!count) return;
+      const cx = 430, cy = 270;
+      const rx = Math.min(300, 110 + count * 22);
+      const ry = Math.min(200, 85 + count * 15);
+      state.nodes.forEach((node, idx) => {
+        const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
+        node.x = Math.round(cx + Math.cos(angle) * rx);
+        node.y = Math.round(cy + Math.sin(angle) * ry);
+      });
+      saveState();
+      renderAll();
+    }
+
+    function analyzeNetwork() {
+      const metrics = {};
+      state.nodes.forEach(n => {
+        metrics[n.id] = {
+          id: n.id,
+          name: n.name,
+          posIn: 0,
+          posOut: 0,
+          confIn: 0,
+          confOut: 0,
+          mutualPartners: [],
+          role: 'isolate',
+          roleLabel: '주변부·고립형'
+        };
+      });
+
+      state.edges.forEach(e => {
+        if (!metrics[e.from] || !metrics[e.to]) return;
+        if (e.type === 'positive') {
+          metrics[e.from].posOut++;
+          metrics[e.to].posIn++;
+        } else if (e.type === 'conflict') {
+          metrics[e.from].confOut++;
+          metrics[e.to].confIn++;
+        }
+      });
+
+      // 상호 연결 쌍 계산
+      state.edges.forEach(e => {
+        if (e.type !== 'positive') return;
+        const reverse = state.edges.find(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
+        if (reverse && !metrics[e.from].mutualPartners.includes(e.to)) {
+          metrics[e.from].mutualPartners.push(e.to);
+        }
+      });
+
+      const maxPosIn = Math.max(0, ...Object.values(metrics).map(m => m.posIn));
+      const starThreshold = Math.max(2, Math.ceil(state.nodes.length * 0.35));
+
+      Object.values(metrics).forEach(m => {
+        if (m.confIn >= 2 || (m.confIn >= 1 && m.posIn === 0)) {
+          m.role = 'conflict';
+          m.roleLabel = '갈등·거부 패턴';
+        } else if (m.posIn >= starThreshold && m.posIn === maxPosIn) {
+          m.role = 'star';
+          m.roleLabel = '인기형·핵심 연결자';
+        } else if (m.posIn >= starThreshold) {
+          m.role = 'star';
+          m.roleLabel = '핵심 연결자';
+        } else if (m.mutualPartners.length >= 1) {
+          m.role = 'mutual';
+          m.roleLabel = '상호 연결 쌍·소그룹';
+        } else if (m.posIn === 0) {
+          m.role = 'isolate';
+          m.roleLabel = '주변부·고립형';
+        } else {
+          m.role = 'mutual';
+          m.roleLabel = '일반 연결';
+        }
+      });
+
+      return metrics;
+    }
+
+    function renderAll() {
+      const metrics = analyzeNetwork();
+      renderControls(metrics);
+      renderSvg(metrics);
+      renderSummary(metrics);
+      renderBanner(metrics);
+    }
+
+    function renderControls(metrics) {
+      document.getElementById('memberCount').textContent = `${state.nodes.length}명`;
+      document.getElementById('edgeCount').textContent = `${state.edges.length}건`;
+
+      const chipList = document.getElementById('memberChipList');
+      chipList.innerHTML = '';
+      state.nodes.forEach(n => {
+        const chip = document.createElement('span');
+        chip.className = 'chip' + (selectedNodeId === n.id ? ' selected' : '');
+        chip.innerHTML = `<span onclick="selectNode('${n.id}')">${n.name}</span><span class="del-x" title="삭제" onclick="removeMember('${n.id}')">✕</span>`;
+        chipList.appendChild(chip);
+      });
+
+      const fromSel = document.getElementById('fromSelect');
+      const toSel = document.getElementById('toSelect');
+      const prevFrom = fromSel.value;
+      const prevTo = toSel.value;
+
+      fromSel.innerHTML = '';
+      toSel.innerHTML = '';
+      state.nodes.forEach((n, i) => {
+        fromSel.add(new Option(n.name, n.id));
+        toSel.add(new Option(n.name, n.id));
+      });
+      if (state.nodes.some(n => n.id === prevFrom)) fromSel.value = prevFrom;
+      if (state.nodes.some(n => n.id === prevTo)) {
+        toSel.value = prevTo;
+      } else if (state.nodes.length > 1) {
+        toSel.selectedIndex = 1;
+      }
+
+      const edgeList = document.getElementById('edgeList');
+      edgeList.innerHTML = '';
+      const nameMap = Object.fromEntries(state.nodes.map(n => [n.id, n.name]));
+
+      state.edges.forEach(e => {
+        const isMutual = e.type === 'positive' && state.edges.some(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
+        const badgeClass = e.type === 'conflict' ? 'badge-conflict' : (isMutual ? 'badge-mutual' : 'badge-positive');
+        const badgeText = e.type === 'conflict' ? '갈등·거부' : (isMutual ? '상호연결' : '선호');
+
+        const div = document.createElement('div');
+        div.className = 'edge-item';
+        div.innerHTML = `
+          <span><strong>${nameMap[e.from] || '?'}</strong> → <strong>${nameMap[e.to] || '?'}</strong> <span class="badge ${badgeClass}">${badgeText}</span></span>
+          <button class="btn" style="padding:2px 7px; font-size:0.75rem;" onclick="removeEdge('${e.id}')">삭제</button>
+        `;
+        edgeList.appendChild(div);
+      });
+    }
+
+    function renderSvg(metrics) {
+      const edgesLayer = document.getElementById('edgesLayer');
+      const nodesLayer = document.getElementById('nodesLayer');
+      edgesLayer.innerHTML = '';
+      nodesLayer.innerHTML = '';
+
+      const nodeMap = Object.fromEntries(state.nodes.map(n => [n.id, n]));
+      const drawnMutualPairs = new Set();
+
+      state.edges.forEach(e => {
+        const a = nodeMap[e.from];
+        const b = nodeMap[e.to];
+        if (!a || !b) return;
+
+        const reverseSame = state.edges.find(r => r.from === e.to && r.to === e.from && r.type === e.type);
+        const reverseAny = state.edges.find(r => r.from === e.to && r.to === e.from);
+
+        if (e.type === 'positive' && reverseSame) {
+          const pairKey = [e.from, e.to].sort().join('_');
+          if (drawnMutualPairs.has(pairKey)) return;
+          drawnMutualPairs.add(pairKey);
+
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', a.x);
+          line.setAttribute('y1', a.y);
+          line.setAttribute('x2', b.x);
+          line.setAttribute('y2', b.y);
+          line.setAttribute('stroke', '#16a34a');
+          line.setAttribute('stroke-width', '3');
+          line.setAttribute('marker-start', 'url(#arrow-mutual)');
+          line.setAttribute('marker-end', 'url(#arrow-mutual)');
+          edgesLayer.appendChild(line);
+          return;
+        }
+
+        // 양방향이지만 유형이 다르거나 갈등 양방향일 때 곡선 오프셋 적용
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const curveOffset = reverseAny ? 22 : 0;
+        const mx = (a.x + b.x) / 2 - (dy / dist) * curveOffset;
+        const my = (a.y + b.y) / 2 + (dx / dist) * curveOffset;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`);
+        path.setAttribute('fill', 'none');
+
+        if (e.type === 'conflict') {
+          path.setAttribute('stroke', '#ef4444');
+          path.setAttribute('stroke-width', '2.2');
+          path.setAttribute('stroke-dasharray', '6 4');
+          path.setAttribute('marker-end', 'url(#arrow-conflict)');
+        } else {
+          path.setAttribute('stroke', '#2563eb');
+          path.setAttribute('stroke-width', '2.2');
+          path.setAttribute('marker-end', 'url(#arrow-positive)');
+        }
+        edgesLayer.appendChild(path);
+      });
+
+      const roleStyles = {
+        star: { fill: '#fef3c7', stroke: '#f59e0b', text: '#92400e', r: 30 },
+        mutual: { fill: '#dcfce7', stroke: '#16a34a', text: '#166534', r: 26 },
+        isolate: { fill: '#f1f5f9', stroke: '#94a3b8', text: '#475569', r: 25 },
+        conflict: { fill: '#fee2e2', stroke: '#ef4444', text: '#991b1b', r: 26 }
+      };
+
+      state.nodes.forEach(n => {
+        const m = metrics[n.id];
+        const st = roleStyles[m.role] || roleStyles.isolate;
+        const isSelected = selectedNodeId === n.id;
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'node-group');
+        g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
+
+        if (isSelected) {
+          const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          halo.setAttribute('r', st.r + 6);
+          halo.setAttribute('fill', 'none');
+          halo.setAttribute('stroke', '#2563eb');
+          halo.setAttribute('stroke-width', '2.5');
+          halo.setAttribute('stroke-dasharray', '4 3');
+          g.appendChild(halo);
+        }
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('r', st.r);
+        circle.setAttribute('fill', st.fill);
+        circle.setAttribute('stroke', st.stroke);
+        circle.setAttribute('stroke-width', m.role === 'star' ? '3.5' : '2.5');
+        g.appendChild(circle);
+
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('class', 'node-label');
+        label.setAttribute('fill', st.text);
+        label.textContent = n.name;
+        g.appendChild(label);
+
+        const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        sub.setAttribute('class', 'node-role');
+        sub.setAttribute('y', st.r + 14);
+        sub.setAttribute('fill', '#475569');
+        sub.textContent = m.roleLabel;
+        g.appendChild(sub);
+
+        g.addEventListener('pointerdown', (ev) => startDrag(ev, n.id));
+        nodesLayer.appendChild(g);
+      });
+    }
+
+    function renderSummary(metrics) {
+      const list = Object.values(metrics);
+      const stars = list.filter(m => m.role === 'star').map(m => `${m.name}(+${m.posIn})`);
+      const mutuals = list.filter(m => m.mutualPartners.length > 0).map(m => m.name);
+      const isolates = list.filter(m => m.role === 'isolate').map(m => m.name);
+      const conflicts = list.filter(m => m.role === 'conflict').map(m => `${m.name}(-${m.confIn})`);
+
+      document.getElementById('statStars').textContent = stars.length ? stars.join(', ') : '없음';
+      document.getElementById('statMutual').textContent = mutuals.length ? mutuals.join(', ') : '없음';
+      document.getElementById('statIsolates').textContent = isolates.length ? isolates.join(', ') : '없음';
+      document.getElementById('statConflict').textContent = conflicts.length ? conflicts.join(', ') : '없음';
+    }
+
+    function selectNode(id) {
+      selectedNodeId = id;
+      renderAll();
+    }
+
+    function renderBanner(metrics) {
+      const banner = document.getElementById('detailBanner');
+      if (!selectedNodeId || !metrics[selectedNodeId]) {
+        banner.innerHTML = '<span>💡 원을 클릭하면 해당 구성원의 관계 지표와 RULER 공동 조절 가이드를 확인할 수 있습니다.</span>';
+        return;
+      }
+      const m = metrics[selectedNodeId];
+      const guides = {
+        star: '핵심 연결자 위치입니다. 자신의 감정 조절 예산을 지키면서 주변부·고립형 구성원에게 먼저 다리를 놓아 집단 소속감을 넓혀 보세요.',
+        mutual: '상호 정서적 안전 기지가 형성되어 있습니다. 내부 결속의 안정감을 바탕으로 바깥 구성원에게도 열린 환대를 건네 보세요.',
+        isolate: '관계망 외곽에 머물러 있습니다. 공개적 주목보다 1:1 짧은 안부, 짝 활동, 구체적 역할 초대로 안전한 연결 통로를 만들어 보세요.',
+        conflict: '갈등·거부 신호가 집중되어 있습니다. 개인 낙인을 멈추고 메타 모멘트로 각성을 낮춘 뒤 감정 헌장 점검과 구조적 중재를 시도해 보세요.'
+      };
+
+      banner.innerHTML = `
+        <div>
+          <strong>[${m.name} · ${m.roleLabel}]</strong>
+          받은 선호 <strong>${m.posIn}</strong> · 보낸 선호 <strong>${m.posOut}</strong> · 상호연결 <strong>${m.mutualPartners.length}</strong> · 갈등/거부 지목 <strong>${m.confIn}</strong>
+          <div style="margin-top:3px; color:#1e40af;">🧭 RULER 가이드: ${guides[m.role]}</div>
+        </div>
+      `;
+    }
+
+    // SVG 포인터 드래그 처리
+    const svg = document.getElementById('sociogramSvg');
+
+    function getSvgCoords(ev) {
+      const rect = svg.getBoundingClientRect();
+      const scaleX = 860 / rect.width;
+      const scaleY = 540 / rect.height;
+      return {
+        x: (ev.clientX - rect.left) * scaleX,
+        y: (ev.clientY - rect.top) * scaleY
+      };
+    }
+
+    function startDrag(ev, id) {
+      ev.stopPropagation();
+      selectedNodeId = id;
+      draggingNodeId = id;
+      const pt = getSvgCoords(ev);
+      const node = state.nodes.find(n => n.id === id);
+      if (node) {
+        dragOffset.x = pt.x - node.x;
+        dragOffset.y = pt.y - node.y;
+      }
+      renderAll();
+    }
+
+    window.addEventListener('pointermove', (ev) => {
+      if (!draggingNodeId) return;
+      const pt = getSvgCoords(ev);
+      const node = state.nodes.find(n => n.id === draggingNodeId);
+      if (!node) return;
+      node.x = Math.max(40, Math.min(820, Math.round(pt.x - dragOffset.x)));
+      node.y = Math.max(40, Math.min(490, Math.round(pt.y - dragOffset.y)));
+      renderSvg(analyzeNetwork());
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (draggingNodeId) {
+        draggingNodeId = null;
+        saveState();
+      }
+    });
+
+    // PNG 이미지 내보내기
+    function exportPNG() {
+      const serializer = new XMLSerializer();
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('width', '860');
+      clone.setAttribute('height', '540');
+
+      const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bg.setAttribute('width', '860');
+      bg.setAttribute('height', '540');
+      bg.setAttribute('fill', '#ffffff');
+      clone.insertBefore(bg, clone.firstChild);
+
+      const svgStr = serializer.serializeToString(clone);
+      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1720;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 1720, 1080);
+        URL.revokeObjectURL(url);
+
+        const a = document.createElement('a');
+        a.download = `sociogram_${new Date().toISOString().slice(0, 10)}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+      img.src = url;
     }
 
     init();
