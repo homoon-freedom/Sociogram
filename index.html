@@ -486,7 +486,6 @@
       border-radius: 999px;
     }
 
-    /* 클릭 가능한 유형 뱃지 */
     .role-badge {
       font-family: 'Noto Sans KR', sans-serif;
       font-size: 0.75rem;
@@ -751,7 +750,7 @@
       cursor: pointer;
     }
 
-    /* 모달창 공통 (매뉴얼 + 유형 공동조절/대안 모달) */
+    /* 모달창 공통 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -869,7 +868,7 @@
       font-size: 0.96rem;
       font-weight: 700;
       color: var(--text);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .manual-sub-note {
@@ -902,7 +901,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .guide-bullets li {
@@ -943,7 +942,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 12px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -955,21 +954,30 @@
     .alt-card {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 14px 15px;
       background: var(--surface-soft);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .alt-card-title {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .alt-card-desc {
       font-size: 0.83rem;
+      color: var(--text-sub);
+    }
+
+    .alt-sublist {
+      margin-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.81rem;
       color: var(--text-sub);
     }
 
@@ -1324,29 +1332,16 @@
         <div class="manual-section-title">핵심 관계 유형 4가지 심층 이해</div>
         <ul class="guide-bullets">
           <li>
-            <span class="hl-pill amber">핵심 연결자 (Star)</span> : 여러 구성원으로부터 선호·신뢰 화살표(+)를 집중적으로 받는 중심 인물입니다. 집단 내 정보 전달과 정서적 분위기 조성에서 큰 역할을 하지만, <strong>기대와 요청이 한쪽으로 쏠릴 때 감정 조절 예산이 쉽게 소진</strong>될 수 있습니다. 중심 인물이 혼자 떠안지 않도록 역할과 돌봄을 나누는 관점이 중요합니다.
+            <span class="hl-pill amber">핵심 연결자 (Star)</span> : 여러 구성원으로부터 선호·신뢰 화살표(+)를 집중적으로 받는 중심 인물입니다. 집단 내 정보 전달과 정서적 분위기 조성에서 큰 역할을 하지만, <strong>기대와 요청이 한쪽으로 쏠릴 때 감정 조절 예산이 쉽게 소진</strong>될 수 있습니다.
           </li>
           <li>
-            <span class="hl-pill green">상호 연결 (Mutual)</span> : 두 사람이 서로를 향해 선호·신뢰를 주고받는 양방향 연결입니다. 심리적 안전 기지이자 신뢰 기반 소그룹의 핵심 축으로 작용합니다. 단, 상호 연결이 너무 폐쇄적인 <strong>배타적 소그룹</strong>으로만 굳어지면 바깥 구성원이 소외될 수 있으므로 열린 연결 접점을 함께 살펴야 합니다.
+            <span class="hl-pill green">상호 연결 (Mutual)</span> : 두 사람이 서로를 향해 선호·신뢰를 주고받는 양방향 연결입니다. 심리적 안전 기지이자 신뢰 기반 소그룹의 핵심 축으로 작용합니다.
           </li>
           <li>
-            <span class="hl-pill">주변·고립 (Isolate)</span> : 긍정적 연결이 적거나 집단 외곽에 머무는 위치입니다. 이를 개인의 성격 결함이나 부적응으로 단정하기보다, <strong>참여 기회의 부족, 언어·성향 차이, 기존 친분 구조 진입 장벽, 최근 겪은 정서적 부담</strong> 등 맥락적 요인을 함께 살펴야 합니다.
+            <span class="hl-pill">주변·고립 (Isolate)</span> : 긍정적 연결이 적거나 집단 외곽에 머무는 위치입니다. 개인의 성격 결함으로 단정하기보다 참여 기회, 친밀감 형성 접점, 정서적 안전감을 함께 살펴야 합니다.
           </li>
           <li>
-            <span class="hl-pill red">갈등·거부 (Conflict)</span> : 긴장, 마찰, 거리두기, 거부 신호가 나타나는 관계 패턴입니다. 갈등 지표는 '누가 나쁜 사람인가'를 가리는 낙인이 아니라, <strong>기대치 불일치, 경계 침범, 피로 누적, 오해의 고리</strong>가 어디서 생겼는지 알려 주는 경고등이자 관계 회복의 출발점입니다.
-          </li>
-        </ul>
-
-        <div class="manual-section-title">해석할 때 꼭 기억할 원칙</div>
-        <ul class="guide-bullets">
-          <li>
-            <strong>맥락과 기준을 함께 읽기:</strong> 같은 연결이라도 '업무 협업', '일상 대화', '정서적 의지' 중 어떤 기준으로 바라보느냐에 따라 그림이 달라집니다.
-          </li>
-          <li>
-            <strong>고정된 라벨이 아닌 '현재 상태'로 보기:</strong> 인간관계는 고정된 성적표가 아니라 대화, 역할 변화, 공동 경험에 따라 언제든 달라질 수 있는 살아 있는 흐름입니다.
-          </li>
-          <li>
-            <strong>RULER 정서 관점과의 연결:</strong> 관계의 긴장이나 위축 뒤에는 대부분 인식되지 못한 감정과 충족되지 못한 욕구가 자리합니다. 화살표 뒤에 숨은 감정을 섬세하게 읽을수록 관계 회복의 선택지가 넓어집니다.
+            <span class="hl-pill red">갈등·거부 (Conflict)</span> : 긴장, 마찰, 거리두기, 거부 신호가 나타나는 관계 패턴입니다. 비난보다 감정의 신호와 경계·기대치 차이를 읽고 공동 조절로 풀어가는 출발점으로 삼습니다.
           </li>
         </ul>
       `,
@@ -1354,30 +1349,17 @@
         <div class="manual-section-title">1. 구성원 추가 · 형태·역할·나이·성별 설정</div>
         <ul class="guide-bullets">
           <li>
-            <strong>구성원 추가 및 속성 입력:</strong> <strong>구성원 관리</strong>에서 이름을 입력하고 <strong>형태</strong>(가족, 직장, 친구, 사회 모임)를 고르면 형태에 맞는 <strong>역할</strong>(예: 가족 - 배우자, 자녀, 어머니, 아버지, 형제)이 자동으로 연결됩니다. <strong>나이</strong>와 <strong>성별</strong>까지 함께 입력해 <strong>추가</strong>를 누릅니다.
+            <strong>구성원 추가 및 속성 입력:</strong> <strong>구성원 관리</strong>에서 이름을 입력하고 <strong>형태</strong>(가족, 직장, 친구, 사회 모임)를 고르면 형태에 맞는 <strong>역할</strong>이 자동으로 연결됩니다. <strong>나이</strong>와 <strong>성별</strong>까지 함께 입력해 <strong>추가</strong>를 누릅니다.
           </li>
           <li>
-            <strong>유형 뱃지 클릭으로 맞춤 코칭 열기:</strong> 도표에서 구성원 원을 선택한 뒤 상세 설명 영역의 <strong>유형 뱃지</strong>(예: <code>핵심 연결자 · 코칭 보기</code>)를 클릭하면, 해당 구성원의 형태·역할·나이·성별에 맞춘 <strong>공동 조절 방법</strong>과 <strong>발전 대안 모달</strong>이 열립니다.
-          </li>
-          <li>
-            <strong>구성원 삭제:</strong> 칩 우측의 <code>✕</code>를 누르면 해당 구성원이 삭제되고, 연결된 화살표도 함께 정리됩니다.
+            <strong>유형 뱃지 클릭으로 맞춤 코칭 열기:</strong> 도표에서 구성원 원을 선택한 뒤 상세 설명 영역의 <strong>유형 뱃지</strong>를 클릭하면, 해당 구성원의 형태·역할·나이·성별에 맞춘 <strong>공동 조절 방법</strong>과 <strong>발전 대안 모달</strong>이 열립니다.
           </li>
         </ul>
 
-        <div class="manual-section-title">2. 관계 화살표 연결 및 목록 관리</div>
+        <div class="manual-section-title">2. 관계 화살표 연결 및 화면 모드</div>
         <ul class="guide-bullets">
           <li>
             <strong>중복·자기선택 자동 필터링:</strong> 앞쪽(From)에서 선택한 구성원과 이미 연결된 구성원은 뒤쪽(To) 목록에서 자동으로 제외됩니다.
-          </li>
-          <li>
-            <strong>선호·신뢰 및 갈등·거부 연결:</strong> 관계 유형을 고른 뒤 <strong>연결</strong>을 누르면 도표와 <strong>연결 목록</strong>에 즉시 반영됩니다.
-          </li>
-        </ul>
-
-        <div class="manual-section-title">3. 도표 조작 · 이미지 저장 · 화면 모드</div>
-        <ul class="guide-bullets">
-          <li>
-            <strong>중앙 정렬 &amp; 좌우 꽉 찬 배치:</strong> 화면 크기가 바뀌어도 소시오그램 도표가 좌우 폭을 채우면서 중앙 중심으로 균형 있게 배치되며, 원형 자동 정렬 버튼과 드래그로 세밀하게 조정할 수 있습니다.
           </li>
           <li>
             <strong>모바일 토글 &amp; 태블릿 가로/세로:</strong> 모바일(767px 이하)에서는 모드 전환 버튼으로 도표 화면과 관리 화면을 전환하고, 태블릿 가로 모드에서는 50:50 좌/우 분할, 태블릿 세로 모드에서는 위/아래 전체 노출로 동작합니다.
@@ -1385,8 +1367,6 @@
         </ul>
       `,
       cases: `
-        <div class="manual-section-title">일상 · 가족 · 조직 · 상담 상황별 적용 사례</div>
-
         <div class="case-card">
           <div class="case-card-head">
             <span>1. 가족 구성원 관계 · 돌봄 균형 점검</span>
@@ -1395,774 +1375,257 @@
           <p class="case-text">
             가족 안에서도 배우자, 자녀, 어머니, 아버지, 형제 간의 정서적 기대와 실제 소통 흐름은 세대·생활 리듬에 따라 다르게 나타납니다. 나이·성별·역할을 함께 기록해 보면 돌봄과 감정 중재가 특정 가족에게만 쏠려 있는지 균형점을 객관적으로 돌아볼 수 있습니다.
           </p>
-          <ul class="case-list">
-            <li><strong>돌봄·중재 편중 확인:</strong> 가족 내 갈등 조율이나 감정 수용이 한 사람에게만 몰려 있다면, 그 가족의 피로도를 낮추고 역할과 대화를 나누는 계기로 삼을 수 있습니다.</li>
-            <li><strong>거리두기·말문 닫힘 이해:</strong> 특정 가족과의 사이에 갈등·거부 선이 보일 때는 잔소리나 추궁 대신 각자의 감정 상태와 휴식·존중 욕구를 먼저 살피고, 짧은 1:1 대화나 함께하는 가벼운 활동부터 다시 이어 갈 수 있습니다.</li>
-          </ul>
         </div>
-
         <div class="case-card">
           <div class="case-card-head">
             <span>2. 학급 · 동아리 · 공동체 관계 진단</span>
             <span class="case-badge">소속감 · 포용</span>
           </div>
           <p class="case-text">
-            새 학기, 신입 회원 모집, 정기 모임 초기에 구성원 간 연결 구도를 살펴보면 겉으로는 무난해 보여도 주변에 머무는 사람이나 소수만 뭉친 구조가 드러납니다.
+            주변·고립 구성원에게는 큰 모임 발표보다 2~3인 소그룹 활동이나 자연스러운 역할 맡기기를 제안해 소속감과 연결 접점을 넓혀 보세요.
           </p>
-          <ul class="case-list">
-            <li><strong>주변·고립 구성원 포용:</strong> 외곽에 놓인 구성원에게 큰 모임 발표보다 2~3인 소그룹 활동이나 자연스러운 역할 맡기기를 제안해 소속감을 높일 수 있습니다.</li>
-            <li><strong>연결 다리 넓히기:</strong> 상호 연결이 탄탄한 구성원들이 새로운 구성원과 자연스럽게 인사하고 동행할 수 있도록 모임 동선과 짝 구성을 유연하게 운영할 수 있습니다.</li>
-          </ul>
         </div>
-
         <div class="case-card">
           <div class="case-card-head">
-            <span>3. 프로젝트 팀 협업 · 커뮤니케이션 병목 점검</span>
-            <span class="case-badge">협업 흐름</span>
+            <span>3. 프로젝트 팀 협업 &amp; RULER 공동 조절</span>
+            <span class="case-badge">협업 · 정서 조절</span>
           </div>
           <p class="case-text">
-            업무 문의, 일정 조율, 의사결정이 특정 핵심 인물에게 과도하게 집중되면 병목 현상이 생기고 정작 현장 실무자의 정보가 늦게 공유될 수 있습니다.
+            갈등이나 과부하가 보일 때 비난 대신 감정·욕구·경계를 구분해 대화하면 협업 흐름과 심리적 안전감을 함께 높일 수 있습니다.
           </p>
-          <ul class="case-list">
-            <li><strong>의사결정 분산:</strong> 항목별·역할별 책임자를 명확히 해 핵심 연결자에게 쏠리는 부담을 줄이고, 진행 현황이 투명하게 흐르도록 소통 채널을 정리할 수 있습니다.</li>
-            <li><strong>주변부 실무자 의견 반영:</strong> 회의에서 발언이 적은 구성원의 리스크 제보나 현장 의견을 먼저 묻는 체크인 루틴을 만들어 실행 완성도를 높일 수 있습니다.</li>
-          </ul>
-        </div>
-
-        <div class="case-card">
-          <div class="case-card-head">
-            <span>4. 갈등 완화 · RULER 공동 조절 연계</span>
-            <span class="case-badge">정서 조절</span>
-          </div>
-          <p class="case-text">
-            갈등·거부 화살표가 표시된 관계에서는 상대의 태도를 단정하기보다 감정의 신호를 차분히 풀어내는 과정이 필요합니다.
-          </p>
-          <ul class="case-list">
-            <li><strong>멈춤과 감정 명명:</strong> 갈등 상황에서 방어적 반응이나 비난이 올라올 때 한 템포 멈추고, 지금 내 안에서 일어난 감정의 이름과 진짜 욕구(인정, 존중, 안전, 휴식 등)를 구분해 봅니다.</li>
-            <li><strong>공동 조절 대화:</strong> 비난 대신 "나는 ~할 때 서운하고 부담스러웠어, 우리가 ~한 방식으로 맞추면 좋겠어"처럼 구체적인 요청으로 풀어내며 관계의 긴장을 낮출 수 있습니다.</li>
-          </ul>
         </div>
       `
     };
 
+    /* 5배 확장된 구성원 유형별 공동 조절 방법 및 발전 대안 생성기 */
     function buildTypeCoachingHtml(cur) {
       const ageNum = parseInt(cur.age, 10);
       const ageLabel = Number.isFinite(ageNum) && ageNum > 0 ? `${ageNum}세` : '연령 미입력';
-      const generationTip = Number.isFinite(ageNum) && ageNum > 0
-        ? (ageNum >= 60
-            ? '연륜과 생활 리듬을 존중하되, 부담 없는 짧은 안부와 체력·휴식 우선 원칙으로 접근하세요.'
-            : ageNum >= 40
-              ? '책임·역할 부담이 큰 시기이므로 업무·가사·정서적 기대를 현실적으로 나누는 대화가 효과적입니다.'
-              : ageNum >= 20
-                ? '자율성과 소속감, 진로·관계 탐색 욕구가 교차하는 시기이므로 지시보다 공감과 선택지 제안이 잘 통합니다.'
-                : '감정 어휘와 안전감이 형성되는 시기이므로 훈계보다 감정 이름 붙이기와 짧은 놀이·함께하기가 유효합니다.')
-        : '상대방의 현재 에너지 수준과 스트레스 요인을 먼저 살핀 뒤 대화를 시작하세요.';
+      const genderLabel = cur.gender || '미입력';
 
-      const roleContextTip = {
-        '배우자': '동등한 파트너십과 일상 정서 공유가 핵심입니다. 불만 누적 전 짧은 감정 체크인으로 조율해 보세요.',
-        '자녀': '훈육과 정서 수용의 균형이 중요합니다. 행동 교정 전에 먼저 감정을 읽어 주면 방어가 줄어듭니다.',
-        '어머니': '돌봄과 관계 유지에 쏟는 정서적 에너지를 인정하고, 혼자 떠안지 않도록 구체적 도움을 제안해 보세요.',
-        '아버지': '말수가 적거나 표현 방식이 다를 수 있으므로 추궁 대신 명확한 요청과 존중의 언어로 다가가 보세요.',
-        '형제': '어린 시절부터 쌓인 비교·서열·거리감 각본을 점검하고, 현재 성인 관계에 맞는 새 경계를 세워 보세요.'
-      }[cur.role] || `${cur.category} 맥락에서 '${cur.role}' 역할이 기대하는 책임과 관계 경계를 함께 살펴보세요.`;
-
-      const categoryAltMap = {
-        '가족': '가족 주간 짧은 대화 시간(10~15분)을 정례화하고, 집안일·돌봄·감정 중재 역할을 문서나 체크리스트로 가시화해 특정인에게 과부하가 걸리지 않게 나누세요.',
-        '직장': '업무 요청 채널과 의사결정 기준을 분리하고, 핵심 인물에게 질문이 몰리지 않도록 공유 문서·정기 싱크 루틴을 만들어 협업 속도와 안전감을 함께 높이세요.',
-        '친구': '거창한 일정보다 가벼운 커피·산책·안부 메시지 등 부담 없는 접점을 유지하며, 서로의 생활 변화와 경계를 존중하는 느슨하지만 단단한 연결을 이어 가세요.',
-        '사회 모임': '모임 내 소그룹 짝 활동이나 역할 순환(안내, 기록, 장비·일정 지원 등)을 도입해 주변 구성원이 자연스럽게 기여하고 소속감을 느끼도록 설계하세요.'
-      }[cur.category] || '구성원 간의 소통 빈도와 역할 분담을 점검해 부담은 나누고 연결 접점은 넓혀 보세요.';
-
-      const typeCoRegMap = {
-        star: [
-          `<strong>공동 조절 방법:</strong> ${cur.name}(${cur.label})에게 기대와 요청이 집중될 때, 먼저 <em>"지금 에너지가 얼마나 남았는지"</em> 함께 확인하세요. 한 번에 많은 결정을 떠넘기기보다 핵심 사안 위주로 나누어 조절 예산을 지켜 줍니다.`,
-          `<strong>${cur.category} · ${cur.role} 맞춤 접근:</strong> ${roleContextTip} (${cur.gender}, ${ageLabel})`
-        ],
-        mutual: [
-          `<strong>공동 조절 방법:</strong> 이미 형성된 상호 신뢰와 안전 기지를 바탕으로, 관계가 안주하거나 바깥 구성원을 배제하지 않도록 열린 대화를 이어 가세요. 서로의 피로·서운함을 솔직하게 말해도 관계가 깨지지 않는다는 확신을 강화합니다.`,
-          `<strong>${cur.category} · ${cur.role} 맞춤 접근:</strong> ${roleContextTip} (${cur.gender}, ${ageLabel})`
-        ],
-        isolate: [
-          `<strong>공동 조절 방법:</strong> 외곽이나 주변부에 머무를 때는 큰 집단 속에서 주목을 강요하기보다, 1:1 대화나 작고 안전한 과제로 정서적 각성을 낮춘 상태에서 소속감을 느끼게 돕는 것이 효과적입니다.`,
-          `<strong>${cur.category} · ${cur.role} 맞춤 접근:</strong> ${roleContextTip} (${cur.gender}, ${ageLabel})`
-        ],
-        conflict: [
-          `<strong>공동 조절 방법:</strong> 갈등·거부 신호가 있을 때는 <strong>메타 모멘트</strong>로 한 템포 멈추고, 상대를 비난하기보다 <em>"지금 어떤 감정이 올라왔고, 무엇이 지켜지길 원하는지"</em> 차분히 명명하는 공동 조절 대화를 진행하세요.`,
-          `<strong>${cur.category} · ${cur.role} 맞춤 접근:</strong> ${roleContextTip} (${cur.gender}, ${ageLabel})`
-        ]
-      };
-
-      const typeNextAlternatives = {
-        star: [
-          {
-            title: '대안 1. 연결 허브 분산 및 가교 역할 위임',
-            desc: `${cur.name}님이 모든 연결을 혼자 감당하지 않도록 상호 연결이 좋은 구성원들과 함께 주변·고립 구성원에게 먼저 말을 걸고 소개하는 '공동 다리 놓기' 구조를 만들어 보세요.`
-          },
-          {
-            title: '대안 2. 역할 경계 설정과 정서적 회복 루틴',
-            desc: categoryAltMap
-          },
-          {
-            title: '대안 3. 연령·성별 맥락을 반영한 소통 톤 조율',
-            desc: generationTip
-          }
-        ],
-        mutual: [
-          {
-            title: '대안 1. 안전 기지를 활용한 외연 확장',
-            desc: `서로 마음이 맞는 상호 연결의 강점을 살려, 새로운 구성원이나 주변 구성원을 2인·3인 대화에 자연스럽게 초대하는 '열린 환대' 역할을 맡아 보세요.`
-          },
-          {
-            title: '대안 2. 관계 형태에 맞는 성장 과제 설정',
-            desc: categoryAltMap
-          },
-          {
-            title: '대안 3. 연령·성별 맥락을 반영한 소통 톤 조율',
-            desc: generationTip
-          }
-        ],
-        isolate: [
-          {
-            title: '대안 1. 저부담 1:1 연결 및 강점 발견',
-            desc: `${cur.name}님이 편안하게 참여할 수 있는 1:1 대화나 관심사 기반의 작은 역할부터 시작해, "내 존재와 의견이 반겨진다"는 경험을 쌓게 해 주세요.`
-          },
-          {
-            title: '대안 2. 관계 형태에 맞는 포용 장치 마련',
-            desc: categoryAltMap
-          },
-          {
-            title: '대안 3. 연령·성별 맥락을 반영한 소통 톤 조율',
-            desc: generationTip
-          }
-        ],
-        conflict: [
-          {
-            title: '대안 1. 감정 분리 및 사실·욕구 중심 대화 전환',
-            desc: `상대의 태도를 단정하는 대신 각자가 느낀 감정과 충족되지 못한 욕구(존중, 예측 가능성, 휴식, 공정성 등)를 분리해 말하고, 당장 합의 가능한 작은 규칙 1가지를 정해 보세요.`
-          },
-          {
-            title: '대안 2. 관계 형태에 맞는 중재·경계 재정비',
-            desc: categoryAltMap
-          },
-          {
-            title: '대안 3. 연령·성별 맥락을 반영한 소통 톤 조율',
-            desc: generationTip
-          }
-        ]
-      };
-
-      const pillClass = cur.roleType === 'star' ? 'amber' : (cur.roleType === 'mutual' ? 'green' : (cur.roleType === 'conflict' ? 'red' : ''));
-
-      return `
-        <div class="profile-summary-strip">
-          <span class="hl-pill ${pillClass}">${cur.label}</span>
-          <span>대상: <strong>${cur.name}</strong></span>
-          <span>형태: <strong>${cur.category}</strong></span>
-          <span>역할: <strong>${cur.role}</strong></span>
-          <span>나이: <strong>${ageLabel}</strong></span>
-          <span>성별: <strong>${cur.gender || '미입력'}</strong></span>
-        </div>
-
-        <div class="manual-section-title">공동 조절 방법 (Co-Regulation)</div>
-        <ul class="guide-bullets">
-          ${typeCoRegMap[cur.roleType].map(item => `<li>${item}</li>`).join('')}
-        </ul>
-
-        <div class="manual-section-title">더 나은 방향으로 이끌기 위한 대안</div>
-        ${typeNextAlternatives[cur.roleType].map(alt => `
-          <div class="alt-card">
-            <div class="alt-card-title">${alt.title}</div>
-            <div class="alt-card-desc">${alt.desc}</div>
-          </div>
-        `).join('')}
-      `;
-    }
-
-    function openTypeGuide(nodeId) {
-      const m = analyze();
-      const targetId = String(nodeId || selectedId || '');
-      if (!targetId) return;
-      selectedId = targetId;
-      const cur = m[targetId];
-      if (!cur) return;
-
-      document.getElementById('typeGuideTitle').textContent = `${cur.name} · ${cur.label} 공동 조절 & 대안`;
-      document.getElementById('typeGuideSubtitle').textContent = `${cur.category} · ${cur.role} · ${cur.age ? cur.age + '세' : '연령 미입력'} · ${cur.gender || '미입력'}`;
-      const bodyEl = document.getElementById('typeGuideBody');
-      bodyEl.innerHTML = buildTypeCoachingHtml(cur);
-      bodyEl.scrollTop = 0;
-
-      const modal = document.getElementById('typeGuideModal');
-      modal.classList.add('open');
-      syncBodyModalLock();
-    }
-
-    function closeTypeGuide() {
-      document.getElementById('typeGuideModal').classList.remove('open');
-      syncBodyModalLock();
-    }
-
-    function openManual(tab = 'overview') {
-      switchManualTab(tab);
-      document.getElementById('manualModal').classList.add('open');
-      syncBodyModalLock();
-    }
-
-    function closeManual() {
-      document.getElementById('manualModal').classList.remove('open');
-      syncBodyModalLock();
-    }
-
-    function switchManualTab(tab) {
-      const validTab = MANUAL_CONTENT[tab] ? tab : 'overview';
-      document.querySelectorAll('.modal-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === validTab);
-      });
-      const bodyEl = document.getElementById('manualBody');
-      bodyEl.innerHTML = MANUAL_CONTENT[validTab];
-      bodyEl.scrollTop = 0;
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeManual();
-        closeTypeGuide();
-      }
-    });
-
-    function getBalancedPositions(nodes, width) {
-      const count = nodes.length;
-      if (!count) return [];
-      const cx = width / 2;
-      const cy = SVG_VIEW_H / 2 - 6;
-      const rx = Math.max(120, Math.min(width * 0.36, width / 2 - 72));
-      const ry = Math.min(135, 76 + count * 9);
-
-      return nodes.map((node, idx) => {
-        if (count === 1) return { x: Math.round(cx), y: Math.round(cy) };
-        const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
+      const ageStageProfile = (() => {
+        if (!Number.isFinite(ageNum) || ageNum <= 0) {
+          return {
+            stageName: '연령 미입력 맥락',
+            summary: '나이가 입력되지 않은 상태이므로 상대의 현재 생활 리듬, 하루 피로도, 대화 여력을 먼저 가볍게 확인하며 접근하는 것이 안전합니다.',
+            doPoint: '일방적인 일정이나 감정 대화를 밀어붙이기보다 "지금 이야기 나눌 여유가 있는지, 어떤 방식이 편한지" 먼저 물어보세요.',
+            avoidPoint: '상대의 침묵이나 짧은 반응을 무관심이나 냉담함으로 단정하지 마세요.'
+          };
+        }
+        if (ageNum < 20) {
+          return {
+            stageName: `${ageNum}세 성장·형성기`,
+            summary: '정서 어휘와 자기표현, 소속감 욕구가 빠르게 자라나는 시기로, 어른의 훈계나 평가보다 감정 공감과 안전한 선택지 제공이 훨씬 큰 힘을 발휘합니다.',
+            doPoint: '행동을 바로 고치려 하기보다 "그때 마음이 답답했겠다 / 억울했겠다"처럼 감정의 이름을 먼저 짚어 주고, 스스로 고를 수 있는 작은 선택지를 주세요.',
+            avoidPoint: '과거 실수를 들춰 내거나 다른 또래·형제와 비교하며 훈계하는 태도는 방어심과 위축을 키울 수 있습니다.'
+          };
+        }
+        if (ageNum < 40) {
+          return {
+            stageName: `${ageNum}세 청년·초기 성인·역할 확장기`,
+            summary: '커리어·관계·가정·경제적 역할이 복합적으로 얽히며 자율성과 인정 욕구, 현실 압박이 동시에 작동하는 시기입니다.',
+            doPoint: '막연한 압박 대신 구체적인 기대치와 우선순위를 함께 정리하고, 스스로 판단하고 주도할 여지를 존중하며 소통하세요.',
+            avoidPoint: '결과만 재촉하거나 "요즘 다들 그 정도는 한다"는 식의 일반화로 부담을 가중시키지 마세요.'
+          };
+        }
+        if (ageNum < 60) {
+          return {
+            stageName: `${ageNum}세 중년·책임·전환기`,
+            summary: '가정 내 돌봄·부양과 직장·사회적 책임이 가장 무겁게 겹치는 시기이면서도, 삶의 경험과 현실 감각이 축적되어 관계의 본질과 경계를 재정비하기 좋은 때입니다.',
+            doPoint: '보이지 않는 책임과 정서적 피로를 먼저 인정해 드리고, 감당 가능한 범위와 나눌 수 있는 역할을 구체적으로 조율하세요.',
+            avoidPoint: '당연한 희생이나 무리한 인내를 전제로 기대를 얹거나, 감정 표현을 억누른 채 쌓아 두지 마세요.'
+          };
+        }
         return {
-          x: Math.round(cx + Math.cos(angle) * rx),
-          y: Math.round(cy + Math.sin(angle) * ry)
+          stageName: `${ageNum}세 장년·시니어·성숙기`,
+          summary: '풍부한 경험과 존중 욕구가 크며, 체력·건강·생활 패턴의 안정을 중시하는 시기입니다. 빠르고 복잡한 요구보다 따뜻하고 여유 있는 리듬이 잘 맞습니다.',
+          doPoint: '존경과 감사의 마음을 분명히 표현하되, 부담스럽지 않은 짧은 시간과 편안한 환경에서 진심을 나누는 대화를 이어 가세요.',
+          avoidPoint: '성급하게 결론을 재촉하거나 설명을 생략한 채 결정만 통보하는 방식은 소외감을 줄 수 있습니다.'
         };
-      });
-    }
+      })();
 
-    function syncSvgViewport(redraw = true) {
-      const box = document.getElementById('svgBox');
-      const svg = document.getElementById('socioSvg');
-      if (!box || !svg) return;
-      const rect = box.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-
-      const prevW = svgViewW;
-      const nextW = Math.max(360, Math.round(SVG_VIEW_H * (rect.width / rect.height)));
-      if (prevW !== nextW) {
-        const prevCenter = prevW / 2;
-        const nextCenter = nextW / 2;
-        const scaleX = (nextW - 96) / Math.max(240, prevW - 96);
-        data.nodes.forEach(n => {
-          const relX = (n.x - prevCenter) * scaleX;
-          n.x = Math.max(44, Math.min(nextW - 44, Math.round(nextCenter + relX)));
-        });
-        svgViewW = nextW;
-        svg.setAttribute('viewBox', `0 0 ${svgViewW} ${SVG_VIEW_H}`);
-        if (redraw) drawSvg(analyze());
-      }
-    }
-
-    window.addEventListener('resize', () => syncSvgViewport(true));
-
-    function toggleViewMode() {
-      if (window.innerWidth > 767) return;
-      isManageMode = !isManageMode;
-      const wrap = document.getElementById('appWrap');
-      const btn = document.getElementById('modeToggleBtn');
-
-      wrap.classList.toggle('mobile-manage-mode', isManageMode);
-      btn.classList.toggle('toggle-active', isManageMode);
-      btn.setAttribute('aria-pressed', String(isManageMode));
-      btn.title = isManageMode ? '소시오그램 화면으로 전환' : '구성원 관리 모드로 전환';
-
-      if (!isManageMode) {
-        requestAnimationFrame(() => {
-          syncSvgViewport(false);
-          render();
-        });
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function loadSample(ask = false) {
-      if (ask && data.nodes.length && !confirm('예시 데이터로 바꿀까요?')) return;
-      const cx = Math.round(svgViewW / 2);
-      const rx = Math.max(115, Math.round(svgViewW * 0.34));
-      data = {
-        nodes: [
-          { id: '1', name: '서연', category: '가족', role: '어머니', age: '54', gender: '여성', x: cx, y: 205 },
-          { id: '2', name: '민준', category: '가족', role: '배우자', age: '56', gender: '남성', x: Math.round(cx - rx * 0.55), y: 112 },
-          { id: '3', name: '지우', category: '가족', role: '자녀', age: '26', gender: '여성', x: Math.round(cx + rx * 0.55), y: 112 },
-          { id: '4', name: '하윤', category: '가족', role: '형제', age: '29', gender: '남성', x: Math.round(cx - rx * 0.58), y: 280 },
-          { id: '5', name: '도윤', category: '직장', role: '동료', age: '38', gender: '남성', x: Math.round(cx + rx * 0.58), y: 280 },
-          { id: '6', name: '수아', category: '친구', role: '절친', age: '37', gender: '여성', x: Math.min(svgViewW - 48, cx + rx), y: 98 },
-          { id: '7', name: '현우', category: '사회 모임', role: '동호회·산악회 멤버', age: '42', gender: '남성', x: Math.max(48, cx - rx), y: 342 }
-        ],
-        edges: [
-          { id: 'e1', from: '2', to: '1', type: 'positive' },
-          { id: 'e2', from: '1', to: '2', type: 'positive' },
-          { id: 'e3', from: '3', to: '1', type: 'positive' },
-          { id: 'e4', from: '1', to: '3', type: 'positive' },
-          { id: 'e5', from: '4', to: '1', type: 'positive' },
-          { id: 'e6', from: '5', to: '1', type: 'positive' },
-          { id: 'e7', from: '6', to: '3', type: 'positive' },
-          { id: 'e8', from: '2', to: '7', type: 'conflict' },
-          { id: 'e9', from: '4', to: '7', type: 'conflict' }
-        ]
-      };
-      selectedId = '1';
-      persist();
-      render();
-    }
-
-    function resetAll() {
-      if (!confirm('모든 데이터를 초기화할까요?')) return;
-      data = { nodes: [], edges: [] };
-      selectedId = null;
-      persist();
-      render();
-    }
-
-    function persist() {
-      localStorage.setItem(KEY, JSON.stringify(data));
-    }
-
-    function addMember() {
-      const inp = document.getElementById('nameInput');
-      const ageInp = document.getElementById('ageInput');
-      const category = document.getElementById('selCategory').value;
-      const role = document.getElementById('selRole').value;
-      const gender = document.getElementById('selGender').value;
-      const age = ageInp.value.trim();
-
-      const name = inp.value.trim();
-      if (!name) return;
-      if (data.nodes.some(n => n.name === name)) {
-        alert('이미 있는 이름입니다.');
-        return;
-      }
-
-      const cx = svgViewW / 2;
-      const rx = Math.max(115, svgViewW * 0.32);
-      const ang = (data.nodes.length * 1.1) % (Math.PI * 2);
-
-      data.nodes.push({
-        id: 'n_' + Date.now(),
-        name,
-        category,
-        role,
-        age,
-        gender,
-        x: Math.round(cx + Math.cos(ang) * rx),
-        y: Math.round(210 + Math.sin(ang) * 115)
-      });
-      inp.value = '';
-      ageInp.value = '';
-      persist();
-      render();
-    }
-
-    function delMember(id) {
-      data.nodes = data.nodes.filter(n => n.id !== id);
-      data.edges = data.edges.filter(e => e.from !== id && e.to !== id);
-      if (selectedId === id) selectedId = null;
-      persist();
-      render();
-    }
-
-    function syncToSelect() {
-      const fSel = document.getElementById('selFrom');
-      const tSel = document.getElementById('selTo');
-      const fromId = fSel.value;
-      const prevTo = tSel.value;
-
-      const connectedIds = new Set(
-        data.edges
-          .filter(e => e.from === fromId)
-          .map(e => e.to)
-      );
-
-      const candidates = data.nodes.filter(
-        n => n.id !== fromId && !connectedIds.has(n.id)
-      );
-
-      tSel.innerHTML = '';
-      if (!fromId || candidates.length === 0) {
-        const emptyOpt = new Option('연결 가능한 대상 없음', '');
-        emptyOpt.disabled = true;
-        tSel.add(emptyOpt);
-        tSel.selectedIndex = 0;
-        tSel.disabled = true;
-        return;
-      }
-
-      tSel.disabled = false;
-      candidates.forEach(n => tSel.add(new Option(n.name, n.id)));
-      if (candidates.some(n => n.id === prevTo)) {
-        tSel.value = prevTo;
-      } else {
-        tSel.selectedIndex = 0;
-      }
-    }
-
-    function addEdge() {
-      const from = document.getElementById('selFrom').value;
-      const to = document.getElementById('selTo').value;
-      const type = document.getElementById('selType').value;
-      if (!from || !to || from === to) return;
-      if (data.edges.some(e => e.from === from && e.to === to)) return;
-      data.edges.push({ id: 'e_' + Date.now(), from, to, type });
-      persist();
-      render();
-    }
-
-    function delEdge(id) {
-      data.edges = data.edges.filter(e => e.id !== id);
-      persist();
-      render();
-    }
-
-    function autoCircle() {
-      const n = data.nodes.length;
-      if (!n) return;
-      const coords = getBalancedPositions(data.nodes, svgViewW);
-      data.nodes.forEach((node, i) => {
-        node.x = coords[i].x;
-        node.y = coords[i].y;
-      });
-      persist();
-      render();
-    }
-
-    function analyze() {
-      const map = {};
-      const names = Object.fromEntries(data.nodes.map(n => [n.id, n.name]));
-      data.nodes.forEach(n => {
-        map[n.id] = {
-          id: n.id,
-          name: n.name,
-          category: n.category || '가족',
-          role: n.role || '구성원',
-          age: n.age || '',
-          gender: n.gender || '미입력',
-          posIn: 0,
-          posOut: 0,
-          confIn: 0,
-          confOut: 0,
-          posInNames: [],
-          posOutNames: [],
-          confInNames: [],
-          confOutNames: [],
-          mutual: [],
-          mutualNames: [],
-          roleType: 'isolate',
-          label: '주변·고립'
-        };
-      });
-      data.edges.forEach(e => {
-        if (!map[e.from] || !map[e.to]) return;
-        if (e.type === 'positive') {
-          map[e.from].posOut++;
-          map[e.to].posIn++;
-          map[e.from].posOutNames.push(names[e.to]);
-          map[e.to].posInNames.push(names[e.from]);
-        } else {
-          map[e.from].confOut++;
-          map[e.to].confIn++;
-          map[e.from].confOutNames.push(names[e.to]);
-          map[e.to].confInNames.push(names[e.from]);
+      const genderNuance = (() => {
+        if (genderLabel === '여성') {
+          return '관계의 맥락과 정서적 뉘앙스, 대화 속 공감의 온도 차이에 민감하게 반응하는 경향이 있으므로, 사실 해결만 앞서기보다 마음의 온도와 연결감을 함께 확인하는 접근이 효과적입니다.';
         }
-      });
-      data.edges.forEach(e => {
-        if (e.type !== 'positive') return;
-        const rev = data.edges.find(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
-        if (rev && !map[e.from].mutual.includes(e.to)) {
-          map[e.from].mutual.push(e.to);
-          map[e.from].mutualNames.push(names[e.to]);
+        if (genderLabel === '남성') {
+          return '갈등이나 부담이 커질 때 말수를 줄이거나 혼자 해결하려 하거나, 해결책·역할 중심으로 반응하는 경향이 나타날 수 있으므로 추궁하기보다 안전한 호흡과 명확한 언어로 다가가는 것이 좋습니다.';
         }
-      });
-      const maxIn = Math.max(0, ...Object.values(map).map(m => m.posIn));
-      const starCut = Math.max(2, Math.ceil(data.nodes.length * 0.35));
-      Object.values(map).forEach(m => {
-        if (m.confIn >= 2 || (m.confIn >= 1 && m.posIn === 0)) { m.roleType = 'conflict'; m.label = '갈등·거부'; }
-        else if (m.posIn >= starCut && m.posIn === maxIn) { m.roleType = 'star'; m.label = '핵심 연결자'; }
-        else if (m.posIn >= starCut) { m.roleType = 'star'; m.label = '연결자'; }
-        else if (m.mutual.length > 0) { m.roleType = 'mutual'; m.label = '상호 연결'; }
-        else if (m.posIn === 0) { m.roleType = 'isolate'; m.label = '주변·고립'; }
-        else { m.roleType = 'mutual'; m.label = '연결'; }
-      });
-      return map;
-    }
+        return '성별 고정관념에 기대기보다 그 사람 고유의 정서 표현 방식과 선호하는 소통 리듬을 직접 확인하며 맞추는 것이 가장 좋습니다.';
+      })();
 
-    function render() {
-      const m = analyze();
-      document.getElementById('cntMembers').textContent = `${data.nodes.length}명`;
-      document.getElementById('cntEdges').textContent = `${data.edges.length}건`;
-
-      const chips = document.getElementById('memberChips');
-      chips.innerHTML = '';
-      data.nodes.forEach(n => {
-        const metaParts = [n.category, n.role, n.age ? `${n.age}세` : '', n.gender].filter(Boolean);
-        const el = document.createElement('span');
-        el.className = 'chip' + (selectedId === n.id ? ' active' : '');
-        el.innerHTML = `<span onclick="selectedId='${n.id}';render()">${n.name} <span class="chip-meta">(${metaParts.join('·')})</span></span><span class="x-btn" onclick="delMember('${n.id}')">✕</span>`;
-        chips.appendChild(el);
-      });
-
-      const fSel = document.getElementById('selFrom');
-      const pf = fSel.value;
-      fSel.innerHTML = '';
-      data.nodes.forEach(n => { fSel.add(new Option(n.name, n.id)); });
-      if (data.nodes.some(n => n.id === pf)) fSel.value = pf;
-      syncToSelect();
-
-      const names = Object.fromEntries(data.nodes.map(n => [n.id, n.name]));
-      const edgeList = document.getElementById('edgeList');
-      edgeList.innerHTML = '';
-      data.edges.forEach(e => {
-        const isMut = e.type === 'positive' && data.edges.some(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
-        const cls = e.type === 'conflict' ? 'tag-con' : (isMut ? 'tag-mut' : 'tag-pos');
-        const txt = e.type === 'conflict' ? '갈등' : (isMut ? '상호' : '선호');
-        const row = document.createElement('div');
-        row.className = 'edge-row';
-        row.innerHTML = `<span><strong>${names[e.from] || '?'}</strong> → <strong>${names[e.to] || '?'}</strong><span class="tag ${cls}">${txt}</span></span><button class="btn-del" onclick="delEdge('${e.id}')">삭제</button>`;
-        edgeList.appendChild(row);
-      });
-
-      drawSvg(m);
-      renderStats(m);
-    }
-
-    function drawSvg(m) {
-      const eLayer = document.getElementById('layerEdges');
-      const nLayer = document.getElementById('layerNodes');
-      eLayer.innerHTML = ''; nLayer.innerHTML = '';
-      const nMap = Object.fromEntries(data.nodes.map(n => [n.id, n]));
-      const doneMut = new Set();
-
-      data.edges.forEach(e => {
-        const a = nMap[e.from], b = nMap[e.to];
-        if (!a || !b) return;
-        const revSame = data.edges.find(r => r.from === e.to && r.to === e.from && r.type === e.type);
-        const revAny = data.edges.find(r => r.from === e.to && r.to === e.from);
-
-        if (e.type === 'positive' && revSame) {
-          const k = [e.from, e.to].sort().join('_');
-          if (doneMut.has(k)) return;
-          doneMut.add(k);
-          const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y);
-          l.setAttribute('stroke', '#16a34a'); l.setAttribute('stroke-width', '2.8');
-          l.setAttribute('marker-start', 'url(#m-mut)'); l.setAttribute('marker-end', 'url(#m-mut)');
-          eLayer.appendChild(l);
-          return;
+      const roleDeepGuide = {
+        '배우자': {
+          focus: '동반자적 수평 관계 · 일상 감정 공유 · 경계 존중',
+          coReg: '일상의 사소한 피로와 서운함이 쌓이기 전에 짧은 감정 체크인을 진행하세요. "지금 나한테 화난 게 아니라 오늘 일이 많아서 예민한 상태야"처럼 내면 상태를 투명하게 공유하면 불필요한 오해와 방어벽을 크게 줄일 수 있습니다.',
+          alt1: '주간 15분 관계·일정 조율 타임: 바쁜 일상 속에서 갈등이 생길 때만 이야기하지 말고, 차분한 시간에 각자의 부담과 원하는 돌봄 방식을 1~2가지씩 나누어 합의해 보세요.',
+          alt2: '역할 고정 탈피 및 상호 보완: 가사·육아·정서 돌봄을 한쪽이 전담하기보다 서로의 강점과 에너지 잔량을 기준으로 유동적으로 나누며 "함께 팀을 이루고 있다"는 감각을 키우세요.'
+        },
+        '자녀': {
+          focus: '정서적 안전 기지 · 자기조절력 성장 · 건강한 독립',
+          coReg: '자녀가 흔들리거나 반항·회피를 보일 때 즉각적인 훈계나 통제에 들어가기보다 먼저 감정을 인식(R)하고 이해(U)해 주세요. "네가 화가 난 이유를 알겠어, 하지만 다치는 말이나 행동은 멈추자"처럼 감정 수용과 행동 경계를 분리하는 공동 조절이 핵심입니다.',
+          alt1: '질문형·선택지형 대화 전환: "왜 그랬어?" 대신 "지금 가장 힘든 부분이 뭐야?", "지금은 좀 쉬었다가 얘기할까, 지금 바로 얘기할까?"처럼 자율성을 살리는 질문을 사용해 보세요.',
+          alt2: '작은 성공 경험과 감정 어휘 확장: 스스로 해낸 작은 선택을 구체적으로 칭찬하고, 기분 나쁨·서운함·불안 같은 감정을 세밀한 단어로 표현하도록 일상에서 함께 연습해 보세요.'
+        },
+        '어머니': {
+          focus: '돌봄 과부하 완화 · 정서적 인정 · 관계 경계 회복',
+          coReg: '어머니 역할은 가족의 감정을 민감하게 포착하고 조율하려 애쓰는 경우가 많습니다. 먼저 "그동안 챙기고 맞춰 주느라 애썼다"는 진심 어린 인정을 건네고, 어머니가 혼자 감정의 완충재가 되지 않도록 대화를 함께 나누는 공동 조절이 필요합니다.',
+          alt1: '구체적 도움 요청 및 역할 분담: "뭐 도와줄까?"라는 막연한 말 대신 "오늘 저녁 준비나 안부 연락은 내가 맡을게, 어머니는 잠시 쉬셔도 돼"처럼 실행 가능한 행동으로 부담을 덜어 드리세요.',
+          alt2: '정서적 경계와 자기돌봄 시간 확보: 가족의 고민을 모두 떠안아 불안·피로가 높아질 때, 어머니 자신의 취미·휴식·건강 시간을 죄책감 없이 지키도록 가족 모두가 응원하고 지지해 주세요.'
+        },
+        '아버지': {
+          focus: '표현 방식 존중 · 명확한 소통 · 거리 좁히기',
+          coReg: '아버지 역할은 감정을 길게 풀어내기보다 행동이나 침묵, 혹은 단호한 말투로 마음을 드러내는 경우가 많습니다. 감정을 강요해 캐묻기보다 "요즘 마음이 무겁거나 신경 쓰이는 일이 있는지 궁금해서 물어봐"처럼 부담 없는 톤으로 다가가며 함께 조절해 보세요.',
+          alt1: '짧고 명확한 언어와 공통 활동 활용: 긴 설득이나 추상적 대화보다 함께 걷기·식사·작업 등 나란히 하는 활동 속에서 자연스럽게 대화의 물꼬를 터 보세요.',
+          alt2: '존중 기반의 욕구 표현 연습: 권위나 체면 뒤에 숨겨진 외로움·걱정·휴식 욕구를 안전하게 꺼낼 수 있는 분위기를 만들고, 서로의 입장을 비난 없이 번역해 주는 연결 고리를 만들어 보세요.'
+        },
+        '형제': {
+          focus: '어린 시절 각본 재점검 · 대등한 성인 경계 · 협력적 유대',
+          coReg: '형제 관계에서는 어릴 적 부모의 관심·역할 분배 속에서 형성된 비교나 서열, 거리두기 습관이 성인이 되어서도 자동 재생되곤 합니다. 과거의 서운함을 현재의 문제와 분리해 바라보며, 지금 서로에게 맞는 대등한 거리와 존중의 언어로 다시 조율해 보세요.',
+          alt1: '과거 비교 프레임 내려놓기: "누가 더 많이 양보했나"를 따지기보다 현재 각자의 삶과 여건에서 현실적으로 감당할 수 있는 몫을 담백하게 정하는 방식이 관계 피로를 줄입니다.',
+          alt2: '가벼운 접점 유지와 경계 존중: 무리하게 모든 일을 함께하려 하기보다, 서로 편한 주제를 중심으로 연락 빈도와 기대치를 맞추며 자연스러운 우애를 유지해 보세요.'
         }
-
-        const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 1;
-        const off = revAny ? 18 : 0;
-        const mx = (a.x + b.x) / 2 - (dy / dist) * off;
-        const my = (a.y + b.y) / 2 + (dx / dist) * off;
-        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        p.setAttribute('d', `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`);
-        p.setAttribute('fill', 'none');
-        if (e.type === 'conflict') {
-          p.setAttribute('stroke', '#ef4444'); p.setAttribute('stroke-width', '2');
-          p.setAttribute('stroke-dasharray', '5 4'); p.setAttribute('marker-end', 'url(#m-con)');
-        } else {
-          p.setAttribute('stroke', '#2563eb'); p.setAttribute('stroke-width', '2');
-          p.setAttribute('marker-end', 'url(#m-pos)');
-        }
-        eLayer.appendChild(p);
-      });
-
-      const styles = {
-        star: { fill: '#fef3c7', stroke: '#f59e0b', tx: '#92400e', r: 26 },
-        mutual: { fill: '#dcfce7', stroke: '#16a34a', tx: '#166534', r: 23 },
-        isolate: { fill: '#f1f5f9', stroke: '#94a3b8', tx: '#475569', r: 22 },
-        conflict: { fill: '#fee2e2', stroke: '#ef4444', tx: '#991b1b', r: 23 }
+      }[cur.role] || {
+        focus: `${cur.category} 내 '${cur.role}' 역할 균형 · 명확한 소통 · 상호 존중`,
+        coReg: `${cur.category} 안에서 '${cur.role}' 역할이 지닌 기대와 실제 감당 가능한 역량을 함께 점검하세요. 감정이 격해질 때는 잠시 속도를 늦추고 사실·감정·요구를 나누어 대화하는 공동 조절이 도움이 됩니다.`,
+        alt1: '소통 채널과 기대치 명확화: 애매한 추측 대신 서로 바라는 점과 어려운 점을 짧은 문장으로 명확히 나누어 오해의 여지를 줄여 보세요.',
+        alt2: '작은 협력 과제부터 시작하기: 부담이 적은 공동 활동이나 역할 분담을 통해 신뢰와 호흡을 차근차근 쌓아 보세요.'
       };
 
-      data.nodes.forEach(n => {
-        const info = m[n.id];
-        const st = styles[info.roleType] || styles.isolate;
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('class', 'node-group');
-        g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
-
-        if (selectedId === n.id) {
-          const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          ring.setAttribute('r', st.r + 5); ring.setAttribute('fill', 'none');
-          ring.setAttribute('stroke', '#2563eb'); ring.setAttribute('stroke-width', '2');
-          ring.setAttribute('stroke-dasharray', '3 3');
-          g.appendChild(ring);
-        }
-
-        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        c.setAttribute('r', st.r); c.setAttribute('fill', st.fill);
-        c.setAttribute('stroke', st.stroke); c.setAttribute('stroke-width', '2.4');
-        g.appendChild(c);
-
-        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        t.setAttribute('class', 'node-label'); t.setAttribute('fill', st.tx); t.textContent = n.name;
-        g.appendChild(t);
-
-        const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        sub.setAttribute('class', 'node-role'); sub.setAttribute('y', st.r + 12); sub.textContent = info.label;
-        g.appendChild(sub);
-
-        g.addEventListener('pointerdown', (ev) => {
-          ev.stopPropagation();
-          selectedId = n.id; dragId = n.id;
-          const pt = toSvgPt(ev);
-          offset = { x: pt.x - n.x, y: pt.y - n.y };
-          render();
-        });
-        nLayer.appendChild(g);
-      });
-    }
-
-    function renderStats(m) {
-      const vals = Object.values(m);
-      document.getElementById('outStar').textContent = vals.filter(x => x.roleType === 'star').map(x => `${x.name}(+${x.posIn})`).join(', ') || '-';
-      document.getElementById('outMutual').textContent = vals.filter(x => x.mutual.length > 0).map(x => x.name).join(', ') || '-';
-      document.getElementById('outIsolate').textContent = vals.filter(x => x.roleType === 'isolate').map(x => x.name).join(', ') || '-';
-      document.getElementById('outConflict').textContent = vals.filter(x => x.roleType === 'conflict').map(x => `${x.name}(-${x.confIn})`).join(', ') || '-';
-
-      const box = document.getElementById('guideBox');
-      if (!selectedId || !m[selectedId]) {
-        box.innerHTML = `
-          <div class="info-head">
-            <div class="info-name-wrap">구성원 관계 상세 분석</div>
-            <span class="info-metrics">원을 탭해 선택하세요</span>
-          </div>
-          <ul class="info-guide-list">
-            <li>도표의 구성원 원을 탭하면 <strong>형태·역할·나이·성별</strong>과 관계 연결 현황이 자세히 표시됩니다.</li>
-            <li>표시된 <strong>유형 뱃지</strong>를 누르면 맞춤형 공동 조절 방법과 대안 모달이 열립니다.</li>
-          </ul>
-        `;
-        return;
-      }
-
-      const cur = m[selectedId];
-      const ageTxt = cur.age ? `${cur.age}세` : '연령 미입력';
-      const detailGuideMap = {
-        star: [
-          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 여러 구성원의 신뢰·선호를 받는 중심 허브 역할을 하고 있습니다.`,
-          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>핵심 연결자 · 코칭 보기</strong> 뱃지를 누르면 이 구성원의 형태·역할·나이·성별에 맞춘 공동 조절 방법과 발전 대안을 볼 수 있습니다.'
-        ],
-        mutual: [
-          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 서로 선호·신뢰를 주고받는 안정적인 양방향 연결을 형성하고 있습니다.`,
-          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>상호 연결 · 코칭 보기</strong> 뱃지를 누르면 안전 기지 확장과 공동 조절 방법을 확인할 수 있습니다.'
-        ],
-        isolate: [
-          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 긍정적 연결이 적거나 외곽에 머물러 있어 소속감·참여 접점을 살펴볼 필요가 있습니다.`,
-          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>주변·고립 · 코칭 보기</strong> 뱃지를 누르면 부담 없는 연결 방법과 대안을 볼 수 있습니다.'
-        ],
-        conflict: [
-          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 긴장·거리두기·갈등 신호가 나타나고 있습니다.`,
-          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>갈등·거부 · 코칭 보기</strong> 뱃지를 누르면 메타 모멘트 기반 공동 조절과 관계 회복 대안을 확인할 수 있습니다.'
-        ]
-      };
-
-      const posInTxt = cur.posInNames.length ? cur.posInNames.join(', ') : '없음';
-      const posOutTxt = cur.posOutNames.length ? cur.posOutNames.join(', ') : '없음';
-      const mutTxt = cur.mutualNames.length ? cur.mutualNames.join(', ') : '없음';
-      const confTxt = [...cur.confInNames.map(n => `${n}(수신)`), ...cur.confOutNames.map(n => `${n}(발신)`)].join(', ') || '없음';
-
-      box.innerHTML = `
-        <div class="info-head">
-          <div class="info-name-wrap">
-            <span>${cur.name}</span>
-            <button type="button" class="role-badge ${cur.roleType}" data-node-id="${cur.id}" title="공동 조절 방법 및 대안 보기" onclick="openTypeGuide(this.dataset.nodeId)">${cur.label} · 코칭 보기</button>
-            <span class="info-profile-sub">${cur.category} · ${cur.role} · ${ageTxt} · ${cur.gender}</span>
-          </div>
-          <span class="info-metrics">선호 +${cur.posIn} · 상호 ${cur.mutual.length} · 갈등 -${cur.confIn}</span>
-        </div>
-        <div class="info-detail-grid">
-          <div class="info-detail-item">
-            <span class="info-detail-label">받은 선호 (+)</span>
-            <span class="info-detail-val">${posInTxt}</span>
-          </div>
-          <div class="info-detail-item">
-            <span class="info-detail-label">보낸 선호 (→)</span>
-            <span class="info-detail-val">${posOutTxt}</span>
-          </div>
-          <div class="info-detail-item">
-            <span class="info-detail-label">상호 연결 (↔)</span>
-            <span class="info-detail-val">${mutTxt}</span>
-          </div>
-          <div class="info-detail-item">
-            <span class="info-detail-label">갈등·거리두기</span>
-            <span class="info-detail-val">${confTxt}</span>
-          </div>
-        </div>
-        <ul class="info-guide-list">
-          ${detailGuideMap[cur.roleType].map(item => `<li>${item}</li>`).join('')}
-        </ul>
-      `;
-    }
-
-    const svgEl = document.getElementById('socioSvg');
-    function toSvgPt(ev) {
-      const r = svgEl.getBoundingClientRect();
-      return {
-        x: (ev.clientX - r.left) * (svgViewW / r.width),
-        y: (ev.clientY - r.top) * (SVG_VIEW_H / r.height)
-      };
-    }
-    window.addEventListener('pointermove', (ev) => {
-      if (!dragId) return;
-      const pt = toSvgPt(ev);
-      const n = data.nodes.find(x => x.id === dragId);
-      if (!n) return;
-      n.x = Math.max(40, Math.min(svgViewW - 40, Math.round(pt.x - offset.x)));
-      n.y = Math.max(32, Math.min(SVG_VIEW_H - 36, Math.round(pt.y - offset.y)));
-      drawSvg(analyze());
-    });
-    window.addEventListener('pointerup', () => { if (dragId) { dragId = null; persist(); } });
-
-    function saveImage() {
-      const clone = svgEl.cloneNode(true);
-      clone.setAttribute('width', String(svgViewW));
-      clone.setAttribute('height', String(SVG_VIEW_H));
-      const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      bg.setAttribute('width', String(svgViewW));
-      bg.setAttribute('height', String(SVG_VIEW_H));
-      bg.setAttribute('fill', '#ffffff');
-      clone.insertBefore(bg, clone.firstChild);
-      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' }));
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement('canvas');
-        c.width = svgViewW * 2;
-        c.height = SVG_VIEW_H * 2;
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        const a = document.createElement('a');
-        a.download = `sociogram_${new Date().toISOString().slice(0, 10)}.png`;
-        a.href = c.toDataURL('image/png'); a.click();
-      };
-      img.src = url;
-    }
-
-    (function init() {
-      syncRoleOptions();
-      syncSvgViewport(false);
-      const raw = localStorage.getItem(KEY);
-      if (raw) { try { data = JSON.parse(raw); } catch (_) { loadSample(false); } }
-      else loadSample(false);
-      syncSvgViewport(false);
-      render();
-    })();
-  </script>
-</body>
-</html>
+      const typeCore = {
+        star: {
+          pill: 'amber',
+          headline: '중심 연결자(Star): 연결 허브의 힘은 살리고 과부하·병목은 줄이는 공동 조절',
+          detail: `${cur.name}(${cur.label})님은 집단 내에서 신뢰와 선호가 모이는 핵심 허브입니다. 구성원들이 먼저 찾고 의지한다는 것은 큰 강점이지만, <strong>모든 요청과 감정 조율이 한 사람에게 집중되면 정서적 소진(Burnout)과 관계 피로</strong>가 빠르게 쌓일 수 있습니다. 함께 조절할 때는 ${cur.name}님의 현재 에너지 잔량을 먼저 살피고, 혼자 떠안지 않도록 주변과 역할을 나누는 것이 핵심입니다.`,
+          coSteps: [
+            `<strong>1단계 · 에너지 체크인:</strong> ${cur.name}님에게 요청이나 상담을 건네기 전 <em>"지금 편하게 이야기 나눌 여력이 있는지"</em> 먼저 묻고, 여력이 부족할 때는 시점을 조율하세요.`,
+            `<strong>2단계 · 역할·감정 분산:</strong> ${roleDeepGuide.coReg}`,
+            `<strong>3단계 · 연령·성별 맞춤 조율 (${ageLabel}, ${genderLabel}):</strong> ${ageStageProfile.doPoint} ${genderNuance}`
+          ],
+          alts: [
+            {
+              title: '대안 1. 연결 허브 분산 및 공동 가교(Bridge) 구조 만들기',
+              desc: `${cur.name}님 한 명에게만 연결이 집중되지 않도록, 상호 연결이 좋은 구성원들과 함께 주변·고립 구성원에게 먼저 다가가고 연결해 주는 역할을 나누어 보세요. 집단 전체의 회복탄력성이 높아집니다.`,
+              bullets: [
+                `${cur.name}님이 모든 중재와 연락을 도맡지 않도록 역할별 담당자를 명확히 구분합니다.`,
+                `주변부에 있는 구성원이 ${cur.name}님을 거치지 않고도 다른 구성원과 자연스럽게 연결될 수 있는 접점을 만듭니다.`
+              ]
+            },
+            {
+              title: '대안 2. 역할 경계 설정 및 정서 회복 시간 확보',
+              desc: roleDeepGuide.alt1,
+              bullets: [
+                roleDeepGuide.alt2,
+                `${ageStageProfile.stageName} 특성상 주의할 점: ${ageStageProfile.avoidPoint}`
+              ]
+            },
+            {
+              title: '대안 3. 연령·성별 맥락을 반영한 지속 가능한 소통 설계',
+              desc: ageStageProfile.summary,
+              bullets: [
+                `<strong>실천 팁:</strong> ${ageStageProfile.doPoint}`,
+                `<strong>소통 결 살리기:</strong> ${genderNuance}`
+              ]
+            }
+          ]
+        },
+        mutual: {
+          pill: 'green',
+          headline: '상호 연결(Mutual): 탄탄한 안전 기지를 바탕으로 열린 연결과 성장을 만드는 공동 조절',
+          detail: `${cur.name}(${cur.label})님은 서로 선호와 신뢰를 주고받는 양방향 연결을 이루고 있어, 관계 속에서 <strong>정서적 안전 기지</strong> 역할을 할 수 있습니다. 공동 조절의 핵심은 이 안전감을 지키면서도 <em>"우리끼리만 통하는 닫힌 고리"</em>로 굳어지지 않게 하고, 서로의 솔직한 감정을 부담 없이 나누며 바깥 구성원에게도 따뜻한 다리를 놓는 것입니다.`,
+          coSteps: [
+            `<strong>1단계 · 안전 기지 확인:</strong> 서로 신뢰가 있는 만큼 "솔직히 말해도 괜찮다"는 정서적 안전감을 확인하며, 겉으로는 괜찮아 보여도 숨겨진 피로나 서운함이 없는지 살펴보세요.`,
+            `<strong>2단계 · 역할·관계 맥락 조율:</strong> ${roleDeepGuide.coReg}`,
+            `<strong>3단계 · 연령·성별 맞춤 조율 (${ageLabel}, ${genderLabel}):</strong> ${ageStageProfile.doPoint} ${genderNuance}`
+          ],
+          alts: [
+            {
+              title: '대안 1. 안전한 유대를 활용한 외연 확장(환대의 다리 놓기)',
+              desc: `${cur.name}님과 상호 연결된 구성원들이 함께 주변·고립 구성원이나 새로 합류한 사람에게 먼저 인사하고 대화에 초대해 보세요. 이미 형성된 신뢰의 온기가 집단 전체로 퍼집니다.`,
+              bullets: [
+                '소그룹 대화나 활동에서 바깥 구성원이 자연스럽게 끼어들 수 있도록 말문과 자리를 열어 줍니다.',
+                '상호 연결이 배타적 파벌로 보이지 않도록 투명하고 열린 태도를 유지합니다.'
+              ]
+            },
+            {
+              title: '대안 2. 관계 형태에 맞는 성장 과제 및 경계 다듬기',
+              desc: roleDeepGuide.alt1,
+              bullets: [
+                roleDeepGuide.alt2,
+                `${ageStageProfile.stageName} 특성상 주의할 점: ${ageStageProfile.avoidPoint}`
+              ]
+            },
+            {
+              title: '대안 3. 연령·성별 맥락을 반영한 소통 호흡 맞추기',
+              desc: ageStageProfile.summary,
+              bullets: [
+                `<strong>실천 팁:</strong> ${ageStageProfile.doPoint}`,
+                `<strong>소통 결 살리기:</strong> ${genderNuance}`
+              ]
+            }
+          ]
+        },
+        isolate: {
+          pill: '',
+          headline: '주변·고립(Isolate): 정서적 부담을 낮추고 작은 연결 접점부터 넓히는 공동 조절',
+          detail: `${cur.name}(${cur.label})님은 현재 집단 내에서 긍정적 연결이 적거나 외곽에 머물러 있습니다. 이는 개인의 부족함이라기보다 <strong>관계 진입 장벽, 표현 성향의 차이, 참여 기회 부족, 혹은 최근의 정서적 소진</strong>이 맞물린 결과일 수 있습니다. 억지로 중심에 세우기보다, 정서적 각성을 낮춘 상태에서 안전하게 연결되고 기여할 수 있는 발판을 함께 만드는 것이 중요합니다.`,
+          coSteps: [
+            `<strong>1단계 · 저부담 정서 안전 확보:</strong> 갑작스러운 주목이나 많은 사람 앞에서의 발언을 강요하지 말고, 편안하고 예측 가능한 분위기에서 ${cur.name}님의 속도를 존중하세요.`,
+            `<strong>2단계 · 역할·관계 맥락 조율:</strong> ${roleDeepGuide.coReg}`,
+            `<strong>3단계 · 연령·성별 맞춤 조율 (${ageLabel}, ${genderLabel}):</strong> ${ageStageProfile.doPoint} ${genderNuance}`
+          ],
+          alts: [
+            {
+              title: '대안 1. 1:1 안부 및 부담 없는 짝 활동으로 첫 연결 만들기',
+              desc: `큰 모임보다 1:1 대화나 2인 짝 활동처럼 심리적 부담이 적은 자리에서 ${cur.name}님의 관심사와 이야기를 먼저 들어 보세요. "내 이야기가 존중받는다"는 경험이 연결의 시작이 됩니다.`,
+              bullets: [
+                '짧고 부담 없는 안부 메시지나 일상 주제로 가볍게 다가갑니다.',
+                `${cur.name}님이 잘하거나 흥미를 느끼는 영역을 발견해 자연스러운 참여 기회를 줍니다.`
+              ]
+            },
+            {
+              title: '대안 2. 역할·경계 재조정으로 소속감 높이기',
+              desc: roleDeepGuide.alt1,
+              bullets: [
+                roleDeepGuide.alt2,
+                `${ageStageProfile.stageName} 특성상 주의할 점: ${ageStageProfile.avoidPoint}`
+              ]
+            },
+            {
+              title: '대안 3. 연령·성별 맥락을 반영한 맞춤형 접근',
+              desc: ageStageProfile.summary,
+              bullets: [
+                `<strong>실천 팁:</strong> ${ageStageProfile.doPoint}`,
+                `<strong>소통 결 살리기:</strong> ${genderNuance}`
+              ]
+            }
+          ]
+        },
+        conflict: {
+          pill: 'red',
+          headline: '갈등·거부(Conflict): 낙인과 방어를 멈추고 감정·욕구·경계를 조율하는 공동 조절',
+          detail: `${cur.name}(${cur.label})님 주변에 긴장이나 거리두기, 갈등 신호가 나타날 때는 <strong>'누가 맞고 틀린가'의 싸움에서 벗어나 감정과 욕구를 분리하는 것</strong>이 최우선입니다. 갈등 뒤에는 충족되지 못한 존중·안전·공정·휴식 욕구와 오해의 연쇄가 자리합니다. 메타 모멘트로 한 템포 멈춘 뒤, 비난 없는 언어로 합의 가능한 접점을 찾아 보세요.`,
+          coSteps: [
+            `<strong>1단계 · 메타 모멘트로 각성 낮추기:</strong> 격앙된 감정이나 방어 반응이 올라올 때 즉시 맞받아치지 말고 잠시 멈춰, 내 안의 감정과 상대의 입장을 한 발짝 떨어져 바라보세요.`,
+            `<strong>2단계 · 역할·관계 맥락 조율:</strong> ${roleDeepGuide.coReg}`,
+            `<strong>3단계 · 연령·성별 맞춤 조율 (${ageLabel}, ${genderLabel}):</strong> ${ageStageProfile.doPoint} ${genderNuance}`
+          ],
+          alts: [
+            {
+              title: '대안 1. 비난 대신 '감정 + 욕구 + 구체적 요청'으로 대화 전환',
+              desc: `인격이나 태도를 단정하는 말 대신 "나는 ~할 때 서운하고 긴장됐어, 우리가 ~한 방식으로 맞추면 좋겠어"처럼 구체적인 요청으로 풀어내 보세요. 갈등의 초점이 '사람 공격'에서 '문제 해결'로 이동합니다.`,
+              bullets: [
+                '과거의 모든 불만을 한꺼번에 꺼내기보다 지금 가장 시급한 한 가지 문제에 집중합니다.',
+                '서로 지킬 수 있는 작고 명확한 경계(대화 시간, 말투, 역할 범위)를 합의합니다.'
+              ]
+            },
+            {
+              title: '대안 2. 관계 형태에 맞는 중재자·완충 장치 활용',
+              desc: roleDeepGuide.alt1,
+              bullets: [
+                roleDeepGuide.alt2,
+                `${ageStageProfile.stageName} 특성상 주의할 점: ${ageStageProfile.avoidPoint}`
+              ]
+            },
+            {
+              title: '대안 3. 연령·성
