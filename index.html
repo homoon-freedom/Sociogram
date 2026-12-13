@@ -3,39 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>소시오그램 (Sociogram) 관계·정서 연결망 시각화</title>
+  <title>소시오그램 (Sociogram) - 모바일</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --line: #e2e8f0;
-      --text: #1e293b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sub: #475569;
       --muted: #64748b;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
       --star-bg: #fef3c7;
-      --star-border: #f59e0b;
-      --star-text: #92400e;
+      --star-bd: #f59e0b;
+      --star-tx: #92400e;
       --mutual-bg: #dcfce7;
-      --mutual-border: #16a34a;
-      --mutual-text: #166534;
+      --mutual-bd: #16a34a;
+      --mutual-tx: #166534;
       --isolate-bg: #f1f5f9;
-      --isolate-border: #94a3b8;
-      --isolate-text: #475569;
+      --isolate-bd: #94a3b8;
+      --isolate-tx: #475569;
       --conflict-bg: #fee2e2;
-      --conflict-border: #ef4444;
-      --conflict-text: #991b1b;
-      --radius: 14px;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --conflict-bd: #ef4444;
+      --conflict-tx: #991b1b;
+      --radius-card: 16px;
+      --radius-btn: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -43,303 +48,134 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 16px;
+      padding: 12px;
     }
 
-    .container {
-      max-width: 1280px;
+    .wrap {
+      width: 100%;
+      max-width: 640px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-
-    header {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 12px;
     }
 
-    .title-box h1 {
-      font-size: 1.25rem;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
       font-weight: 700;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .title-box p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    button, select, input {
-      font-family: inherit;
-      font-size: 16px;
-    }
-
-    .btn {
-      border: 1px solid var(--line);
-      background: #fff;
       color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
+      letter-spacing: -0.02em;
+      display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
     }
 
-    .btn:hover {
-      background: #f8fafc;
-      border-color: #cbd5e1;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: #1d4ed8;
-    }
-
-    .btn-danger {
-      color: #dc2626;
-      border-color: #fecaca;
-      background: #fff5f5;
-    }
-
-    .btn-danger:hover {
-      background: #fee2e2;
-    }
-
-    .main-grid {
+    .brand-grid {
+      width: 18px;
+      height: 18px;
       display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 16px;
-      align-items: start;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
     }
 
-    @media (max-width: 960px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
+    .brand-grid span {
+      border-radius: 3px;
+      display: block;
     }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
+    .icon-toolbar {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .panel-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: #0f172a;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
       gap: 6px;
     }
 
-    .form-group label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .row {
-      display: flex;
-      gap: 8px;
-    }
-
-    input[type="text"], select {
-      width: 100%;
-      padding: 8px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      background: #fff;
+    .icon-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
-    input[type="text"]:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    .icon-btn.danger:hover {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
     }
 
-    .chip-list {
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .legend-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      max-height: 150px;
-      overflow-y: auto;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      background: #f8fafc;
-      cursor: pointer;
-    }
-
-    .chip.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .chip .del-x {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      padding: 0 2px;
-    }
-
-    .chip .del-x:hover {
-      color: #ef4444;
-    }
-
-    .edge-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 210px;
-      overflow-y: auto;
-    }
-
-    .edge-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      font-size: 0.82rem;
-      background: #fafafa;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    .badge-positive {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .badge-mutual {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .badge-conflict {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    /* Canvas Card */
-    .canvas-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .legend-bar {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      background: #f8fafc;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.8rem;
-    }
-
-    .legend-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
+      gap: 8px 12px;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      padding-top: 2px;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-weight: 600;
-      color: #334155;
+      font-weight: 500;
     }
 
     .dot {
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      display: inline-block;
       border: 2px solid transparent;
-    }
-
-    .line-sample {
-      width: 22px;
-      height: 0;
-      border-top: 2.5px solid #2563eb;
       display: inline-block;
     }
 
-    .svg-wrap {
-      position: relative;
+    .svg-box {
       width: 100%;
-      height: 540px;
-      background:
-        radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 22px 22px;
+      height: 340px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
+      overflow: hidden;
       touch-action: none;
     }
 
@@ -358,6 +194,7 @@
     }
 
     .node-label {
+      font-family: 'Noto Sans KR', sans-serif;
       font-size: 13px;
       font-weight: 700;
       text-anchor: middle;
@@ -367,698 +204,652 @@
     }
 
     .node-role {
+      font-family: 'Noto Sans KR', sans-serif;
       font-size: 10.5px;
-      font-weight: 600;
+      font-weight: 500;
       text-anchor: middle;
+      fill: var(--text-sub);
       pointer-events: none;
       user-select: none;
     }
 
-    .analysis-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      padding: 16px;
-      border-top: 1px solid var(--line);
-      background: #fcfdff;
-    }
-
-    @media (max-width: 900px) {
-      .analysis-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 540px) {
-      .analysis-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stat-card {
-      border: 1px solid var(--line);
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
     }
 
-    .stat-card h3 {
-      font-size: 0.84rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .info-box strong {
+      color: var(--text);
     }
 
-    .stat-card p {
-      font-size: 0.78rem;
+    .stat-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .stat-tile {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--surface-soft);
+    }
+
+    .stat-tile .k {
+      font-size: 0.74rem;
+      font-weight: 600;
       color: var(--muted);
     }
 
-    .stat-members {
-      font-size: 0.85rem;
+    .stat-tile .v {
+      font-size: 0.84rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--text);
       margin-top: 2px;
     }
 
-    .detail-banner {
-      padding: 12px 16px;
-      border-top: 1px solid var(--line);
-      background: #eff6ff;
-      font-size: 0.85rem;
-      color: #1e3a8a;
+    .sec-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sec-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, button {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 16px;
+    }
+
+    .field-row {
+      display: flex;
       gap: 8px;
+      align-items: center;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .btn-action {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background: #1d4ed8;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip .x-btn {
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 0 2px;
+    }
+
+    .edge-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .edge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-size: 0.82rem;
+    }
+
+    .tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .tag-pos { background: #dbeafe; color: #1e40af; }
+    .tag-mut { background: #dcfce7; color: #166534; }
+    .tag-con { background: #fee2e2; color: #991b1b; }
+
+    .btn-del {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="title-box">
-        <h1>🕸️ 소시오그램 (Sociogram) 관계·정서 연결망 지도</h1>
-        <p>노드를 드래그해 배치하고, 구성원 간 선호·상호결속·갈등 패턴과 RULER 정서 기후 포인트를 한눈에 확인하세요.</p>
+  <div class="wrap">
+    <div class="card">
+      <div class="top-bar">
+        <div class="brand-title">
+          <span class="brand-grid" aria-hidden="true">
+            <span style="background:#ef4444;"></span>
+            <span style="background:#f59e0b;"></span>
+            <span style="background:#2563eb;"></span>
+            <span style="background:#16a34a;"></span>
+          </span>
+          <span>소시오그램 (Sociogram)</span>
+        </div>
+
+        <!-- 예시 불러오기 / 원형 자동 정렬 / 이미지 저장 / 전체 초기화 아이콘 버튼 -->
+        <div class="icon-toolbar">
+          <button class="icon-btn" type="button" title="예시 불러오기" aria-label="예시 불러오기" onclick="loadSample(true)">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1.5" />
+              <path d="M9 12h6M9 16h4" />
+            </svg>
+          </button>
+
+          <button class="icon-btn" type="button" title="원형 자동 정렬" aria-label="원형 자동 정렬" onclick="autoCircle()">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+
+          <button class="icon-btn" type="button" title="이미지 저장" aria-label="이미지 저장" onclick="saveImage()">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2.5" />
+              <circle cx="8.5" cy="9.5" r="1.5" />
+              <polyline points="21 15 16 10 5 20" />
+            </svg>
+          </button>
+
+          <button class="icon-btn danger" type="button" title="전체 초기화" aria-label="전체 초기화" onclick="resetAll()">
+            <svg viewBox="0 0 24 24">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <line x1="10" y1="11" x2="10" y2="17" />
+              <line x1="14" y1="11" x2="14" y2="17" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <div class="header-actions">
-        <button class="btn" onclick="loadSampleData()">📋 예시 데이터 불러오기</button>
-        <button class="btn" onclick="autoCircleLayout()">🔄 원형 자동 정렬</button>
-        <button class="btn" onclick="exportPNG()">🖼️ 이미지 저장</button>
-        <button class="btn btn-danger" onclick="clearAll()">🗑️ 전체 초기화</button>
+
+      <div class="legend-row">
+        <span class="legend-item"><span class="dot" style="background:var(--star-bg); border-color:var(--star-bd);"></span>핵심 연결자</span>
+        <span class="legend-item"><span class="dot" style="background:var(--mutual-bg); border-color:var(--mutual-bd);"></span>상호 연결</span>
+        <span class="legend-item"><span class="dot" style="background:var(--isolate-bg); border-color:var(--isolate-bd);"></span>주변·고립</span>
+        <span class="legend-item"><span class="dot" style="background:var(--conflict-bg); border-color:var(--conflict-bd);"></span>갈등·거부</span>
       </div>
-    </header>
 
-    <div class="main-grid">
-      <!-- 좌측 컨트롤 패널 -->
-      <aside class="panel">
-        <div class="panel-title">
-          <span>1. 구성원 추가 및 관리</span>
-          <span id="memberCount" style="font-size:0.8rem; color:var(--muted);">0명</span>
-        </div>
-        <div class="form-group">
-          <div class="row">
-            <input type="text" id="memberNameInput" placeholder="이름 입력 (예: 지민)" maxlength="10" onkeydown="if(event.key==='Enter') addMember()" />
-            <button class="btn btn-primary" onclick="addMember()">추가</button>
-          </div>
-          <div class="chip-list" id="memberChipList"></div>
-        </div>
+      <div class="svg-box">
+        <svg id="socioSvg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="m-pos" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+            </marker>
+            <marker id="m-mut" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
+            </marker>
+            <marker id="m-con" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ef4444" />
+            </marker>
+          </defs>
+          <g id="layerEdges"></g>
+          <g id="layerNodes"></g>
+        </svg>
+      </div>
 
-        <div class="panel-title">
-          <span>2. 관계 화살표 연결</span>
-        </div>
-        <div class="form-group">
-          <label>보내는 사람 → 받는 사람</label>
-          <div class="row">
-            <select id="fromSelect"></select>
-            <select id="toSelect"></select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>관계 유형</label>
-          <div class="row">
-            <select id="relationTypeSelect">
-              <option value="positive">💙 선호·신뢰 (단방향 선택)</option>
-              <option value="conflict">❤️ 갈등·거부 (긴장·거리두기)</option>
-            </select>
-            <button class="btn btn-primary" onclick="addEdge()">연결</button>
-          </div>
-          <p style="font-size:0.76rem; color:var(--muted);">
-            * 두 사람이 서로 '선호·신뢰'로 연결하면 자동으로 <strong>상호 연결 쌍(초록 양방향)</strong>이 됩니다.
-          </p>
-        </div>
+      <div class="info-box" id="guideBox">
+        구성원 원을 탭하면 관계 지표와 RULER 공동 조절 가이드가 표시됩니다.
+      </div>
 
-        <div class="panel-title">
-          <span>3. 현재 연결 목록</span>
-          <span id="edgeCount" style="font-size:0.8rem; color:var(--muted);">0건</span>
+      <div class="stat-list">
+        <div class="stat-tile">
+          <div class="k">인기형·핵심 연결자</div>
+          <div class="v" id="outStar">-</div>
         </div>
-        <div class="edge-list" id="edgeList"></div>
-      </aside>
+        <div class="stat-tile">
+          <div class="k">상호 연결 쌍·소그룹</div>
+          <div class="v" id="outMutual">-</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">주변부·고립형</div>
+          <div class="v" id="outIsolate">-</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">갈등·거부 패턴</div>
+          <div class="v" id="outConflict">-</div>
+        </div>
+      </div>
+    </div>
 
-      <!-- 우측 소시오그램 캔버스 및 분석 -->
-      <section class="canvas-card">
-        <div class="legend-bar">
-          <div class="legend-items">
-            <span class="legend-item"><span class="dot" style="background:var(--star-bg); border-color:var(--star-border);"></span>인기형·핵심 연결자</span>
-            <span class="legend-item"><span class="dot" style="background:var(--mutual-bg); border-color:var(--mutual-border);"></span>상호 연결 쌍·소그룹</span>
-            <span class="legend-item"><span class="dot" style="background:var(--isolate-bg); border-color:var(--isolate-border);"></span>주변부·고립형</span>
-            <span class="legend-item"><span class="dot" style="background:var(--conflict-bg); border-color:var(--conflict-border);"></span>갈등·거부 패턴</span>
-          </div>
-          <div class="legend-items">
-            <span class="legend-item"><span class="line-sample" style="border-color:#2563eb;"></span>선호(단방향)</span>
-            <span class="legend-item"><span class="line-sample" style="border-color:#16a34a; border-width:3px;"></span>상호연결(양방향)</span>
-            <span class="legend-item"><span class="line-sample" style="border-color:#ef4444; border-top-style:dashed;"></span>갈등·거부</span>
-          </div>
-        </div>
+    <div class="card">
+      <div class="sec-head">
+        <span>구성원 관리</span>
+        <span class="sec-count" id="cntMembers">0명</span>
+      </div>
+      <div class="field-row">
+        <input type="text" id="nameInput" placeholder="구성원 이름 입력" maxlength="10" onkeydown="if(event.key==='Enter') addMember()" />
+        <button class="btn-action" type="button" onclick="addMember()">추가</button>
+      </div>
+      <div class="chips" id="memberChips"></div>
+    </div>
 
-        <div class="svg-wrap" id="svgWrap">
-          <svg id="sociogramSvg" viewBox="0 0 860 540" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <marker id="arrow-positive" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
-              </marker>
-              <marker id="arrow-mutual" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
-              </marker>
-              <marker id="arrow-conflict" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ef4444" />
-              </marker>
-            </defs>
-            <g id="edgesLayer"></g>
-            <g id="nodesLayer"></g>
-          </svg>
-        </div>
+    <div class="card">
+      <div class="sec-head">
+        <span>관계 화살표 연결</span>
+      </div>
+      <div class="field-row">
+        <select id="selFrom"></select>
+        <select id="selTo"></select>
+      </div>
+      <div class="field-row">
+        <select id="selType">
+          <option value="positive">선호·신뢰 (단방향)</option>
+          <option value="conflict">갈등·거부 (긴장·거리두기)</option>
+        </select>
+        <button class="btn-action" type="button" onclick="addEdge()">연결</button>
+      </div>
+    </div>
 
-        <div class="detail-banner" id="detailBanner">
-          <span>💡 원을 클릭하면 해당 구성원의 관계 지표와 RULER 공동 조절 가이드를 확인할 수 있습니다.</span>
-        </div>
-
-        <div class="analysis-grid">
-          <div class="stat-card" style="border-left: 4px solid var(--star-border);">
-            <h3>⭐ 인기형·핵심 연결자</h3>
-            <div class="stat-members" id="statStars">-</div>
-            <p>다수 신뢰·선택 허브. 가교 역할로 고립된 구성원 연결 촉진</p>
-          </div>
-          <div class="stat-card" style="border-left: 4px solid var(--mutual-border);">
-            <h3>🤝 상호 연결 쌍·소그룹</h3>
-            <div class="stat-members" id="statMutual">-</div>
-            <p>양방향 정서적 안전 기지. 배타적 파벌 고착 여부 점검</p>
-          </div>
-          <div class="stat-card" style="border-left: 4px solid var(--isolate-border);">
-            <h3>🌫️ 주변부·고립형</h3>
-            <div class="stat-members" id="statIsolates">-</div>
-            <p>비가시적 소외 위치. 1:1 안부·짝 활동으로 소속감 다리 놓기</p>
-          </div>
-          <div class="stat-card" style="border-left: 4px solid var(--conflict-border);">
-            <h3>⚡ 갈등·거부 패턴</h3>
-            <div class="stat-members" id="statConflict">-</div>
-            <p>마찰·거부 집중 지점. 낙인 대신 감정 헌장·구조적 중재 필요</p>
-          </div>
-        </div>
-      </section>
+    <div class="card">
+      <div class="sec-head">
+        <span>연결 목록</span>
+        <span class="sec-count" id="cntEdges">0건</span>
+      </div>
+      <div class="edge-items" id="edgeList"></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'ruler_sociogram_v1';
+    const KEY = 'ruler_sociogram_mobile_v1';
+    let data = { nodes: [], edges: [] };
+    let selectedId = null;
+    let dragId = null;
+    let offset = { x: 0, y: 0 };
 
-    let state = {
-      nodes: [], // { id, name, x, y }
-      edges: []  // { id, from, to, type: 'positive' | 'conflict' }
-    };
-
-    let selectedNodeId = null;
-    let draggingNodeId = null;
-    let dragOffset = { x: 0, y: 0 };
-
-    function init() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          state = JSON.parse(saved);
-        } catch (e) {
-          loadSampleData(false);
-        }
-      } else {
-        loadSampleData(false);
-      }
-      renderAll();
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function loadSampleData(confirmReset = true) {
-      if (confirmReset && state.nodes.length > 0 && !confirm('현재 데이터를 예시 데이터로 덮어쓸까요?')) return;
-
-      state = {
+    function loadSample(ask = false) {
+      if (ask && data.nodes.length && !confirm('예시 데이터로 바꿀까요?')) return;
+      data = {
         nodes: [
-          { id: 'n1', name: '서연', x: 430, y: 260 },
-          { id: 'n2', name: '민준', x: 300, y: 150 },
-          { id: 'n3', name: '지우', x: 560, y: 150 },
-          { id: 'n4', name: '하윤', x: 260, y: 340 },
-          { id: 'n5', name: '도윤', x: 590, y: 340 },
-          { id: 'n6', name: '수아', x: 740, y: 120 },
-          { id: 'n7', name: '현우', x: 130, y: 430 }
+          { id: '1', name: '서연', x: 300, y: 205 },
+          { id: '2', name: '민준', x: 185, y: 115 },
+          { id: '3', name: '지우', x: 415, y: 115 },
+          { id: '4', name: '하윤', x: 170, y: 275 },
+          { id: '5', name: '도윤', x: 430, y: 275 },
+          { id: '6', name: '수아', x: 525, y: 95 },
+          { id: '7', name: '현우', x: 85, y: 355 }
         ],
         edges: [
-          { id: 'e1', from: 'n2', to: 'n1', type: 'positive' },
-          { id: 'e2', from: 'n1', to: 'n2', type: 'positive' },
-          { id: 'e3', from: 'n3', to: 'n1', type: 'positive' },
-          { id: 'e4', from: 'n1', to: 'n3', type: 'positive' },
-          { id: 'e5', from: 'n2', to: 'n3', type: 'positive' },
-          { id: 'e6', from: 'n4', to: 'n1', type: 'positive' },
-          { id: 'e7', from: 'n5', to: 'n1', type: 'positive' },
-          { id: 'e8', from: 'n6', to: 'n3', type: 'positive' },
-          { id: 'e9', from: 'n2', to: 'n7', type: 'conflict' },
-          { id: 'e10', from: 'n4', to: 'n7', type: 'conflict' },
-          { id: 'e11', from: 'n7', to: 'n4', type: 'conflict' }
+          { id: 'e1', from: '2', to: '1', type: 'positive' },
+          { id: 'e2', from: '1', to: '2', type: 'positive' },
+          { id: 'e3', from: '3', to: '1', type: 'positive' },
+          { id: 'e4', from: '1', to: '3', type: 'positive' },
+          { id: 'e5', from: '4', to: '1', type: 'positive' },
+          { id: 'e6', from: '5', to: '1', type: 'positive' },
+          { id: 'e7', from: '6', to: '3', type: 'positive' },
+          { id: 'e8', from: '2', to: '7', type: 'conflict' },
+          { id: 'e9', from: '4', to: '7', type: 'conflict' }
         ]
       };
-      selectedNodeId = 'n1';
-      saveState();
-      renderAll();
+      selectedId = '1';
+      persist();
+      render();
     }
 
-    function clearAll() {
-      if (!confirm('모든 구성원과 연결 관계를 초기화할까요?')) return;
-      state = { nodes: [], edges: [] };
-      selectedNodeId = null;
-      saveState();
-      renderAll();
+    function resetAll() {
+      if (!confirm('모든 데이터를 초기화할까요?')) return;
+      data = { nodes: [], edges: [] };
+      selectedId = null;
+      persist();
+      render();
+    }
+
+    function persist() {
+      localStorage.setItem(KEY, JSON.stringify(data));
     }
 
     function addMember() {
-      const input = document.getElementById('memberNameInput');
-      const name = input.value.trim();
+      const inp = document.getElementById('nameInput');
+      const name = inp.value.trim();
       if (!name) return;
-      if (state.nodes.some(n => n.name === name)) {
-        alert('이미 등록된 이름입니다.');
+      if (data.nodes.some(n => n.name === name)) {
+        alert('이미 있는 이름입니다.');
         return;
       }
-      const angle = (state.nodes.length * 0.9) % (Math.PI * 2);
-      const x = Math.round(430 + Math.cos(angle) * 160);
-      const y = Math.round(270 + Math.sin(angle) * 140);
-      const id = 'n_' + Date.now();
-      state.nodes.push({ id, name, x, y });
-      input.value = '';
-      saveState();
-      renderAll();
+      const ang = (data.nodes.length * 1.1) % (Math.PI * 2);
+      data.nodes.push({
+        id: 'n_' + Date.now(),
+        name,
+        x: Math.round(300 + Math.cos(ang) * 115),
+        y: Math.round(210 + Math.sin(ang) * 105)
+      });
+      inp.value = '';
+      persist();
+      render();
     }
 
-    function removeMember(id) {
-      state.nodes = state.nodes.filter(n => n.id !== id);
-      state.edges = state.edges.filter(e => e.from !== id && e.to !== id);
-      if (selectedNodeId === id) selectedNodeId = null;
-      saveState();
-      renderAll();
+    function delMember(id) {
+      data.nodes = data.nodes.filter(n => n.id !== id);
+      data.edges = data.edges.filter(e => e.from !== id && e.to !== id);
+      if (selectedId === id) selectedId = null;
+      persist();
+      render();
     }
 
     function addEdge() {
-      const from = document.getElementById('fromSelect').value;
-      const to = document.getElementById('toSelect').value;
-      const type = document.getElementById('relationTypeSelect').value;
-
-      if (!from || !to) return;
-      if (from === to) {
-        alert('서로 다른 구성원을 선택해 주세요.');
-        return;
-      }
-
-      const existingIdx = state.edges.findIndex(e => e.from === from && e.to === to);
-      if (existingIdx !== -1) {
-        state.edges[existingIdx].type = type;
-      } else {
-        state.edges.push({
-          id: 'e_' + Date.now(),
-          from,
-          to,
-          type
-        });
-      }
-      saveState();
-      renderAll();
+      const from = document.getElementById('selFrom').value;
+      const to = document.getElementById('selTo').value;
+      const type = document.getElementById('selType').value;
+      if (!from || !to || from === to) return;
+      const idx = data.edges.findIndex(e => e.from === from && e.to === to);
+      if (idx >= 0) data.edges[idx].type = type;
+      else data.edges.push({ id: 'e_' + Date.now(), from, to, type });
+      persist();
+      render();
     }
 
-    function removeEdge(id) {
-      state.edges = state.edges.filter(e => e.id !== id);
-      saveState();
-      renderAll();
+    function delEdge(id) {
+      data.edges = data.edges.filter(e => e.id !== id);
+      persist();
+      render();
     }
 
-    function autoCircleLayout() {
-      const count = state.nodes.length;
-      if (!count) return;
-      const cx = 430, cy = 270;
-      const rx = Math.min(300, 110 + count * 22);
-      const ry = Math.min(200, 85 + count * 15);
-      state.nodes.forEach((node, idx) => {
-        const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
-        node.x = Math.round(cx + Math.cos(angle) * rx);
-        node.y = Math.round(cy + Math.sin(angle) * ry);
+    function autoCircle() {
+      const n = data.nodes.length;
+      if (!n) return;
+      data.nodes.forEach((node, i) => {
+        const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+        node.x = Math.round(300 + Math.cos(a) * Math.min(200, 85 + n * 16));
+        node.y = Math.round(210 + Math.sin(a) * Math.min(145, 70 + n * 11));
       });
-      saveState();
-      renderAll();
+      persist();
+      render();
     }
 
-    function analyzeNetwork() {
-      const metrics = {};
-      state.nodes.forEach(n => {
-        metrics[n.id] = {
-          id: n.id,
-          name: n.name,
-          posIn: 0,
-          posOut: 0,
-          confIn: 0,
-          confOut: 0,
-          mutualPartners: [],
-          role: 'isolate',
-          roleLabel: '주변부·고립형'
-        };
+    function analyze() {
+      const map = {};
+      data.nodes.forEach(n => {
+        map[n.id] = { id: n.id, name: n.name, posIn: 0, posOut: 0, confIn: 0, mutual: [], role: 'isolate', label: '주변·고립' };
       });
-
-      state.edges.forEach(e => {
-        if (!metrics[e.from] || !metrics[e.to]) return;
-        if (e.type === 'positive') {
-          metrics[e.from].posOut++;
-          metrics[e.to].posIn++;
-        } else if (e.type === 'conflict') {
-          metrics[e.from].confOut++;
-          metrics[e.to].confIn++;
-        }
+      data.edges.forEach(e => {
+        if (!map[e.from] || !map[e.to]) return;
+        if (e.type === 'positive') { map[e.from].posOut++; map[e.to].posIn++; }
+        else map[e.to].confIn++;
       });
-
-      // 상호 연결 쌍 계산
-      state.edges.forEach(e => {
+      data.edges.forEach(e => {
         if (e.type !== 'positive') return;
-        const reverse = state.edges.find(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
-        if (reverse && !metrics[e.from].mutualPartners.includes(e.to)) {
-          metrics[e.from].mutualPartners.push(e.to);
-        }
+        const rev = data.edges.find(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
+        if (rev && !map[e.from].mutual.includes(e.to)) map[e.from].mutual.push(e.to);
       });
-
-      const maxPosIn = Math.max(0, ...Object.values(metrics).map(m => m.posIn));
-      const starThreshold = Math.max(2, Math.ceil(state.nodes.length * 0.35));
-
-      Object.values(metrics).forEach(m => {
-        if (m.confIn >= 2 || (m.confIn >= 1 && m.posIn === 0)) {
-          m.role = 'conflict';
-          m.roleLabel = '갈등·거부 패턴';
-        } else if (m.posIn >= starThreshold && m.posIn === maxPosIn) {
-          m.role = 'star';
-          m.roleLabel = '인기형·핵심 연결자';
-        } else if (m.posIn >= starThreshold) {
-          m.role = 'star';
-          m.roleLabel = '핵심 연결자';
-        } else if (m.mutualPartners.length >= 1) {
-          m.role = 'mutual';
-          m.roleLabel = '상호 연결 쌍·소그룹';
-        } else if (m.posIn === 0) {
-          m.role = 'isolate';
-          m.roleLabel = '주변부·고립형';
-        } else {
-          m.role = 'mutual';
-          m.roleLabel = '일반 연결';
-        }
+      const maxIn = Math.max(0, ...Object.values(map).map(m => m.posIn));
+      const starCut = Math.max(2, Math.ceil(data.nodes.length * 0.35));
+      Object.values(map).forEach(m => {
+        if (m.confIn >= 2 || (m.confIn >= 1 && m.posIn === 0)) { m.role = 'conflict'; m.label = '갈등·거부'; }
+        else if (m.posIn >= starCut && m.posIn === maxIn) { m.role = 'star'; m.label = '핵심 연결자'; }
+        else if (m.posIn >= starCut) { m.role = 'star'; m.label = '연결자'; }
+        else if (m.mutual.length > 0) { m.role = 'mutual'; m.label = '상호 연결'; }
+        else if (m.posIn === 0) { m.role = 'isolate'; m.label = '주변·고립'; }
+        else { m.role = 'mutual'; m.label = '연결'; }
       });
-
-      return metrics;
+      return map;
     }
 
-    function renderAll() {
-      const metrics = analyzeNetwork();
-      renderControls(metrics);
-      renderSvg(metrics);
-      renderSummary(metrics);
-      renderBanner(metrics);
-    }
+    function render() {
+      const m = analyze();
+      document.getElementById('cntMembers').textContent = `${data.nodes.length}명`;
+      document.getElementById('cntEdges').textContent = `${data.edges.length}건`;
 
-    function renderControls(metrics) {
-      document.getElementById('memberCount').textContent = `${state.nodes.length}명`;
-      document.getElementById('edgeCount').textContent = `${state.edges.length}건`;
-
-      const chipList = document.getElementById('memberChipList');
-      chipList.innerHTML = '';
-      state.nodes.forEach(n => {
-        const chip = document.createElement('span');
-        chip.className = 'chip' + (selectedNodeId === n.id ? ' selected' : '');
-        chip.innerHTML = `<span onclick="selectNode('${n.id}')">${n.name}</span><span class="del-x" title="삭제" onclick="removeMember('${n.id}')">✕</span>`;
-        chipList.appendChild(chip);
+      const chips = document.getElementById('memberChips');
+      chips.innerHTML = '';
+      data.nodes.forEach(n => {
+        const el = document.createElement('span');
+        el.className = 'chip' + (selectedId === n.id ? ' active' : '');
+        el.innerHTML = `<span onclick="selectedId='${n.id}';render()">${n.name}</span><span class="x-btn" onclick="delMember('${n.id}')">✕</span>`;
+        chips.appendChild(el);
       });
 
-      const fromSel = document.getElementById('fromSelect');
-      const toSel = document.getElementById('toSelect');
-      const prevFrom = fromSel.value;
-      const prevTo = toSel.value;
+      const fSel = document.getElementById('selFrom');
+      const tSel = document.getElementById('selTo');
+      const pf = fSel.value, pt = tSel.value;
+      fSel.innerHTML = ''; tSel.innerHTML = '';
+      data.nodes.forEach(n => { fSel.add(new Option(n.name, n.id)); tSel.add(new Option(n.name, n.id)); });
+      if (data.nodes.some(n => n.id === pf)) fSel.value = pf;
+      if (data.nodes.some(n => n.id === pt)) tSel.value = pt;
+      else if (data.nodes.length > 1) tSel.selectedIndex = 1;
 
-      fromSel.innerHTML = '';
-      toSel.innerHTML = '';
-      state.nodes.forEach((n, i) => {
-        fromSel.add(new Option(n.name, n.id));
-        toSel.add(new Option(n.name, n.id));
-      });
-      if (state.nodes.some(n => n.id === prevFrom)) fromSel.value = prevFrom;
-      if (state.nodes.some(n => n.id === prevTo)) {
-        toSel.value = prevTo;
-      } else if (state.nodes.length > 1) {
-        toSel.selectedIndex = 1;
-      }
-
+      const names = Object.fromEntries(data.nodes.map(n => [n.id, n.name]));
       const edgeList = document.getElementById('edgeList');
       edgeList.innerHTML = '';
-      const nameMap = Object.fromEntries(state.nodes.map(n => [n.id, n.name]));
-
-      state.edges.forEach(e => {
-        const isMutual = e.type === 'positive' && state.edges.some(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
-        const badgeClass = e.type === 'conflict' ? 'badge-conflict' : (isMutual ? 'badge-mutual' : 'badge-positive');
-        const badgeText = e.type === 'conflict' ? '갈등·거부' : (isMutual ? '상호연결' : '선호');
-
-        const div = document.createElement('div');
-        div.className = 'edge-item';
-        div.innerHTML = `
-          <span><strong>${nameMap[e.from] || '?'}</strong> → <strong>${nameMap[e.to] || '?'}</strong> <span class="badge ${badgeClass}">${badgeText}</span></span>
-          <button class="btn" style="padding:2px 7px; font-size:0.75rem;" onclick="removeEdge('${e.id}')">삭제</button>
-        `;
-        edgeList.appendChild(div);
+      data.edges.forEach(e => {
+        const isMut = e.type === 'positive' && data.edges.some(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
+        const cls = e.type === 'conflict' ? 'tag-con' : (isMut ? 'tag-mut' : 'tag-pos');
+        const txt = e.type === 'conflict' ? '갈등' : (isMut ? '상호' : '선호');
+        const row = document.createElement('div');
+        row.className = 'edge-row';
+        row.innerHTML = `<span><strong>${names[e.from] || '?'}</strong> → <strong>${names[e.to] || '?'}</strong><span class="tag ${cls}">${txt}</span></span><button class="btn-del" onclick="delEdge('${e.id}')">삭제</button>`;
+        edgeList.appendChild(row);
       });
+
+      drawSvg(m);
+      renderStats(m);
     }
 
-    function renderSvg(metrics) {
-      const edgesLayer = document.getElementById('edgesLayer');
-      const nodesLayer = document.getElementById('nodesLayer');
-      edgesLayer.innerHTML = '';
-      nodesLayer.innerHTML = '';
+    function drawSvg(m) {
+      const eLayer = document.getElementById('layerEdges');
+      const nLayer = document.getElementById('layerNodes');
+      eLayer.innerHTML = ''; nLayer.innerHTML = '';
+      const nMap = Object.fromEntries(data.nodes.map(n => [n.id, n]));
+      const doneMut = new Set();
 
-      const nodeMap = Object.fromEntries(state.nodes.map(n => [n.id, n]));
-      const drawnMutualPairs = new Set();
-
-      state.edges.forEach(e => {
-        const a = nodeMap[e.from];
-        const b = nodeMap[e.to];
+      data.edges.forEach(e => {
+        const a = nMap[e.from], b = nMap[e.to];
         if (!a || !b) return;
+        const revSame = data.edges.find(r => r.from === e.to && r.to === e.from && r.type === e.type);
+        const revAny = data.edges.find(r => r.from === e.to && r.to === e.from);
 
-        const reverseSame = state.edges.find(r => r.from === e.to && r.to === e.from && r.type === e.type);
-        const reverseAny = state.edges.find(r => r.from === e.to && r.to === e.from);
-
-        if (e.type === 'positive' && reverseSame) {
-          const pairKey = [e.from, e.to].sort().join('_');
-          if (drawnMutualPairs.has(pairKey)) return;
-          drawnMutualPairs.add(pairKey);
-
-          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          line.setAttribute('x1', a.x);
-          line.setAttribute('y1', a.y);
-          line.setAttribute('x2', b.x);
-          line.setAttribute('y2', b.y);
-          line.setAttribute('stroke', '#16a34a');
-          line.setAttribute('stroke-width', '3');
-          line.setAttribute('marker-start', 'url(#arrow-mutual)');
-          line.setAttribute('marker-end', 'url(#arrow-mutual)');
-          edgesLayer.appendChild(line);
+        if (e.type === 'positive' && revSame) {
+          const k = [e.from, e.to].sort().join('_');
+          if (doneMut.has(k)) return;
+          doneMut.add(k);
+          const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y);
+          l.setAttribute('stroke', '#16a34a'); l.setAttribute('stroke-width', '2.8');
+          l.setAttribute('marker-start', 'url(#m-mut)'); l.setAttribute('marker-end', 'url(#m-mut)');
+          eLayer.appendChild(l);
           return;
         }
 
-        // 양방향이지만 유형이 다르거나 갈등 양방향일 때 곡선 오프셋 적용
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy) || 1;
-        const curveOffset = reverseAny ? 22 : 0;
-        const mx = (a.x + b.x) / 2 - (dy / dist) * curveOffset;
-        const my = (a.y + b.y) / 2 + (dx / dist) * curveOffset;
-
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`);
-        path.setAttribute('fill', 'none');
-
+        const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 1;
+        const off = revAny ? 18 : 0;
+        const mx = (a.x + b.x) / 2 - (dy / dist) * off;
+        const my = (a.y + b.y) / 2 + (dx / dist) * off;
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`);
+        p.setAttribute('fill', 'none');
         if (e.type === 'conflict') {
-          path.setAttribute('stroke', '#ef4444');
-          path.setAttribute('stroke-width', '2.2');
-          path.setAttribute('stroke-dasharray', '6 4');
-          path.setAttribute('marker-end', 'url(#arrow-conflict)');
+          p.setAttribute('stroke', '#ef4444'); p.setAttribute('stroke-width', '2');
+          p.setAttribute('stroke-dasharray', '5 4'); p.setAttribute('marker-end', 'url(#m-con)');
         } else {
-          path.setAttribute('stroke', '#2563eb');
-          path.setAttribute('stroke-width', '2.2');
-          path.setAttribute('marker-end', 'url(#arrow-positive)');
+          p.setAttribute('stroke', '#2563eb'); p.setAttribute('stroke-width', '2');
+          p.setAttribute('marker-end', 'url(#m-pos)');
         }
-        edgesLayer.appendChild(path);
+        eLayer.appendChild(p);
       });
 
-      const roleStyles = {
-        star: { fill: '#fef3c7', stroke: '#f59e0b', text: '#92400e', r: 30 },
-        mutual: { fill: '#dcfce7', stroke: '#16a34a', text: '#166534', r: 26 },
-        isolate: { fill: '#f1f5f9', stroke: '#94a3b8', text: '#475569', r: 25 },
-        conflict: { fill: '#fee2e2', stroke: '#ef4444', text: '#991b1b', r: 26 }
+      const styles = {
+        star: { fill: '#fef3c7', stroke: '#f59e0b', tx: '#92400e', r: 26 },
+        mutual: { fill: '#dcfce7', stroke: '#16a34a', tx: '#166534', r: 23 },
+        isolate: { fill: '#f1f5f9', stroke: '#94a3b8', tx: '#475569', r: 22 },
+        conflict: { fill: '#fee2e2', stroke: '#ef4444', tx: '#991b1b', r: 23 }
       };
 
-      state.nodes.forEach(n => {
-        const m = metrics[n.id];
-        const st = roleStyles[m.role] || roleStyles.isolate;
-        const isSelected = selectedNodeId === n.id;
-
+      data.nodes.forEach(n => {
+        const info = m[n.id];
+        const st = styles[info.role] || styles.isolate;
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         g.setAttribute('class', 'node-group');
         g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
 
-        if (isSelected) {
-          const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          halo.setAttribute('r', st.r + 6);
-          halo.setAttribute('fill', 'none');
-          halo.setAttribute('stroke', '#2563eb');
-          halo.setAttribute('stroke-width', '2.5');
-          halo.setAttribute('stroke-dasharray', '4 3');
-          g.appendChild(halo);
+        if (selectedId === n.id) {
+          const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ring.setAttribute('r', st.r + 5); ring.setAttribute('fill', 'none');
+          ring.setAttribute('stroke', '#2563eb'); ring.setAttribute('stroke-width', '2');
+          ring.setAttribute('stroke-dasharray', '3 3');
+          g.appendChild(ring);
         }
 
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('r', st.r);
-        circle.setAttribute('fill', st.fill);
-        circle.setAttribute('stroke', st.stroke);
-        circle.setAttribute('stroke-width', m.role === 'star' ? '3.5' : '2.5');
-        g.appendChild(circle);
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', st.r); c.setAttribute('fill', st.fill);
+        c.setAttribute('stroke', st.stroke); c.setAttribute('stroke-width', '2.4');
+        g.appendChild(c);
 
-        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        label.setAttribute('class', 'node-label');
-        label.setAttribute('fill', st.text);
-        label.textContent = n.name;
-        g.appendChild(label);
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('class', 'node-label'); t.setAttribute('fill', st.tx); t.textContent = n.name;
+        g.appendChild(t);
 
         const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        sub.setAttribute('class', 'node-role');
-        sub.setAttribute('y', st.r + 14);
-        sub.setAttribute('fill', '#475569');
-        sub.textContent = m.roleLabel;
+        sub.setAttribute('class', 'node-role'); sub.setAttribute('y', st.r + 12); sub.textContent = info.label;
         g.appendChild(sub);
 
-        g.addEventListener('pointerdown', (ev) => startDrag(ev, n.id));
-        nodesLayer.appendChild(g);
+        g.addEventListener('pointerdown', (ev) => {
+          ev.stopPropagation();
+          selectedId = n.id; dragId = n.id;
+          const pt = toSvgPt(ev);
+          offset = { x: pt.x - n.x, y: pt.y - n.y };
+          render();
+        });
+        nLayer.appendChild(g);
       });
     }
 
-    function renderSummary(metrics) {
-      const list = Object.values(metrics);
-      const stars = list.filter(m => m.role === 'star').map(m => `${m.name}(+${m.posIn})`);
-      const mutuals = list.filter(m => m.mutualPartners.length > 0).map(m => m.name);
-      const isolates = list.filter(m => m.role === 'isolate').map(m => m.name);
-      const conflicts = list.filter(m => m.role === 'conflict').map(m => `${m.name}(-${m.confIn})`);
+    function renderStats(m) {
+      const vals = Object.values(m);
+      document.getElementById('outStar').textContent = vals.filter(x => x.role === 'star').map(x => `${x.name}(+${x.posIn})`).join(', ') || '-';
+      document.getElementById('outMutual').textContent = vals.filter(x => x.mutual.length > 0).map(x => x.name).join(', ') || '-';
+      document.getElementById('outIsolate').textContent = vals.filter(x => x.role === 'isolate').map(x => x.name).join(', ') || '-';
+      document.getElementById('outConflict').textContent = vals.filter(x => x.role === 'conflict').map(x => `${x.name}(-${x.confIn})`).join(', ') || '-';
 
-      document.getElementById('statStars').textContent = stars.length ? stars.join(', ') : '없음';
-      document.getElementById('statMutual').textContent = mutuals.length ? mutuals.join(', ') : '없음';
-      document.getElementById('statIsolates').textContent = isolates.length ? isolates.join(', ') : '없음';
-      document.getElementById('statConflict').textContent = conflicts.length ? conflicts.join(', ') : '없음';
-    }
-
-    function selectNode(id) {
-      selectedNodeId = id;
-      renderAll();
-    }
-
-    function renderBanner(metrics) {
-      const banner = document.getElementById('detailBanner');
-      if (!selectedNodeId || !metrics[selectedNodeId]) {
-        banner.innerHTML = '<span>💡 원을 클릭하면 해당 구성원의 관계 지표와 RULER 공동 조절 가이드를 확인할 수 있습니다.</span>';
+      const box = document.getElementById('guideBox');
+      if (!selectedId || !m[selectedId]) {
+        box.textContent = '구성원 원을 탭하면 관계 지표와 RULER 공동 조절 가이드가 표시됩니다.';
         return;
       }
-      const m = metrics[selectedNodeId];
-      const guides = {
-        star: '핵심 연결자 위치입니다. 자신의 감정 조절 예산을 지키면서 주변부·고립형 구성원에게 먼저 다리를 놓아 집단 소속감을 넓혀 보세요.',
-        mutual: '상호 정서적 안전 기지가 형성되어 있습니다. 내부 결속의 안정감을 바탕으로 바깥 구성원에게도 열린 환대를 건네 보세요.',
-        isolate: '관계망 외곽에 머물러 있습니다. 공개적 주목보다 1:1 짧은 안부, 짝 활동, 구체적 역할 초대로 안전한 연결 통로를 만들어 보세요.',
-        conflict: '갈등·거부 신호가 집중되어 있습니다. 개인 낙인을 멈추고 메타 모멘트로 각성을 낮춘 뒤 감정 헌장 점검과 구조적 중재를 시도해 보세요.'
+      const cur = m[selectedId];
+      const tipMap = {
+        star: '감정 조절 예산을 지키며 주변·고립 구성원에게 먼저 연결 다리를 놓아 보세요.',
+        mutual: '상호 안전 기지의 안정감을 바탕으로 바깥 구성원에게도 열린 환대를 건네 보세요.',
+        isolate: '1:1 안부·짝 활동 등 부담 없는 연결로 소속감 욕구를 채워 보세요.',
+        conflict: '개인 낙인을 멈추고 메타 모멘트로 각성을 낮춘 뒤 감정 헌장을 점검해 보세요.'
       };
-
-      banner.innerHTML = `
-        <div>
-          <strong>[${m.name} · ${m.roleLabel}]</strong>
-          받은 선호 <strong>${m.posIn}</strong> · 보낸 선호 <strong>${m.posOut}</strong> · 상호연결 <strong>${m.mutualPartners.length}</strong> · 갈등/거부 지목 <strong>${m.confIn}</strong>
-          <div style="margin-top:3px; color:#1e40af;">🧭 RULER 가이드: ${guides[m.role]}</div>
-        </div>
-      `;
+      box.innerHTML = `<strong>${cur.name} (${cur.label})</strong> · 선호 +${cur.posIn} · 상호 ${cur.mutual.length} · 갈등 -${cur.confIn}<br>${tipMap[cur.role]}`;
     }
 
-    // SVG 포인터 드래그 처리
-    const svg = document.getElementById('sociogramSvg');
-
-    function getSvgCoords(ev) {
-      const rect = svg.getBoundingClientRect();
-      const scaleX = 860 / rect.width;
-      const scaleY = 540 / rect.height;
-      return {
-        x: (ev.clientX - rect.left) * scaleX,
-        y: (ev.clientY - rect.top) * scaleY
-      };
+    const svgEl = document.getElementById('socioSvg');
+    function toSvgPt(ev) {
+      const r = svgEl.getBoundingClientRect();
+      return { x: (ev.clientX - r.left) * (600 / r.width), y: (ev.clientY - r.top) * (420 / r.height) };
     }
-
-    function startDrag(ev, id) {
-      ev.stopPropagation();
-      selectedNodeId = id;
-      draggingNodeId = id;
-      const pt = getSvgCoords(ev);
-      const node = state.nodes.find(n => n.id === id);
-      if (node) {
-        dragOffset.x = pt.x - node.x;
-        dragOffset.y = pt.y - node.y;
-      }
-      renderAll();
-    }
-
     window.addEventListener('pointermove', (ev) => {
-      if (!draggingNodeId) return;
-      const pt = getSvgCoords(ev);
-      const node = state.nodes.find(n => n.id === draggingNodeId);
-      if (!node) return;
-      node.x = Math.max(40, Math.min(820, Math.round(pt.x - dragOffset.x)));
-      node.y = Math.max(40, Math.min(490, Math.round(pt.y - dragOffset.y)));
-      renderSvg(analyzeNetwork());
+      if (!dragId) return;
+      const pt = toSvgPt(ev);
+      const n = data.nodes.find(x => x.id === dragId);
+      if (!n) return;
+      n.x = Math.max(32, Math.min(568, Math.round(pt.x - offset.x)));
+      n.y = Math.max(32, Math.min(380, Math.round(pt.y - offset.y)));
+      drawSvg(analyze());
     });
+    window.addEventListener('pointerup', () => { if (dragId) { dragId = null; persist(); } });
 
-    window.addEventListener('pointerup', () => {
-      if (draggingNodeId) {
-        draggingNodeId = null;
-        saveState();
-      }
-    });
-
-    // PNG 이미지 내보내기
-    function exportPNG() {
-      const serializer = new XMLSerializer();
-      const clone = svg.cloneNode(true);
-      clone.setAttribute('width', '860');
-      clone.setAttribute('height', '540');
-
+    function saveImage() {
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('width', '600'); clone.setAttribute('height', '420');
       const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      bg.setAttribute('width', '860');
-      bg.setAttribute('height', '540');
-      bg.setAttribute('fill', '#ffffff');
+      bg.setAttribute('width', '600'); bg.setAttribute('height', '420'); bg.setAttribute('fill', '#ffffff');
       clone.insertBefore(bg, clone.firstChild);
-
-      const svgStr = serializer.serializeToString(clone);
-      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' }));
       const img = new Image();
-      img.onload = function () {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1720;
-        canvas.height = 1080;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, 1720, 1080);
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = 1200; c.height = 840;
+        c.getContext('2d').drawImage(img, 0, 0, 1200, 840);
         URL.revokeObjectURL(url);
-
         const a = document.createElement('a');
-        a.download = `sociogram_${new Date().toISOString().slice(0, 10)}.png`;
-        a.href = canvas.toDataURL('image/png');
-        a.click();
+        a.download = `sociogram_mobile_${new Date().toISOString().slice(0, 10)}.png`;
+        a.href = c.toDataURL('image/png'); a.click();
       };
       img.src = url;
     }
 
-    init();
+    (function init() {
+      const raw = localStorage.getItem(KEY);
+      if (raw) { try { data = JSON.parse(raw); } catch (_) { loadSample(false); } }
+      else loadSample(false);
+      render();
+    })();
   </script>
 </body>
 </html>
