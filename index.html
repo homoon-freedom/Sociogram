@@ -105,12 +105,12 @@
     }
 
     .member-card .chip {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       border-color: #cbd5e1;
     }
 
     .edge-card .edge-row {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       border-color: #d1fae5;
     }
 
@@ -437,7 +437,7 @@
       user-select: none;
     }
 
-    /* 선택된 구성원 상세 설명 영역 (남는 아래 여백을 채워 확장) */
+    /* 선택된 구성원 상세 설명 영역 */
     .info-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -466,17 +466,39 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
       font-size: 0.94rem;
       font-weight: 700;
       color: var(--text);
     }
 
+    .info-profile-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* 클릭 가능한 유형 뱃지 */
     .role-badge {
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .role-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
     }
 
     .role-badge.star { background: var(--star-bg); border-color: var(--star-bd); color: var(--star-tx); }
@@ -599,7 +621,13 @@
       align-items: center;
     }
 
-    input[type="text"], select {
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    input[type="text"], input[type="number"], select {
       width: 100%;
       height: 42px;
       padding: 0 12px;
@@ -607,10 +635,10 @@
       border-radius: var(--radius-btn);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    input[type="text"]:focus, select:focus {
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
@@ -643,20 +671,31 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
+    }
+
+    .chip-meta {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .chip.active {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    .chip.active .chip-meta {
+      color: var(--accent);
+      opacity: 0.85;
     }
 
     .chip .x-btn {
@@ -707,7 +746,7 @@
       cursor: pointer;
     }
 
-    /* 첨부 이미지 스타일 메뉴얼 모달창 */
+    /* 모달창 공통 (매뉴얼 + 유형 공동조절/대안 모달) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -747,14 +786,14 @@
     }
 
     .modal-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.35;
     }
 
     .modal-subtitle {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: #cbd5e1;
       margin-top: 3px;
     }
@@ -822,10 +861,10 @@
     }
 
     .manual-section-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text);
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .manual-sub-note {
@@ -843,13 +882,13 @@
       border-left: 4px solid var(--navy);
       border-radius: 12px;
       padding: 13px 15px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text);
     }
 
     .quote-author {
       margin-top: 6px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--muted);
     }
@@ -858,7 +897,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .guide-bullets li {
@@ -888,22 +927,45 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 700;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
     }
 
-    .hl-pill.amber {
-      background: var(--star-bg);
-      color: var(--star-tx);
+    .hl-pill.amber { background: var(--star-bg); color: var(--star-tx); }
+    .hl-pill.green { background: var(--mutual-bg); color: var(--mutual-tx); }
+    .hl-pill.red { background: var(--conflict-bg); color: var(--conflict-tx); }
+
+    .profile-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
-    .hl-pill.green {
-      background: var(--mutual-bg);
-      color: var(--mutual-tx);
+    .alt-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .hl-pill.red {
-      background: var(--conflict-bg);
-      color: var(--conflict-tx);
+    .alt-card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .alt-card-desc {
+      font-size: 0.83rem;
+      color: var(--text-sub);
     }
 
     .case-card {
@@ -1102,10 +1164,31 @@
           <span>구성원 관리</span>
           <span class="sec-count" id="cntMembers">0명</span>
         </div>
+
         <div class="field-row">
           <input type="text" id="nameInput" placeholder="구성원 이름 입력" maxlength="10" onkeydown="if(event.key==='Enter') addMember()" />
           <button class="btn-action" type="button" onclick="addMember()">추가</button>
         </div>
+
+        <div class="field-grid-2">
+          <select id="selCategory" onchange="syncRoleOptions()">
+            <option value="가족">형태: 가족</option>
+            <option value="직장">형태: 직장</option>
+            <option value="친구">형태: 친구</option>
+            <option value="사회 모임">형태: 사회 모임</option>
+          </select>
+          <select id="selRole"></select>
+        </div>
+
+        <div class="field-grid-2">
+          <input type="number" id="ageInput" placeholder="나이 (예: 38)" min="1" max="120" onkeydown="if(event.key==='Enter') addMember()" />
+          <select id="selGender">
+            <option value="여성">성별: 여성</option>
+            <option value="남성">성별: 남성</option>
+            <option value="기타">성별: 기타</option>
+          </select>
+        </div>
+
         <div class="chips" id="memberChips"></div>
       </div>
 
@@ -1164,8 +1247,36 @@
     </div>
   </div>
 
+  <!-- 선택한 구성원 유형 클릭 시 공동 조절 방법 및 대안 모달창 -->
+  <div class="modal-backdrop" id="typeGuideModal" role="dialog" aria-modal="true" aria-labelledby="typeGuideTitle" onclick="if(event.target===this) closeTypeGuide()">
+    <div class="modal-dialog">
+      <div class="modal-dark-header">
+        <div>
+          <div class="modal-title" id="typeGuideTitle">구성원 유형별 공동 조절 &amp; 발전 대안</div>
+          <div class="modal-subtitle" id="typeGuideSubtitle">형태·역할·나이·성별 맞춤형 RULER 접근</div>
+        </div>
+        <div class="modal-header-actions">
+          <button class="modal-circle-btn" type="button" title="닫기" aria-label="모달 닫기" onclick="closeTypeGuide()">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="typeGuideBody"></div>
+
+      <div class="modal-footer">
+        <button class="btn-modal-close" type="button" onclick="closeTypeGuide()">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const KEY = 'ruler_sociogram_mobile_v1';
+    const KEY = 'ruler_sociogram_mobile_v2';
+    const ROLE_OPTIONS_BY_CATEGORY = {
+      '가족': ['배우자', '자녀', '어머니', '아버지', '형제'],
+      '직장': ['팀장·리더', '동료', '후배·실무', '관리자·임원'],
+      '친구': ['절친', '학창·동네친구', '모임친구', '오랜 지인'],
+      '사회 모임': ['운영진·리더', '동호회·산악회 멤버', '새 멤버', '멘토·선배']
+    };
+
     let data = { nodes: [], edges: [] };
     let selectedId = null;
     let dragId = null;
@@ -1173,6 +1284,19 @@
     let isManageMode = false;
     let svgViewW = 600;
     const SVG_VIEW_H = 420;
+
+    function syncRoleOptions(presetRole = '') {
+      const cat = document.getElementById('selCategory').value;
+      const rSel = document.getElementById('selRole');
+      const roles = ROLE_OPTIONS_BY_CATEGORY[cat] || ['구성원'];
+      rSel.innerHTML = '';
+      roles.forEach(r => rSel.add(new Option(r, r)));
+      if (presetRole && roles.includes(presetRole)) {
+        rSel.value = presetRole;
+      } else {
+        rSel.selectedIndex = 0;
+      }
+    }
 
     const MANUAL_CONTENT = {
       overview: `
@@ -1215,55 +1339,36 @@
         </ul>
       `,
       howto: `
-        <div class="manual-section-title">1. 구성원 추가 · 선택 · 삭제 방법</div>
+        <div class="manual-section-title">1. 구성원 추가 · 형태·역할·나이·성별 설정</div>
         <ul class="guide-bullets">
           <li>
-            <strong>구성원 추가:</strong> <strong>구성원 관리</strong> 카드의 입력창에 이름을 적고 <strong>추가</strong> 버튼을 누르거나 <code>Enter</code> 키를 입력합니다. 중복 이름은 방지되며, 새 구성원은 도표 안의 균형 잡힌 좌표에 자동으로 배치됩니다.
+            <strong>구성원 추가 및 속성 입력:</strong> <strong>구성원 관리</strong>에서 이름을 입력하고 <strong>형태</strong>(가족, 직장, 친구, 사회 모임)를 고르면 형태에 맞는 <strong>역할</strong>(예: 가족 - 배우자, 자녀, 어머니, 아버지, 형제)이 자동으로 연결됩니다. <strong>나이</strong>와 <strong>성별</strong>까지 함께 입력해 <strong>추가</strong>를 누릅니다.
           </li>
           <li>
-            <strong>구성원 선택 및 강조:</strong> 추가된 이름 칩을 누르거나 도표의 구성원 원을 탭/클릭하면 해당 구성원이 선택 상태로 강조 표시되고, 도표 아래 상세 설명 박스에 관계 맥락과 조절 가이드가 나타납니다.
+            <strong>유형 뱃지 클릭으로 맞춤 코칭 열기:</strong> 도표에서 구성원 원을 선택한 뒤 상세 설명 영역의 <strong>유형 뱃지</strong>(예: <code>핵심 연결자</code>, <code>갈등·거부</code>)를 클릭하면, 해당 구성원의 형태·역할·나이·성별에 맞춘 <strong>공동 조절 방법</strong>과 <strong>발전 대안 모달</strong>이 열립니다.
           </li>
           <li>
-            <strong>구성원 삭제:</strong> 칩 우측의 <code>✕</code>를 누르면 해당 구성원이 삭제되고, 그 구성원과 연결된 화살표들도 함께 정리됩니다.
+            <strong>구성원 삭제:</strong> 칩 우측의 <code>✕</code>를 누르면 해당 구성원이 삭제되고, 연결된 화살표도 함께 정리됩니다.
           </li>
         </ul>
 
         <div class="manual-section-title">2. 관계 화살표 연결 및 목록 관리</div>
         <ul class="guide-bullets">
           <li>
-            <strong>선호·신뢰 연결:</strong> <strong>관계 화살표 연결</strong>에서 출발(From)과 도착(To) 구성원을 선택하고 <strong>선호·신뢰 (단방향)</strong>를 고른 뒤 <strong>연결</strong>을 누릅니다. 앞쪽에서 선택한 이름과 이미 연결된 이름은 뒤쪽 목록에서 자동으로 제외됩니다.
+            <strong>중복·자기선택 자동 필터링:</strong> 앞쪽(From)에서 선택한 구성원과 이미 연결된 구성원은 뒤쪽(To) 목록에서 자동으로 제외됩니다.
           </li>
           <li>
-            <strong>갈등·거부 연결:</strong> 긴장이나 거리두기, 갈등 관계가 있다면 <strong>갈등·거부 (긴장·거리두기)</strong>를 선택해 연결합니다. 점선과 빨간색 화살표로 구분되어 갈등 집중 지점을 직관적으로 보여 줍니다.
-          </li>
-          <li>
-            <strong>연결 삭제 및 재연결:</strong> <strong>연결 목록</strong>에서 각 항목의 <strong>삭제</strong> 버튼으로 화살표를 지울 수 있으며, 연결을 삭제하면 다시 연결 대상 목록에 나타납니다.
+            <strong>선호·신뢰 및 갈등·거부 연결:</strong> 관계 유형을 고른 뒤 <strong>연결</strong>을 누르면 도표와 <strong>연결 목록</strong>에 즉시 반영됩니다.
           </li>
         </ul>
 
-        <div class="manual-section-title">3. 도표 조작 · 분석 가이드 · 이미지 저장</div>
+        <div class="manual-section-title">3. 도표 조작 · 이미지 저장 · 화면 모드</div>
         <ul class="guide-bullets">
           <li>
-            <strong>자유 드래그 &amp; 원형 자동 정렬:</strong> 도표 내 구성원 원을 손가락이나 마우스로 드래그해 좌우 화면 전체를 활용해 자유롭게 배치할 수 있으며, <strong>원형 자동 정렬</strong> 버튼으로 한 번에 깔끔한 타원·원형 구도로 정렬할 수 있습니다.
+            <strong>중앙 정렬 &amp; 좌우 꽉 찬 배치:</strong> 화면 크기가 바뀌어도 소시오그램 도표가 좌우 폭을 채우면서 중앙 중심으로 균형 있게 배치되며, 원형 자동 정렬 버튼과 드래그로 세밀하게 조정할 수 있습니다.
           </li>
           <li>
-            <strong>실시간 요약 타일 &amp; 상세 설명 박스:</strong> 선택 구성원 상세 박스에서 받은 선호·보낸 선호·상호 연결·갈등 상대 목록과 RULER 기반 실행 팁을 함께 확인할 수 있습니다.
-          </li>
-          <li>
-            <strong>PNG 이미지 저장 &amp; 전체 초기화:</strong> <strong>이미지 저장</strong> 버튼으로 현재 도표를 고해상도 PNG 파일로 내려받을 수 있고, <strong>전체 초기화</strong> 버튼으로 새 관계도를 처음부터 다시 작성할 수 있습니다.
-          </li>
-        </ul>
-
-        <div class="manual-section-title">4. 모바일 토글 &amp; 태블릿 가로/세로 화면 활용법</div>
-        <ul class="guide-bullets">
-          <li>
-            <strong>모바일 화면(767px 이하):</strong> 상단 <strong>모드 전환 토글</strong>을 한 번 누르면 도표 영역을 접고 <strong>구성원 관리 → 관계 화살표 연결 → 연결 목록</strong>까지 편집 화면을 집중해서 조작할 수 있으며, 한 번 더 누르면 소시오그램 도표와 상세 설명 화면으로 돌아옵니다.
-          </li>
-          <li>
-            <strong>태블릿 가로 모드:</strong> 좌우 <strong>50:50 2단</strong>으로 구성해 <strong>좌측에는 구성원 관리~하단</strong>, <strong>우측에는 소시오그램~관리 전까지</strong>가 하단 여백 없이 꽉 차게 배치됩니다.
-          </li>
-          <li>
-            <strong>태블릿 세로 모드:</strong> <strong>위에는 소시오그램, 아래에는 구성원 관리부터 하단까지</strong> 세로로 이어져 한눈에 모두 보이도록 배치됩니다.
+            <strong>모바일 토글 &amp; 태블릿 가로/세로:</strong> 모바일(767px 이하)에서는 모드 전환 버튼으로 도표 화면과 관리 화면을 전환하고, 태블릿 가로 모드에서는 50:50 좌/우 분할, 태블릿 세로 모드에서는 위/아래 전체 노출로 동작합니다.
           </li>
         </ul>
       `,
@@ -1276,7 +1381,7 @@
             <span class="case-badge family">가족 관계 · 경계</span>
           </div>
           <p class="case-text">
-            가족 안에서도 부모, 자녀, 형제, 배우자 간의 정서적 기대와 실제 소통 흐름은 세대·생활 리듬에 따라 다르게 나타납니다. 가족 구성원 이름을 넣고 평소 편하게 마음을 나누는 흐름과 긴장·회피가 생기는 지점을 그려 보면 관계의 균형점을 객관적으로 돌아볼 수 있습니다.
+            가족 안에서도 배우자, 자녀, 어머니, 아버지, 형제 간의 정서적 기대와 실제 소통 흐름은 세대·생활 리듬에 따라 다르게 나타납니다. 나이·성별·역할을 함께 기록해 보면 돌봄과 감정 중재가 특정 가족에게만 쏠려 있는지 균형점을 객관적으로 돌아볼 수 있습니다.
           </p>
           <ul class="case-list">
             <li><strong>돌봄·중재 편중 확인:</strong> 가족 내 갈등 조율이나 감정 수용이 한 사람에게만 몰려 있다면, 그 가족의 피로도를 낮추고 역할과 대화를 나누는 계기로 삼을 수 있습니다.</li>
@@ -1328,6 +1433,154 @@
       `
     };
 
+    function buildTypeCoachingHtml(cur) {
+      const ageNum = parseInt(cur.age, 10);
+      const ageLabel = Number.isFinite(ageNum) && ageNum > 0 ? `${ageNum}세` : '연령 미입력';
+      const generationTip = Number.isFinite(ageNum) && ageNum > 0
+        ? (ageNum >= 60
+            ? '연륜과 생활 리듬을 존중하되, 부담 없는 짧은 안부와 체력·휴식 우선 원칙으로 접근하세요.'
+            : ageNum >= 40
+              ? '책임·역할 부담이 큰 시기이므로 업무·가사·정서적 기대를 현실적으로 나누는 대화가 효과적입니다.'
+              : ageNum >= 20
+                ? '자율성과 소속감, 진로·관계 탐색 욕구가 교차하는 시기이므로 지시보다 공감과 선택지 제안이 잘 통합니다.'
+                : '감정 어휘와 안전감이 형성되는 시기이므로 훈계보다 감정 이름 붙이기와 짧은 놀이·함께하기가 유효합니다.')
+        : '상대방의 현재 에너지 수준과 스트레스 요인을 먼저 살핀 뒤 대화를 시작하세요.';
+
+      const roleContextTip = {
+        '배우자': '동등한 파트너십과 일상 정서 공유가 핵심입니다. 불만 누적 전 짧은 감정 체크인으로 조율해 보세요.',
+        '자녀': '훈육과 정서 수용의 균형이 중요합니다. 행동 교정 전에 먼저 감정을 읽어 주면 방어가 줄어듭니다.',
+        '어머니': '돌봄과 관계 유지에 쏟는 정서적 에너지를 인정하고, 혼자 떠안지 않도록 구체적 도움을 제안해 보세요.',
+        '아버지': '말수가 적거나 표현 방식이 다를 수 있으므로 추궁 대신 명확한 요청과 존중의 언어로 다가가 보세요.',
+        '형제': '어린 시절부터 쌓인 비교·서열·거리감 각본을 점검하고, 현재 성인 관계에 맞는 새 경계를 세워 보세요.'
+      }[cur.role] || `${cur.category} 맥락에서 '${cur.role}' 역할이 기대하는 책임과 관계 경계를 함께 살펴보세요.`;
+
+      const categoryAltMap = {
+        '가족': '가족 주간 짧은 대화 시간(10~15분)을 정례화하고, 집안일·돌봄·감정 중재 역할을 문서나 체크리스트로 가시화해 특정인에게 과부하가 걸리지 않게 나누세요.',
+        '직장': '업무 요청 채널과 의사결정 기준을 분리하고, 핵심 인물에게 질문이 몰리지 않도록 공유 문서·정기 싱크 루틴을 만들어 협업 속도와 안전감을 함께 높이세요.',
+        '친구': '거창한 일정보다 가벼운 커피·산책·안부 메시지 등 부담 없는 접점을 유지하며, 서로의 생활 변화와 경계를 존중하는 느슨하지만 단단한 연결을 이어 가세요.',
+        '사회 모임': '모임 내 소그룹 짝 활동이나 역할 순환(안내, 기록, 장비·일정 지원 등)을 도입해 주변 구성원이 자연스럽게 기여하고 소속감을 느끼도록 설계하세요.'
+      }[cur.category] || '구성원 간의 소통 빈도와 역할 분담을 점검해 부담은 나누고 연결 접점은 넓혀 보세요.';
+
+      const typeCoRegMap = {
+        star: [
+          `<strong>공동 조절 방법:</strong> ${cur.name}(${cur.label})에게 기대와 요청이 집중될 때, 먼저 <em>"지금 에너지가 얼마나 남았는지"</em> 함께 확인하세요. 한 번에 많은 결정을 떠넘기기보다 핵심 사안 위주로 나누어 조절 예산을 지켜 줍니다.`,
+          `<strong>${cur.category} · ${cur.role} 맞춤 접근:</strong> ${roleContextTip} (${cur.gender}, ${ageLabel})`
+        ],
+        mutual: [
+          `<strong>공동 조절 방법:</strong> 이미 형성된 상호 신뢰와 안전 기지를 바탕으로, 관계가 안주하거나 바깥 구성원을 배제하지 않도록 열린 대화를 이어 가세요. 서로의 피로·서운함을 솔직하게 말해도 관계가 깨지지 않는다는 확신을 강화합니다.`,
+          `<strong>${cur.category} · ${cur.role} 맞춤 접근:</strong> ${roleContextTip} (${cur.gender}, ${ageLabel})`
+        ],
+        isolate: [
+          `<strong>공동 조절 방법:</strong> 외곽이나 주변부에 머무를 때는 큰 집단 속에서 주목을 강요하기보다, 1:1 대화나 작고 안전한 과제로 정서적 각성을 낮춘 상태에서 소속감을 느끼게 돕는 것이 효과적입니다.`,
+          `<strong>${cur.category} · ${cur.role} 맞춤 접근:</strong> ${roleContextTip} (${cur.gender}, ${ageLabel})`
+        ],
+        conflict: [
+          `<strong>공동 조절 방법:</strong> 갈등·거부 신호가 있을 때는 <strong>메타 모멘트</strong>로 한 템포 멈추고, 상대를 비난하기보다 <em>"지금 어떤 감정이 올라왔고, 무엇이 지켜지길 원하는지"</em> 차분히 명명하는 공동 조절 대화를 진행하세요.`,
+          `<strong>${cur.category} · ${cur.role} 맞춤 접근:</strong> ${roleContextTip} (${cur.gender}, ${ageLabel})`
+        ]
+      };
+
+      const typeNextAlternatives = {
+        star: [
+          {
+            title: '대안 1. 연결 허브 분산 및 가교 역할 위임',
+            desc: `${cur.name}님이 모든 연결을 혼자 감당하지 않도록 상호 연결이 좋은 구성원들과 함께 주변·고립 구성원에게 먼저 말을 걸고 소개하는 '공동 다리 놓기' 구조를 만들어 보세요.`
+          },
+          {
+            title: '대안 2. 역할 경계 설정과 정서적 회복 루틴',
+            desc: categoryAltMap
+          },
+          {
+            title: '대안 3. 연령·성별 맥락을 반영한 소통 톤 조율',
+            desc: generationTip
+          }
+        ],
+        mutual: [
+          {
+            title: '대안 1. 안전 기지를 활용한 외연 확장',
+            desc: `서로 마음이 맞는 상호 연결의 강점을 살려, 새로운 구성원이나 주변 구성원을 2인·3인 대화에 자연스럽게 초대하는 '열린 환대' 역할을 맡아 보세요.`
+          },
+          {
+            title: '대안 2. 관계 형태에 맞는 성장 과제 설정',
+            desc: categoryAltMap
+          },
+          {
+            title: '대안 3. 연령·성별 맥락을 반영한 소통 톤 조율',
+            desc: generationTip
+          }
+        ],
+        isolate: [
+          {
+            title: '대안 1. 저부담 1:1 연결 및 강점 발견',
+            desc: `${cur.name}님이 편안하게 참여할 수 있는 1:1 대화나 관심사 기반의 작은 역할부터 시작해, "내 존재와 의견이 반겨진다"는 경험을 쌓게 해 주세요.`
+          },
+          {
+            title: '대안 2. 관계 형태에 맞는 포용 장치 마련',
+            desc: categoryAltMap
+          },
+          {
+            title: '대안 3. 연령·성별 맥락을 반영한 소통 톤 조율',
+            desc: generationTip
+          }
+        ],
+        conflict: [
+          {
+            title: '대안 1. 감정 분리 및 사실·욕구 중심 대화 전환',
+            desc: `상대의 태도를 단정하는 대신 각자가 느낀 감정과 충족되지 못한 욕구(존중, 예측 가능성, 휴식, 공정성 등)를 분리해 말하고, 당장 합의 가능한 작은 규칙 1가지를 정해 보세요.`
+          },
+          {
+            title: '대안 2. 관계 형태에 맞는 중재·경계 재정비',
+            desc: categoryAltMap
+          },
+          {
+            title: '대안 3. 연령·성별 맥락을 반영한 소통 톤 조율',
+            desc: generationTip
+          }
+        ]
+      };
+
+      return `
+        <div class="profile-summary-strip">
+          <span class="hl-pill ${cur.role === 'star' ? 'amber' : (cur.role === 'mutual' ? 'green' : (cur.role === 'conflict' ? 'red' : ''))}">${cur.label}</span>
+          <span>대상: <strong>${cur.name}</strong></span>
+          <span>형태: <strong>${cur.category}</strong></span>
+          <span>역할: <strong>${cur.role}</strong></span>
+          <span>나이: <strong>${ageLabel}</strong></span>
+          <span>성별: <strong>${cur.gender || '미입력'}</strong></span>
+        </div>
+
+        <div class="manual-section-title">공동 조절 방법 (Co-Regulation)</div>
+        <ul class="guide-bullets">
+          ${typeCoRegMap[cur.role].map(item => `<li>${item}</li>`).join('')}
+        </ul>
+
+        <div class="manual-section-title">더 나은 방향으로 이끌기 위한 대안</div>
+        ${typeNextAlternatives[cur.role].map(alt => `
+          <div class="alt-card">
+            <div class="alt-card-title">${alt.title}</div>
+            <div class="alt-card-desc">${alt.desc}</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function openTypeGuide(nodeId) {
+      const m = analyze();
+      const targetId = nodeId || selectedId;
+      if (!targetId || !m[targetId]) return;
+      const cur = m[targetId];
+      document.getElementById('typeGuideTitle').textContent = `${cur.name} · ${cur.label} 공동 조절 & 대안`;
+      document.getElementById('typeGuideSubtitle').textContent = `${cur.category} · ${cur.role} · ${cur.age ? cur.age + '세' : '연령 미입력'} · ${cur.gender || '미입력'}`;
+      const bodyEl = document.getElementById('typeGuideBody');
+      bodyEl.innerHTML = buildTypeCoachingHtml(cur);
+      bodyEl.scrollTop = 0;
+      document.getElementById('typeGuideModal').classList.add('open');
+    }
+
+    function closeTypeGuide() {
+      document.getElementById('typeGuideModal').classList.remove('open');
+    }
+
     function openManual(tab = 'overview') {
       switchManualTab(tab);
       document.getElementById('manualModal').classList.add('open');
@@ -1348,8 +1601,30 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeManual();
+      if (e.key === 'Escape') {
+        closeManual();
+        closeTypeGuide();
+      }
     });
+
+    /* 도표 우측 쏠림 방지 및 화면 가로 폭 가득 채우기 */
+    function getBalancedPositions(nodes, width) {
+      const count = nodes.length;
+      if (!count) return [];
+      const cx = width / 2;
+      const cy = SVG_VIEW_H / 2 - 6;
+      const rx = Math.max(120, Math.min(width * 0.36, width / 2 - 72));
+      const ry = Math.min(135, 76 + count * 9);
+
+      return nodes.map((node, idx) => {
+        if (count === 1) return { x: Math.round(cx), y: Math.round(cy) };
+        const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
+        return {
+          x: Math.round(cx + Math.cos(angle) * rx),
+          y: Math.round(cy + Math.sin(angle) * ry)
+        };
+      });
+    }
 
     function syncSvgViewport(redraw = true) {
       const box = document.getElementById('svgBox');
@@ -1359,11 +1634,14 @@
       if (rect.width <= 0 || rect.height <= 0) return;
 
       const prevW = svgViewW;
-      const nextW = Math.max(460, Math.round(SVG_VIEW_H * (rect.width / rect.height)));
+      const nextW = Math.max(360, Math.round(SVG_VIEW_H * (rect.width / rect.height)));
       if (prevW !== nextW) {
-        const scaleX = nextW / prevW;
+        const prevCenter = prevW / 2;
+        const nextCenter = nextW / 2;
+        const scaleX = (nextW - 96) / Math.max(240, prevW - 96);
         data.nodes.forEach(n => {
-          n.x = Math.max(36, Math.min(nextW - 36, Math.round(n.x * scaleX)));
+          const relX = (n.x - prevCenter) * scaleX;
+          n.x = Math.max(44, Math.min(nextW - 44, Math.round(nextCenter + relX)));
         });
         svgViewW = nextW;
         svg.setAttribute('viewBox', `0 0 ${svgViewW} ${SVG_VIEW_H}`);
@@ -1396,16 +1674,16 @@
     function loadSample(ask = false) {
       if (ask && data.nodes.length && !confirm('예시 데이터로 바꿀까요?')) return;
       const cx = Math.round(svgViewW / 2);
-      const rx = Math.round(svgViewW * 0.38);
+      const rx = Math.max(115, Math.round(svgViewW * 0.34));
       data = {
         nodes: [
-          { id: '1', name: '서연', x: cx, y: 205 },
-          { id: '2', name: '민준', x: Math.round(cx - rx * 0.55), y: 110 },
-          { id: '3', name: '지우', x: Math.round(cx + rx * 0.55), y: 110 },
-          { id: '4', name: '하윤', x: Math.round(cx - rx * 0.6), y: 285 },
-          { id: '5', name: '도윤', x: Math.round(cx + rx * 0.6), y: 285 },
-          { id: '6', name: '수아', x: Math.min(svgViewW - 44, cx + rx), y: 95 },
-          { id: '7', name: '현우', x: Math.max(44, cx - rx), y: 350 }
+          { id: '1', name: '서연', category: '가족', role: '어머니', age: '54', gender: '여성', x: cx, y: 205 },
+          { id: '2', name: '민준', category: '가족', role: '배우자', age: '56', gender: '남성', x: Math.round(cx - rx * 0.55), y: 112 },
+          { id: '3', name: '지우', category: '가족', role: '자녀', age: '26', gender: '여성', x: Math.round(cx + rx * 0.55), y: 112 },
+          { id: '4', name: '하윤', category: '가족', role: '형제', age: '29', gender: '남성', x: Math.round(cx - rx * 0.58), y: 280 },
+          { id: '5', name: '도윤', category: '직장', role: '동료', age: '38', gender: '남성', x: Math.round(cx + rx * 0.58), y: 280 },
+          { id: '6', name: '수아', category: '친구', role: '절친', age: '37', gender: '여성', x: Math.min(svgViewW - 48, cx + rx), y: 98 },
+          { id: '7', name: '현우', category: '사회 모임', role: '동호회·산악회 멤버', age: '42', gender: '남성', x: Math.max(48, cx - rx), y: 342 }
         ],
         edges: [
           { id: 'e1', from: '2', to: '1', type: 'positive' },
@@ -1419,7 +1697,7 @@
           { id: 'e9', from: '4', to: '7', type: 'conflict' }
         ]
       };
-      selectedId = '7';
+      selectedId = '1';
       persist();
       render();
     }
@@ -1438,22 +1716,35 @@
 
     function addMember() {
       const inp = document.getElementById('nameInput');
+      const ageInp = document.getElementById('ageInput');
+      const category = document.getElementById('selCategory').value;
+      const role = document.getElementById('selRole').value;
+      const gender = document.getElementById('selGender').value;
+      const age = ageInp.value.trim();
+
       const name = inp.value.trim();
       if (!name) return;
       if (data.nodes.some(n => n.name === name)) {
         alert('이미 있는 이름입니다.');
         return;
       }
-      const ang = (data.nodes.length * 1.1) % (Math.PI * 2);
+
       const cx = svgViewW / 2;
-      const rx = Math.max(120, svgViewW * 0.34);
+      const rx = Math.max(115, svgViewW * 0.32);
+      const ang = (data.nodes.length * 1.1) % (Math.PI * 2);
+
       data.nodes.push({
         id: 'n_' + Date.now(),
         name,
+        category,
+        role,
+        age,
+        gender,
         x: Math.round(cx + Math.cos(ang) * rx),
-        y: Math.round(210 + Math.sin(ang) * 120)
+        y: Math.round(210 + Math.sin(ang) * 115)
       });
       inp.value = '';
+      ageInp.value = '';
       persist();
       render();
     }
@@ -1521,13 +1812,10 @@
     function autoCircle() {
       const n = data.nodes.length;
       if (!n) return;
-      const cx = svgViewW / 2;
-      const rx = Math.min(svgViewW * 0.42, 130 + n * 22);
-      const ry = Math.min(155, 80 + n * 12);
+      const coords = getBalancedPositions(data.nodes, svgViewW);
       data.nodes.forEach((node, i) => {
-        const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-        node.x = Math.round(cx + Math.cos(a) * rx);
-        node.y = Math.round(210 + Math.sin(a) * ry);
+        node.x = coords[i].x;
+        node.y = coords[i].y;
       });
       persist();
       render();
@@ -1540,6 +1828,10 @@
         map[n.id] = {
           id: n.id,
           name: n.name,
+          category: n.category || '가족',
+          role: n.role || '구성원',
+          age: n.age || '',
+          gender: n.gender || '미입력',
           posIn: 0,
           posOut: 0,
           confIn: 0,
@@ -1550,7 +1842,7 @@
           confOutNames: [],
           mutual: [],
           mutualNames: [],
-          role: 'isolate',
+          roleType: 'isolate',
           label: '주변·고립'
         };
       });
@@ -1579,12 +1871,12 @@
       const maxIn = Math.max(0, ...Object.values(map).map(m => m.posIn));
       const starCut = Math.max(2, Math.ceil(data.nodes.length * 0.35));
       Object.values(map).forEach(m => {
-        if (m.confIn >= 2 || (m.confIn >= 1 && m.posIn === 0)) { m.role = 'conflict'; m.label = '갈등·거부'; }
-        else if (m.posIn >= starCut && m.posIn === maxIn) { m.role = 'star'; m.label = '핵심 연결자'; }
-        else if (m.posIn >= starCut) { m.role = 'star'; m.label = '연결자'; }
-        else if (m.mutual.length > 0) { m.role = 'mutual'; m.label = '상호 연결'; }
-        else if (m.posIn === 0) { m.role = 'isolate'; m.label = '주변·고립'; }
-        else { m.role = 'mutual'; m.label = '연결'; }
+        if (m.confIn >= 2 || (m.confIn >= 1 && m.posIn === 0)) { m.roleType = 'conflict'; m.label = '갈등·거부'; }
+        else if (m.posIn >= starCut && m.posIn === maxIn) { m.roleType = 'star'; m.label = '핵심 연결자'; }
+        else if (m.posIn >= starCut) { m.roleType = 'star'; m.label = '연결자'; }
+        else if (m.mutual.length > 0) { m.roleType = 'mutual'; m.label = '상호 연결'; }
+        else if (m.posIn === 0) { m.roleType = 'isolate'; m.label = '주변·고립'; }
+        else { m.roleType = 'mutual'; m.label = '연결'; }
       });
       return map;
     }
@@ -1597,9 +1889,10 @@
       const chips = document.getElementById('memberChips');
       chips.innerHTML = '';
       data.nodes.forEach(n => {
+        const metaParts = [n.category, n.role, n.age ? `${n.age}세` : '', n.gender].filter(Boolean);
         const el = document.createElement('span');
         el.className = 'chip' + (selectedId === n.id ? ' active' : '');
-        el.innerHTML = `<span onclick="selectedId='${n.id}';render()">${n.name}</span><span class="x-btn" onclick="delMember('${n.id}')">✕</span>`;
+        el.innerHTML = `<span onclick="selectedId='${n.id}';render()">${n.name} <span class="chip-meta">(${metaParts.join('·')})</span></span><span class="x-btn" onclick="delMember('${n.id}')">✕</span>`;
         chips.appendChild(el);
       });
 
@@ -1678,7 +1971,7 @@
 
       data.nodes.forEach(n => {
         const info = m[n.id];
-        const st = styles[info.role] || styles.isolate;
+        const st = styles[info.roleType] || styles.isolate;
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         g.setAttribute('class', 'node-group');
         g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
@@ -1717,10 +2010,10 @@
 
     function renderStats(m) {
       const vals = Object.values(m);
-      document.getElementById('outStar').textContent = vals.filter(x => x.role === 'star').map(x => `${x.name}(+${x.posIn})`).join(', ') || '-';
+      document.getElementById('outStar').textContent = vals.filter(x => x.roleType === 'star').map(x => `${x.name}(+${x.posIn})`).join(', ') || '-';
       document.getElementById('outMutual').textContent = vals.filter(x => x.mutual.length > 0).map(x => x.name).join(', ') || '-';
-      document.getElementById('outIsolate').textContent = vals.filter(x => x.role === 'isolate').map(x => x.name).join(', ') || '-';
-      document.getElementById('outConflict').textContent = vals.filter(x => x.role === 'conflict').map(x => `${x.name}(-${x.confIn})`).join(', ') || '-';
+      document.getElementById('outIsolate').textContent = vals.filter(x => x.roleType === 'isolate').map(x => x.name).join(', ') || '-';
+      document.getElementById('outConflict').textContent = vals.filter(x => x.roleType === 'conflict').map(x => `${x.name}(-${x.confIn})`).join(', ') || '-';
 
       const box = document.getElementById('guideBox');
       if (!selectedId || !m[selectedId]) {
@@ -1730,30 +2023,31 @@
             <span class="info-metrics">원을 탭해 선택하세요</span>
           </div>
           <ul class="info-guide-list">
-            <li>도표의 구성원 원을 탭하면 <strong>받은 선호·보낸 선호·상호 연결·갈등 대상</strong>과 현재 관계 위치가 자세히 표시됩니다.</li>
-            <li>각 관계 패턴에 맞춘 <strong>RULER 정서 인식·공동 조절 전략</strong>을 바로 확인할 수 있습니다.</li>
+            <li>도표의 구성원 원을 탭하면 <strong>형태·역할·나이·성별</strong>과 관계 연결 현황이 자세히 표시됩니다.</li>
+            <li>표시된 <strong>유형 뱃지</strong>를 누르면 맞춤형 공동 조절 방법과 대안 모달이 열립니다.</li>
           </ul>
         `;
         return;
       }
 
       const cur = m[selectedId];
+      const ageTxt = cur.age ? `${cur.age}세` : '연령 미입력';
       const detailGuideMap = {
         star: [
-          '<strong>관계 역학 분석:</strong> 여러 구성원으로부터 신뢰와 선호를 받는 중심 허브 역할을 하고 있습니다. 집단의 분위기와 정보 흐름에 큰 영향을 미칩니다.',
-          '<strong>RULER 조절 포인트:</strong> 기대와 요청이 집중되면서 감정 조절 예산이 소진되지 않도록 자신의 피로 신호를 먼저 인식하고, 주변·고립 구성원에게 다리를 놓아 연결을 분산해 보세요.'
+          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 여러 구성원의 신뢰·선호를 받는 중심 허브 역할을 하고 있습니다.`,
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>핵심 연결자</strong> 뱃지를 누르면 이 구성원의 형태·역할·나이·성별에 맞춘 공동 조절 방법과 발전 대안을 볼 수 있습니다.'
         ],
         mutual: [
-          '<strong>관계 역학 분석:</strong> 서로 선호·신뢰를 주고받는 안정적인 양방향 유대를 형성하고 있어 정서적 안전 기지 역할을 합니다.',
-          '<strong>RULER 조절 포인트:</strong> 상호 신뢰의 안정감을 바탕으로 바깥에 머무는 구성원에게도 열린 환대와 가벼운 대화를 건네 공동체 전체의 연결 폭을 넓혀 보세요.'
+          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 서로 선호·신뢰를 주고받는 안정적인 양방향 연결을 형성하고 있습니다.`,
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>상호 연결</strong> 뱃지를 누르면 안전 기지 확장과 공동 조절 방법을 확인할 수 있습니다.'
         ],
         isolate: [
-          '<strong>관계 역학 분석:</strong> 현재 긍정적 연결이 적거나 외곽에 머물러 있어 소속감 욕구가 충분히 채워지지 않았을 가능성이 큽니다.',
-          '<strong>RULER 조절 포인트:</strong> 개인 성향 문제로 단정하지 말고, 1:1 안부 인사나 부담 없는 짝 활동·공동 과제를 통해 심리적 안전감을 느낄 수 있는 접점을 만들어 보세요.'
+          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 긍정적 연결이 적거나 외곽에 머물러 있어 소속감·참여 접점을 살펴볼 필요가 있습니다.`,
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>주변·고립</strong> 뱃지를 누르면 부담 없는 연결 방법과 대안을 볼 수 있습니다.'
         ],
         conflict: [
-          '<strong>관계 역학 분석:</strong> 긴장·거리두기·갈등 신호가 집중되어 있어 방어 반응이나 오해의 고리가 작동하기 쉬운 상태입니다.',
-          '<strong>RULER 조절 포인트:</strong> 개인 낙인을 멈추고 <strong>메타 모멘트</strong>로 각성을 먼저 낮춘 뒤, 비난 대신 각자의 감정과 욕구·경계를 차분히 점검하는 공동 조절 대화를 시도해 보세요.'
+          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 긴장·거리두기·갈등 신호가 나타나고 있습니다.`,
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>갈등·거부</strong> 뱃지를 누르면 메타 모멘트 기반 공동 조절과 관계 회복 대안을 확인할 수 있습니다.'
         ]
       };
 
@@ -1766,7 +2060,8 @@
         <div class="info-head">
           <div class="info-name-wrap">
             <span>${cur.name}</span>
-            <span class="role-badge ${cur.role}">${cur.label}</span>
+            <button type="button" class="role-badge ${cur.roleType}" title="공동 조절 방법 및 대안 보기" onclick="openTypeGuide('${cur.id}')">${cur.label} · 코칭 보기</button>
+            <span class="info-profile-sub">${cur.category} · ${cur.role} · ${ageTxt} · ${cur.gender}</span>
           </div>
           <span class="info-metrics">선호 +${cur.posIn} · 상호 ${cur.mutual.length} · 갈등 -${cur.confIn}</span>
         </div>
@@ -1789,7 +2084,7 @@
           </div>
         </div>
         <ul class="info-guide-list">
-          ${detailGuideMap[cur.role].map(item => `<li>${item}</li>`).join('')}
+          ${detailGuideMap[cur.roleType].map(item => `<li>${item}</li>`).join('')}
         </ul>
       `;
     }
@@ -1807,7 +2102,7 @@
       const pt = toSvgPt(ev);
       const n = data.nodes.find(x => x.id === dragId);
       if (!n) return;
-      n.x = Math.max(36, Math.min(svgViewW - 36, Math.round(pt.x - offset.x)));
+      n.x = Math.max(40, Math.min(svgViewW - 40, Math.round(pt.x - offset.x)));
       n.y = Math.max(32, Math.min(SVG_VIEW_H - 36, Math.round(pt.y - offset.y)));
       drawSvg(analyze());
     });
@@ -1838,6 +2133,7 @@
     }
 
     (function init() {
+      syncRoleOptions();
       syncSvgViewport(false);
       const raw = localStorage.getItem(KEY);
       if (raw) { try { data = JSON.parse(raw); } catch (_) { loadSample(false); } }
