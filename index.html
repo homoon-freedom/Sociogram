@@ -71,6 +71,32 @@
       gap: 12px;
     }
 
+    /* 데스크톱/태블릿 기본: 토글 버튼 숨김 및 모든 섹션 표시 */
+    .mobile-only-btn {
+      display: none;
+    }
+
+    .graph-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 모바일 버전(767px 이하)에서만 모드 전환 토글 적용 */
+    @media (max-width: 767px) {
+      .mobile-only-btn {
+        display: inline-flex;
+      }
+
+      .wrap.mobile-manage-mode .graph-section {
+        display: none;
+      }
+
+      .wrap:not(.mobile-manage-mode) .manage-card {
+        display: none;
+      }
+    }
+
     .top-bar {
       display: flex;
       align-items: center;
@@ -125,6 +151,12 @@
       background: var(--surface-soft);
       border-color: var(--border-strong);
       color: var(--text);
+    }
+
+    .icon-btn.toggle-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .icon-btn.danger:hover {
@@ -388,7 +420,7 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap" id="appWrap">
     <div class="card">
       <div class="top-bar">
         <div class="brand-title">
@@ -401,13 +433,14 @@
           <span>소시오그램</span>
         </div>
 
-        <!-- 예시 불러오기 / 원형 자동 정렬 / 이미지 저장 / 전체 초기화 아이콘 버튼 -->
+        <!-- 모바일 전용 모드 전환 토글 / 원형 자동 정렬 / 이미지 저장 / 전체 초기화 아이콘 버튼 -->
         <div class="icon-toolbar">
-          <button class="icon-btn" type="button" title="예시 불러오기" aria-label="예시 불러오기" onclick="loadSample(true)">
+          <button id="modeToggleBtn" class="icon-btn mobile-only-btn" type="button" title="구성원 관리 모드로 전환" aria-label="모드 전환" aria-pressed="false" onclick="toggleViewMode()">
             <svg viewBox="0 0 24 24">
-              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
-              <rect x="9" y="3" width="6" height="4" rx="1.5" />
-              <path d="M9 12h6M9 16h4" />
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <circle cx="9" cy="7" r="2.5" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+              <circle cx="15" cy="17" r="2.5" />
             </svg>
           </button>
 
@@ -438,56 +471,58 @@
         </div>
       </div>
 
-      <div class="legend-row">
-        <span class="legend-item"><span class="dot" style="background:var(--star-bg); border-color:var(--star-bd);"></span>핵심 연결자</span>
-        <span class="legend-item"><span class="dot" style="background:var(--mutual-bg); border-color:var(--mutual-bd);"></span>상호 연결</span>
-        <span class="legend-item"><span class="dot" style="background:var(--isolate-bg); border-color:var(--isolate-bd);"></span>주변·고립</span>
-        <span class="legend-item"><span class="dot" style="background:var(--conflict-bg); border-color:var(--conflict-bd);"></span>갈등·거부</span>
-      </div>
-
-      <div class="svg-box">
-        <svg id="socioSvg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <marker id="m-pos" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
-            </marker>
-            <marker id="m-mut" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
-            </marker>
-            <marker id="m-con" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ef4444" />
-            </marker>
-          </defs>
-          <g id="layerEdges"></g>
-          <g id="layerNodes"></g>
-        </svg>
-      </div>
-
-      <div class="info-box" id="guideBox">
-        구성원 원을 탭하면 관계 지표와 RULER 공동 조절 가이드가 표시됩니다.
-      </div>
-
-      <div class="stat-list">
-        <div class="stat-tile">
-          <div class="k">인기형·핵심 연결자</div>
-          <div class="v" id="outStar">-</div>
+      <div class="graph-section" id="graphSection">
+        <div class="legend-row">
+          <span class="legend-item"><span class="dot" style="background:var(--star-bg); border-color:var(--star-bd);"></span>핵심 연결자</span>
+          <span class="legend-item"><span class="dot" style="background:var(--mutual-bg); border-color:var(--mutual-bd);"></span>상호 연결</span>
+          <span class="legend-item"><span class="dot" style="background:var(--isolate-bg); border-color:var(--isolate-bd);"></span>주변·고립</span>
+          <span class="legend-item"><span class="dot" style="background:var(--conflict-bg); border-color:var(--conflict-bd);"></span>갈등·거부</span>
         </div>
-        <div class="stat-tile">
-          <div class="k">상호 연결 쌍·소그룹</div>
-          <div class="v" id="outMutual">-</div>
+
+        <div class="svg-box">
+          <svg id="socioSvg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <marker id="m-pos" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+              </marker>
+              <marker id="m-mut" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
+              </marker>
+              <marker id="m-con" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ef4444" />
+              </marker>
+            </defs>
+            <g id="layerEdges"></g>
+            <g id="layerNodes"></g>
+          </svg>
         </div>
-        <div class="stat-tile">
-          <div class="k">주변부·고립형</div>
-          <div class="v" id="outIsolate">-</div>
+
+        <div class="info-box" id="guideBox">
+          구성원 원을 탭하면 관계 지표와 RULER 공동 조절 가이드가 표시됩니다.
         </div>
-        <div class="stat-tile">
-          <div class="k">갈등·거부 패턴</div>
-          <div class="v" id="outConflict">-</div>
+
+        <div class="stat-list">
+          <div class="stat-tile">
+            <div class="k">인기형·핵심 연결자</div>
+            <div class="v" id="outStar">-</div>
+          </div>
+          <div class="stat-tile">
+            <div class="k">상호 연결 쌍·소그룹</div>
+            <div class="v" id="outMutual">-</div>
+          </div>
+          <div class="stat-tile">
+            <div class="k">주변부·고립형</div>
+            <div class="v" id="outIsolate">-</div>
+          </div>
+          <div class="stat-tile">
+            <div class="k">갈등·거부 패턴</div>
+            <div class="v" id="outConflict">-</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="card">
+    <div class="card manage-card">
       <div class="sec-head">
         <span>구성원 관리</span>
         <span class="sec-count" id="cntMembers">0명</span>
@@ -499,7 +534,7 @@
       <div class="chips" id="memberChips"></div>
     </div>
 
-    <div class="card">
+    <div class="card manage-card">
       <div class="sec-head">
         <span>관계 화살표 연결</span>
       </div>
@@ -516,7 +551,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card manage-card">
       <div class="sec-head">
         <span>연결 목록</span>
         <span class="sec-count" id="cntEdges">0건</span>
@@ -531,6 +566,24 @@
     let selectedId = null;
     let dragId = null;
     let offset = { x: 0, y: 0 };
+    let isManageMode = false;
+
+    function toggleViewMode() {
+      if (window.innerWidth > 767) return;
+      isManageMode = !isManageMode;
+      const wrap = document.getElementById('appWrap');
+      const btn = document.getElementById('modeToggleBtn');
+
+      wrap.classList.toggle('mobile-manage-mode', isManageMode);
+      btn.classList.toggle('toggle-active', isManageMode);
+      btn.setAttribute('aria-pressed', String(isManageMode));
+      btn.title = isManageMode ? '소시오그램 화면으로 전환' : '구성원 관리 모드로 전환';
+
+      if (!isManageMode) {
+        render();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function loadSample(ask = false) {
       if (ask && data.nodes.length && !confirm('예시 데이터로 바꿀까요?')) return;
