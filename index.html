@@ -344,13 +344,13 @@
     .icon-toolbar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: nowrap;
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: var(--radius-btn);
       border: 1px solid var(--border);
       background: var(--surface);
@@ -382,8 +382,8 @@
     }
 
     .icon-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       stroke: currentColor;
       stroke-width: 1.8;
       fill: none;
@@ -633,7 +633,7 @@
       color: var(--muted);
     }
 
-    input, select, button {
+    input, select, button, textarea {
       font-family: 'Noto Sans KR', sans-serif;
       font-size: 16px;
     }
@@ -661,7 +661,7 @@
       font-size: 0.88rem;
     }
 
-    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
@@ -1040,15 +1040,6 @@
       color: var(--text-sub);
     }
 
-    .case-list {
-      margin-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.82rem;
-      color: var(--text-sub);
-    }
-
     .modal-footer {
       padding: 12px 18px;
       border-top: 1px solid var(--border);
@@ -1072,6 +1063,233 @@
     .btn-modal-close:hover {
       background: #1d4ed8;
     }
+
+    /* RULER 스타일 용어정리 모달 전용 스타일 */
+    .glossary-composer-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glossary-composer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .glossary-add-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .glossary-mini-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .glossary-mini-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .glossary-mini-btn:hover,
+    .glossary-mini-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .glossary-mini-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .glossary-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .json-paste-panel {
+      border: 1px dashed #93c5fd;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .json-paste-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .json-textarea {
+      width: 100%;
+      min-height: 112px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .json-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .json-status-msg {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .glossary-search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .glossary-entry-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      background: var(--surface);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .glossary-entry-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .glossary-entry-term {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .glossary-entry-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .glossary-entry-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .glossary-card-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .glossary-card-icon-btn:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .glossary-card-icon-btn.del:hover {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+
+    .glossary-card-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .glossary-entry-desc {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .glossary-entry-detail {
+      font-size: 0.81rem;
+      color: var(--text);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 9px 11px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
   </style>
 </head>
 <body>
@@ -1090,7 +1308,7 @@
             <span>소시오그램</span>
           </div>
 
-          <!-- 모바일 전용 모드 전환 토글 / 원형 자동 정렬 / 이미지 저장 / 전체 초기화 / 메뉴얼 아이콘 버튼 -->
+          <!-- 모바일 전용 모드 전환 토글 / 원형 자동 정렬 / 이미지 저장 / 전체 초기화 / 메뉴얼 / 용어정리 아이콘 버튼 -->
           <div class="icon-toolbar">
             <button id="modeToggleBtn" class="icon-btn mobile-only-btn" type="button" title="구성원 관리 모드로 전환" aria-label="모드 전환" aria-pressed="false" onclick="toggleViewMode()">
               <svg viewBox="0 0 24 24">
@@ -1126,12 +1344,20 @@
               </svg>
             </button>
 
-            <button class="icon-btn" type="button" title="소시오그램 메뉴얼" aria-label="메뉴얼 열기" onclick="openManual('overview')">
+            <button class="icon-btn" type="button" title="메뉴얼 가이드" aria-label="메뉴얼 가이드 열기" onclick="openManual('overview')">
               <svg viewBox="0 0 24 24">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                 <line x1="8" y1="7" x2="16" y2="7" />
                 <line x1="8" y1="11" x2="14" y2="11" />
+              </svg>
+            </button>
+
+            <button class="icon-btn" type="button" title="용어정리 &amp; JSON 붙여넣기" aria-label="용어정리 열기" onclick="openGlossaryModal()">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                <line x1="9" y1="8" x2="15" y2="8" />
+                <line x1="9" y1="12" x2="13" y2="12" />
               </svg>
             </button>
           </div>
@@ -1281,6 +1507,80 @@
     </div>
   </div>
 
+  <!-- RULER 스타일 용어정리 & JSON 붙여넣기 모달창 -->
+  <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle" onclick="if(event.target===this) closeGlossaryModal()">
+    <div class="modal-dialog">
+      <div class="modal-dark-header">
+        <div>
+          <div class="modal-title" id="glossaryModalTitle">소시오그램 &amp; RULER 용어정리 노트</div>
+          <div class="modal-subtitle">핵심 개념 정리 · JSON 붙여넣기 가져오기 · 검색·추가·수정</div>
+        </div>
+        <div class="modal-header-actions">
+          <button class="modal-circle-btn" type="button" title="JSON 붙여넣기 열기/닫기" onclick="toggleJsonPastePanel()">{}</button>
+          <button class="modal-circle-btn" type="button" title="닫기" aria-label="모달 닫기" onclick="closeGlossaryModal()">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="glossaryModalBody">
+        <div class="glossary-composer-box">
+          <div class="glossary-composer-top">
+            <button type="button" class="glossary-add-pill" onclick="saveGlossaryItem()">
+              <span id="glossaryFormModeLabel">새 용어 추가</span>
+            </button>
+            <div class="glossary-mini-actions">
+              <button type="button" id="btnToggleJsonBox" class="glossary-mini-btn active" title="JSON 붙여넣기 창 토글" onclick="toggleJsonPastePanel()">
+                <svg viewBox="0 0 24 24">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                  <rect x="8" y="2" width="8" height="4" rx="1" />
+                </svg>
+              </button>
+              <button type="button" class="glossary-mini-btn" title="JSON 예시 채우기" onclick="fillSampleJson()">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+              <button type="button" class="glossary-mini-btn" title="입력 초기화" onclick="clearGlossaryForm()">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <input type="text" id="glTermInput" placeholder="용어 (예: 공동 조절 Co-Regulation)" />
+            <input type="text" id="glSubInput" placeholder="키워드/분류 (선택, 예: RULER·사회측정학)" />
+          </div>
+
+          <textarea id="glDescInput" class="glossary-textarea" placeholder="용어 설명을 입력하세요..."></textarea>
+          <textarea id="glDetailInput" class="glossary-textarea" style="min-height:58px;" placeholder="상세 맥락·실천 메모 (선택)..."></textarea>
+
+          <!-- JSON 붙여넣기 영역 -->
+          <div class="json-paste-panel" id="jsonPastePanel">
+            <div class="json-paste-head">
+              <span>JSON 붙여넣기 (단일 객체 { ... } 또는 배열 [ { ... } ] 지원)</span>
+              <span id="glCountBadge" style="color:var(--accent);">0개 등록됨</span>
+            </div>
+            <textarea id="glJsonInput" class="json-textarea" placeholder='[{"term":"공동 조절 (Co-Regulation)","sub":"RULER·관계","desc":"상대방의 감정과 각성을 함께 조율하며 정서적 안전감을 회복하는 과정","detail":"비난 대신 감정·욕구·경계를 나누어 대화합니다."}]'></textarea>
+            <div class="json-action-row">
+              <span class="json-status-msg" id="glJsonStatus">JSON을 붙여넣고 [JSON 반영하기]를 누르세요.</span>
+              <button type="button" class="btn-action" style="height:36px; padding:0 12px; font-size:0.8rem;" onclick="importGlossaryFromJson()">JSON 반영하기</button>
+            </div>
+          </div>
+        </div>
+
+        <input type="text" id="glSearchInput" class="glossary-search-input" placeholder="용어 검색" oninput="renderGlossaryList()" />
+
+        <div id="glossaryListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-modal-close" type="button" onclick="closeGlossaryModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 선택한 구성원 유형 클릭 시 공동 조절 방법 및 대안 모달창 -->
   <div class="modal-backdrop" id="typeGuideModal" role="dialog" aria-modal="true" aria-labelledby="typeGuideTitle" onclick="if(event.target===this) closeTypeGuide()">
     <div class="modal-dialog">
@@ -1304,6 +1604,7 @@
 
   <script>
     const KEY = 'ruler_sociogram_mobile_v3';
+    const GLOSSARY_KEY = 'ruler_sociogram_glossary_v1';
     const BASE_ROLES = ['본인(핵심)', '본인'];
     const ROLE_OPTIONS_BY_CATEGORY = {
       '가족': [...BASE_ROLES, '배우자', '자녀', '어머니', '아버지', '형제'],
@@ -1312,7 +1613,40 @@
       '사회 모임': [...BASE_ROLES, '운영진·리더', '동호회·산악회 멤버', '새 멤버', '멘토·선배']
     };
 
+    const DEFAULT_GLOSSARY = [
+      {
+        id: 'g_1',
+        term: '소시오그램 (Sociogram)',
+        sub: '사회측정학 · 야콥 레비 모레노(J. L. Moreno)',
+        desc: '집단 구성원 간의 선호·신뢰, 상호 연결, 주변·고립, 갈등·거리두기 흐름을 점과 화살표로 시각화한 관계 구조 도표입니다.',
+        detail: '관계망의 중심 허브와 단절·긴장 지점을 파악해 공동 조절과 역할 분담의 출발점으로 활용합니다.'
+      },
+      {
+        id: 'g_2',
+        term: '공동 조절 (Co-Regulation)',
+        sub: 'RULER · 대인 정서 조절',
+        desc: '상대방의 정서 상태와 각성 수준을 함께 인식하고 조율하며 관계 속 심리적 안전감을 회복하는 과정입니다.',
+        detail: '상대를 비난하거나 단정하기보다 감정·욕구·경계를 구분해 차분한 언어로 소통합니다.'
+      },
+      {
+        id: 'g_3',
+        term: '감정 조절 예산 (Emotion Regulation Budget)',
+        sub: '마크 브래킷 · 정서 피로와 여력',
+        desc: '스트레스, 역할 압박, 관계 갈등, 수면·피로 속에서 감정을 차분히 다루고 조절할 수 있는 개인의 정서적 여력을 뜻합니다.',
+        detail: '핵심 연결자(Star)나 돌봄 역할에 요청이 몰릴수록 예산이 빠르게 소진되므로 휴식과 분담이 필요합니다.'
+      },
+      {
+        id: 'g_4',
+        term: '메타 모멘트 (Meta-Moment)',
+        sub: 'RULER · 멈춤과 최선의 나 선택',
+        desc: '강한 감정이나 방어적 충동이 올라올 때 즉각 반응하지 않고 한 템포 멈추어, 지금의 감정을 살피고 더 건설적인 행동을 선택하는 개입 단계입니다.',
+        detail: '갈등·거부 신호가 나타날 때 낙인과 맞대응을 멈추는 첫걸음으로 활용합니다.'
+      }
+    ];
+
     let data = { nodes: [], edges: [] };
+    let glossaryList = [];
+    let editingGlossaryId = null;
     let selectedId = null;
     let dragId = null;
     let offset = { x: 0, y: 0 };
@@ -1320,10 +1654,258 @@
     let svgViewW = 600;
     const SVG_VIEW_H = 420;
 
+    function loadGlossaryData() {
+      try {
+        const raw = localStorage.getItem(GLOSSARY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            glossaryList = parsed;
+            return;
+          }
+        }
+      } catch (_) {}
+      glossaryList = [...DEFAULT_GLOSSARY];
+      localStorage.setItem(GLOSSARY_KEY, JSON.stringify(glossaryList));
+    }
+
+    function persistGlossaryData() {
+      localStorage.setItem(GLOSSARY_KEY, JSON.stringify(glossaryList));
+    }
+
+    function openGlossaryModal() {
+      loadGlossaryData();
+      renderGlossaryList();
+      document.getElementById('glossaryModal').classList.add('open');
+      syncBodyModalLock();
+    }
+
+    function closeGlossaryModal() {
+      document.getElementById('glossaryModal').classList.remove('open');
+      syncBodyModalLock();
+    }
+
+    function toggleJsonPastePanel() {
+      const panel = document.getElementById('jsonPastePanel');
+      const btn = document.getElementById('btnToggleJsonBox');
+      const isHidden = panel.style.display === 'none';
+      panel.style.display = isHidden ? 'flex' : 'none';
+      btn.classList.toggle('active', isHidden);
+    }
+
+    function fillSampleJson() {
+      const sample = [
+        {
+          term: '심리적 안전감 (Psychological Safety)',
+          sub: '팀·가족·공동체 소통',
+          desc: '질문이나 실수, 다른 의견을 말해도 비난이나 불이익을 당하지 않을 것이라는 믿음입니다.',
+          detail: '주변·고립 구성원의 목소리를 끌어내고 갈등을 안전하게 다루는 토대가 됩니다.'
+        },
+        {
+          term: '정서적 전염 (Emotional Contagion)',
+          sub: '관계 역학 · 분위기 흐름',
+          desc: '가까운 관계나 집단 안에서 한 사람의 긴장, 불안, 짜증 또는 차분함이 다른 사람에게 자연스럽게 옮겨 가는 현상입니다.',
+          detail: '대화 전 내 호흡과 각성 수준을 먼저 가라앉히면 공동 조절이 수월해집니다.'
+        }
+      ];
+      document.getElementById('glJsonInput').value = JSON.stringify(sample, null, 2);
+      document.getElementById('glJsonStatus').textContent = '예시 JSON이 입력되었습니다. [JSON 반영하기]를 눌러 추가하세요.';
+    }
+
+    function normalizeGlossaryRecord(item, idx = 0) {
+      if (!item || typeof item !== 'object') return null;
+      const term = String(item.term || item.title || item.word || item.name || '').trim();
+      if (!term) return null;
+      const sub = String(item.sub || item.keyword || item.category || item.tag || '').trim();
+      const desc = String(item.desc || item.description || item.meaning || item.summary || '').trim();
+      const detail = String(item.detail || item.note || item.tip || item.example || '').trim();
+      return {
+        id: String(item.id || `gl_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`),
+        term,
+        sub,
+        desc: desc || `${term}에 대한 설명입니다.`,
+        detail
+      };
+    }
+
+    function importGlossaryFromJson() {
+      const rawText = document.getElementById('glJsonInput').value.trim();
+      const statusEl = document.getElementById('glJsonStatus');
+      if (!rawText) {
+        statusEl.textContent = '붙여넣을 JSON 내용을 먼저 입력해 주세요.';
+        statusEl.style.color = '#dc2626';
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(rawText);
+        const rawItems = Array.isArray(parsed) ? parsed : [parsed];
+        const normalized = rawItems
+          .map((item, idx) => normalizeGlossaryRecord(item, idx))
+          .filter(Boolean);
+
+        if (!normalized.length) {
+          statusEl.textContent = 'term(또는 title/word) 항목이 포함된 유효한 JSON 객체를 넣어 주세요.';
+          statusEl.style.color = '#dc2626';
+          return;
+        }
+
+        let addedCount = 0;
+        let updatedCount = 0;
+
+        normalized.forEach(entry => {
+          const existingIdx = glossaryList.findIndex(
+            g => g.term.toLowerCase() === entry.term.toLowerCase()
+          );
+          if (existingIdx >= 0) {
+            glossaryList[existingIdx] = {
+              ...glossaryList[existingIdx],
+              sub: entry.sub || glossaryList[existingIdx].sub,
+              desc: entry.desc || glossaryList[existingIdx].desc,
+              detail: entry.detail || glossaryList[existingIdx].detail
+            };
+            updatedCount++;
+          } else {
+            glossaryList.unshift(entry);
+            addedCount++;
+          }
+        });
+
+        persistGlossaryData();
+        renderGlossaryList();
+        statusEl.textContent = `반영 완료: 신규 ${addedCount}건 추가, 기존 ${updatedCount}건 갱신`;
+        statusEl.style.color = '#166534';
+      } catch (err) {
+        statusEl.textContent = `JSON 파싱 오류: ${err.message}`;
+        statusEl.style.color = '#dc2626';
+      }
+    }
+
+    function clearGlossaryForm() {
+      editingGlossaryId = null;
+      document.getElementById('glossaryFormModeLabel').textContent = '새 용어 추가';
+      document.getElementById('glTermInput').value = '';
+      document.getElementById('glSubInput').value = '';
+      document.getElementById('glDescInput').value = '';
+      document.getElementById('glDetailInput').value = '';
+    }
+
+    function saveGlossaryItem() {
+      const term = document.getElementById('glTermInput').value.trim();
+      const sub = document.getElementById('glSubInput').value.trim();
+      const desc = document.getElementById('glDescInput').value.trim();
+      const detail = document.getElementById('glDetailInput').value.trim();
+
+      if (!term) {
+        alert('용어를 입력해 주세요.');
+        return;
+      }
+
+      if (editingGlossaryId) {
+        glossaryList = glossaryList.map(item =>
+          item.id === editingGlossaryId
+            ? { ...item, term, sub, desc: desc || item.desc, detail }
+            : item
+        );
+      } else {
+        glossaryList.unshift({
+          id: 'gl_' + Date.now(),
+          term,
+          sub,
+          desc: desc || `${term}에 대한 설명입니다.`,
+          detail
+        });
+      }
+
+      persistGlossaryData();
+      clearGlossaryForm();
+      renderGlossaryList();
+    }
+
+    function editGlossaryItem(id) {
+      const target = glossaryList.find(item => item.id === id);
+      if (!target) return;
+      editingGlossaryId = target.id;
+      document.getElementById('glossaryFormModeLabel').textContent = '용어 수정 저장';
+      document.getElementById('glTermInput').value = target.term;
+      document.getElementById('glSubInput').value = target.sub || '';
+      document.getElementById('glDescInput').value = target.desc || '';
+      document.getElementById('glDetailInput').value = target.detail || '';
+      document.getElementById('glossaryModalBody').scrollTop = 0;
+    }
+
+    function deleteGlossaryItem(id) {
+      if (!confirm('이 용어를 삭제할까요?')) return;
+      glossaryList = glossaryList.filter(item => item.id !== id);
+      if (editingGlossaryId === id) clearGlossaryForm();
+      persistGlossaryData();
+      renderGlossaryList();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderGlossaryList() {
+      const query = (document.getElementById('glSearchInput')?.value || '').trim().toLowerCase();
+      const container = document.getElementById('glossaryListContainer');
+      const countBadge = document.getElementById('glCountBadge');
+      if (!container) return;
+
+      const filtered = glossaryList.filter(item => {
+        if (!query) return true;
+        return (
+          item.term.toLowerCase().includes(query) ||
+          (item.sub || '').toLowerCase().includes(query) ||
+          (item.desc || '').toLowerCase().includes(query) ||
+          (item.detail || '').toLowerCase().includes(query)
+        );
+      });
+
+      if (countBadge) countBadge.textContent = `${glossaryList.length}개 등록됨`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="manual-sub-note">검색어와 일치하는 용어가 없습니다. 위에서 새 용어를 추가하거나 JSON을 붙여넣어 보세요.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="glossary-entry-card">
+          <div class="glossary-entry-top">
+            <div>
+              <div class="glossary-entry-term">${escapeHtml(item.term)}</div>
+              ${item.sub ? `<div class="glossary-entry-sub">${escapeHtml(item.sub)}</div>` : ''}
+            </div>
+            <div class="glossary-entry-btns">
+              <button type="button" class="glossary-card-icon-btn" title="수정" onclick="editGlossaryItem('${item.id}')">
+                <svg viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </button>
+              <button type="button" class="glossary-card-icon-btn del" title="삭제" onclick="deleteGlossaryItem('${item.id}')">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="glossary-entry-desc">${escapeHtml(item.desc)}</div>
+          ${item.detail ? `<div class="glossary-entry-detail">${escapeHtml(item.detail)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
     function syncBodyModalLock() {
       const anyOpen =
         document.getElementById('manualModal').classList.contains('open') ||
-        document.getElementById('typeGuideModal').classList.contains('open');
+        document.getElementById('typeGuideModal').classList.contains('open') ||
+        document.getElementById('glossaryModal').classList.contains('open');
       document.body.classList.toggle('modal-open', anyOpen);
     }
 
@@ -1378,10 +1960,10 @@
           </li>
         </ul>
 
-        <div class="manual-section-title">2. 관계 화살표 연결 및 화면 모드</div>
+        <div class="manual-section-title">2. 용어정리 JSON 붙여넣기 및 화면 모드</div>
         <ul class="guide-bullets">
           <li>
-            <strong>중복·자기선택 자동 필터링:</strong> 앞쪽(From)에서 선택한 구성원과 이미 연결된 구성원은 뒤쪽(To) 목록에서 자동으로 제외됩니다.
+            <strong>용어정리 &amp; JSON 가져오기:</strong> 상단 메뉴얼 아이콘 옆 <strong>용어정리</strong> 아이콘을 누르면 RULER 스타일의 용어정리 창이 열리며, <strong>JSON 붙여넣기</strong> 영역에 객체 또는 배열 JSON을 붙여넣고 <strong>JSON 반영하기</strong>로 바로 추가·갱신할 수 있습니다[span_4](start_span)[span_4](end_span).
           </li>
           <li>
             <strong>모바일 토글 &amp; 태블릿 가로/세로:</strong> 모바일(767px 이하)에서는 모드 전환 버튼으로 도표 화면과 관리 화면을 전환하고, 태블릿 가로 모드에서는 좌측과 우측이 독립적으로 스크롤되며 50:50으로 배치됩니다.
@@ -1742,6 +2324,7 @@
       if (e.key === 'Escape') {
         closeManual();
         closeTypeGuide();
+        closeGlossaryModal();
       }
     });
 
@@ -2306,6 +2889,7 @@
 
     (function init() {
       try {
+        loadGlossaryData();
         syncRoleOptions();
         syncSvgViewport(false);
         const raw = localStorage.getItem(KEY);
