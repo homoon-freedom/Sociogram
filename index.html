@@ -1628,4 +1628,635 @@
               ]
             },
             {
-              title: '대안 3. 연령·성
+              title: '대안 3. 연령·성별 맥락을 반영한 긴장 완화 전략',
+              desc: ageStageProfile.summary,
+              bullets: [
+                `<strong>실천 팁:</strong> ${ageStageProfile.doPoint}`,
+                `<strong>소통 결 살리기:</strong> ${genderNuance}`
+              ]
+            }
+          ]
+        }
+      }[cur.roleType];
+
+      return `
+        <div class="profile-summary-strip">
+          <span class="hl-pill ${typeCore.pill}">${cur.label}</span>
+          <span>대상: <strong>${cur.name}</strong></span>
+          <span>형태: <strong>${cur.category}</strong></span>
+          <span>역할: <strong>${cur.role}</strong></span>
+          <span>나이: <strong>${ageLabel}</strong></span>
+          <span>성별: <strong>${genderLabel}</strong></span>
+        </div>
+
+        <div class="manual-sub-note">
+          <strong>${typeCore.headline}</strong><br>
+          <span style="display:block; margin-top:6px;">${typeCore.detail}</span>
+        </div>
+
+        <div class="manual-section-title">구성원과의 공동 조절 방법 (Co-Regulation)</div>
+        <ul class="guide-bullets">
+          ${typeCore.coSteps.map(step => `<li>${step}</li>`).join('')}
+        </ul>
+
+        <div class="manual-section-title">더 나은 방향으로 이끌기 위한 구체적 대안</div>
+        ${typeCore.alts.map(alt => `
+          <div class="alt-card">
+            <div class="alt-card-title">${alt.title}</div>
+            <div class="alt-card-desc">${alt.desc}</div>
+            <ul class="alt-sublist">
+              ${alt.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function openTypeGuide(nodeId) {
+      const m = analyze();
+      const targetId = String(nodeId || selectedId || '');
+      if (!targetId) return;
+      selectedId = targetId;
+      const cur = m[targetId];
+      if (!cur) return;
+
+      document.getElementById('typeGuideTitle').textContent = `${cur.name} · ${cur.label} 공동 조절 & 대안`;
+      document.getElementById('typeGuideSubtitle').textContent = `${cur.category} · ${cur.role} · ${cur.age ? cur.age + '세' : '연령 미입력'} · ${cur.gender || '미입력'}`;
+      const bodyEl = document.getElementById('typeGuideBody');
+      bodyEl.innerHTML = buildTypeCoachingHtml(cur);
+      bodyEl.scrollTop = 0;
+
+      const modal = document.getElementById('typeGuideModal');
+      modal.classList.add('open');
+      syncBodyModalLock();
+    }
+
+    function closeTypeGuide() {
+      document.getElementById('typeGuideModal').classList.remove('open');
+      syncBodyModalLock();
+    }
+
+    function openManual(tab = 'overview') {
+      switchManualTab(tab);
+      document.getElementById('manualModal').classList.add('open');
+      syncBodyModalLock();
+    }
+
+    function closeManual() {
+      document.getElementById('manualModal').classList.remove('open');
+      syncBodyModalLock();
+    }
+
+    function switchManualTab(tab) {
+      const validTab = MANUAL_CONTENT[tab] ? tab : 'overview';
+      document.querySelectorAll('.modal-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === validTab);
+      });
+      const bodyEl = document.getElementById('manualBody');
+      bodyEl.innerHTML = MANUAL_CONTENT[validTab];
+      bodyEl.scrollTop = 0;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeManual();
+        closeTypeGuide();
+      }
+    });
+
+    function getBalancedPositions(nodes, width) {
+      const count = nodes.length;
+      if (!count) return [];
+      const cx = width / 2;
+      const cy = SVG_VIEW_H / 2 - 6;
+      const rx = Math.max(120, Math.min(width * 0.36, width / 2 - 72));
+      const ry = Math.min(135, 76 + count * 9);
+
+      return nodes.map((node, idx) => {
+        if (count === 1) return { x: Math.round(cx), y: Math.round(cy) };
+        const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
+        return {
+          x: Math.round(cx + Math.cos(angle) * rx),
+          y: Math.round(cy + Math.sin(angle) * ry)
+        };
+      });
+    }
+
+    function syncSvgViewport(redraw = true) {
+      const box = document.getElementById('svgBox');
+      const svg = document.getElementById('socioSvg');
+      if (!box || !svg) return;
+      const rect = box.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const prevW = svgViewW;
+      const nextW = Math.max(360, Math.round(SVG_VIEW_H * (rect.width / rect.height)));
+      if (prevW !== nextW) {
+        const prevCenter = prevW / 2;
+        const nextCenter = nextW / 2;
+        const scaleX = (nextW - 96) / Math.max(240, prevW - 96);
+        data.nodes.forEach(n => {
+          const relX = (n.x - prevCenter) * scaleX;
+          n.x = Math.max(44, Math.min(nextW - 44, Math.round(nextCenter + relX)));
+        });
+        svgViewW = nextW;
+        svg.setAttribute('viewBox', `0 0 ${svgViewW} ${SVG_VIEW_H}`);
+        if (redraw) drawSvg(analyze());
+      }
+    }
+
+    window.addEventListener('resize', () => syncSvgViewport(true));
+
+    function toggleViewMode() {
+      if (window.innerWidth > 767) return;
+      isManageMode = !isManageMode;
+      const wrap = document.getElementById('appWrap');
+      const btn = document.getElementById('modeToggleBtn');
+
+      wrap.classList.toggle('mobile-manage-mode', isManageMode);
+      btn.classList.toggle('toggle-active', isManageMode);
+      btn.setAttribute('aria-pressed', String(isManageMode));
+      btn.title = isManageMode ? '소시오그램 화면으로 전환' : '구성원 관리 모드로 전환';
+
+      if (!isManageMode) {
+        requestAnimationFrame(() => {
+          syncSvgViewport(false);
+          render();
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadSample(ask = false) {
+      if (ask && data.nodes.length && !confirm('예시 데이터로 바꿀까요?')) return;
+      const cx = Math.round(svgViewW / 2);
+      const rx = Math.max(115, Math.round(svgViewW * 0.34));
+      data = {
+        nodes: [
+          { id: '1', name: '서연', category: '가족', role: '어머니', age: '54', gender: '여성', x: cx, y: 205 },
+          { id: '2', name: '민준', category: '가족', role: '배우자', age: '56', gender: '남성', x: Math.round(cx - rx * 0.55), y: 112 },
+          { id: '3', name: '지우', category: '가족', role: '자녀', age: '26', gender: '여성', x: Math.round(cx + rx * 0.55), y: 112 },
+          { id: '4', name: '하윤', category: '가족', role: '형제', age: '29', gender: '남성', x: Math.round(cx - rx * 0.58), y: 280 },
+          { id: '5', name: '도윤', category: '직장', role: '동료', age: '38', gender: '남성', x: Math.round(cx + rx * 0.58), y: 280 },
+          { id: '6', name: '수아', category: '친구', role: '절친', age: '37', gender: '여성', x: Math.min(svgViewW - 48, cx + rx), y: 98 },
+          { id: '7', name: '현우', category: '사회 모임', role: '동호회·산악회 멤버', age: '42', gender: '남성', x: Math.max(48, cx - rx), y: 342 }
+        ],
+        edges: [
+          { id: 'e1', from: '2', to: '1', type: 'positive' },
+          { id: 'e2', from: '1', to: '2', type: 'positive' },
+          { id: 'e3', from: '3', to: '1', type: 'positive' },
+          { id: 'e4', from: '1', to: '3', type: 'positive' },
+          { id: 'e5', from: '4', to: '1', type: 'positive' },
+          { id: 'e6', from: '5', to: '1', type: 'positive' },
+          { id: 'e7', from: '6', to: '3', type: 'positive' },
+          { id: 'e8', from: '2', to: '7', type: 'conflict' },
+          { id: 'e9', from: '4', to: '7', type: 'conflict' }
+        ]
+      };
+      selectedId = '1';
+      persist();
+      render();
+    }
+
+    function resetAll() {
+      if (!confirm('모든 데이터를 초기화할까요?')) return;
+      data = { nodes: [], edges: [] };
+      selectedId = null;
+      persist();
+      render();
+    }
+
+    function persist() {
+      localStorage.setItem(KEY, JSON.stringify(data));
+    }
+
+    function addMember() {
+      const inp = document.getElementById('nameInput');
+      const ageInp = document.getElementById('ageInput');
+      const category = document.getElementById('selCategory').value;
+      const role = document.getElementById('selRole').value;
+      const gender = document.getElementById('selGender').value;
+      const age = ageInp.value.trim();
+
+      const name = inp.value.trim();
+      if (!name) return;
+      if (data.nodes.some(n => n.name === name)) {
+        alert('이미 있는 이름입니다.');
+        return;
+      }
+
+      const cx = svgViewW / 2;
+      const rx = Math.max(115, svgViewW * 0.32);
+      const ang = (data.nodes.length * 1.1) % (Math.PI * 2);
+
+      data.nodes.push({
+        id: 'n_' + Date.now(),
+        name,
+        category,
+        role,
+        age,
+        gender,
+        x: Math.round(cx + Math.cos(ang) * rx),
+        y: Math.round(210 + Math.sin(ang) * 115)
+      });
+      inp.value = '';
+      ageInp.value = '';
+      persist();
+      render();
+    }
+
+    function delMember(id) {
+      data.nodes = data.nodes.filter(n => n.id !== id);
+      data.edges = data.edges.filter(e => e.from !== id && e.to !== id);
+      if (selectedId === id) selectedId = null;
+      persist();
+      render();
+    }
+
+    function syncToSelect() {
+      const fSel = document.getElementById('selFrom');
+      const tSel = document.getElementById('selTo');
+      const fromId = fSel.value;
+      const prevTo = tSel.value;
+
+      const connectedIds = new Set(
+        data.edges
+          .filter(e => e.from === fromId)
+          .map(e => e.to)
+      );
+
+      const candidates = data.nodes.filter(
+        n => n.id !== fromId && !connectedIds.has(n.id)
+      );
+
+      tSel.innerHTML = '';
+      if (!fromId || candidates.length === 0) {
+        const emptyOpt = new Option('연결 가능한 대상 없음', '');
+        emptyOpt.disabled = true;
+        tSel.add(emptyOpt);
+        tSel.selectedIndex = 0;
+        tSel.disabled = true;
+        return;
+      }
+
+      tSel.disabled = false;
+      candidates.forEach(n => tSel.add(new Option(n.name, n.id)));
+      if (candidates.some(n => n.id === prevTo)) {
+        tSel.value = prevTo;
+      } else {
+        tSel.selectedIndex = 0;
+      }
+    }
+
+    function addEdge() {
+      const from = document.getElementById('selFrom').value;
+      const to = document.getElementById('selTo').value;
+      const type = document.getElementById('selType').value;
+      if (!from || !to || from === to) return;
+      if (data.edges.some(e => e.from === from && e.to === to)) return;
+      data.edges.push({ id: 'e_' + Date.now(), from, to, type });
+      persist();
+      render();
+    }
+
+    function delEdge(id) {
+      data.edges = data.edges.filter(e => e.id !== id);
+      persist();
+      render();
+    }
+
+    function autoCircle() {
+      const n = data.nodes.length;
+      if (!n) return;
+      const coords = getBalancedPositions(data.nodes, svgViewW);
+      data.nodes.forEach((node, i) => {
+        node.x = coords[i].x;
+        node.y = coords[i].y;
+      });
+      persist();
+      render();
+    }
+
+    function analyze() {
+      const map = {};
+      const names = Object.fromEntries(data.nodes.map(n => [n.id, n.name]));
+      data.nodes.forEach(n => {
+        map[n.id] = {
+          id: n.id,
+          name: n.name,
+          category: n.category || '가족',
+          role: n.role || '구성원',
+          age: n.age || '',
+          gender: n.gender || '미입력',
+          posIn: 0,
+          posOut: 0,
+          confIn: 0,
+          confOut: 0,
+          posInNames: [],
+          posOutNames: [],
+          confInNames: [],
+          confOutNames: [],
+          mutual: [],
+          mutualNames: [],
+          roleType: 'isolate',
+          label: '주변·고립'
+        };
+      });
+      data.edges.forEach(e => {
+        if (!map[e.from] || !map[e.to]) return;
+        if (e.type === 'positive') {
+          map[e.from].posOut++;
+          map[e.to].posIn++;
+          map[e.from].posOutNames.push(names[e.to]);
+          map[e.to].posInNames.push(names[e.from]);
+        } else {
+          map[e.from].confOut++;
+          map[e.to].confIn++;
+          map[e.from].confOutNames.push(names[e.to]);
+          map[e.to].confInNames.push(names[e.from]);
+        }
+      });
+      data.edges.forEach(e => {
+        if (e.type !== 'positive') return;
+        const rev = data.edges.find(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
+        if (rev && !map[e.from].mutual.includes(e.to)) {
+          map[e.from].mutual.push(e.to);
+          map[e.from].mutualNames.push(names[e.to]);
+        }
+      });
+      const maxIn = Math.max(0, ...Object.values(map).map(m => m.posIn));
+      const starCut = Math.max(2, Math.ceil(data.nodes.length * 0.35));
+      Object.values(map).forEach(m => {
+        if (m.confIn >= 2 || (m.confIn >= 1 && m.posIn === 0)) { m.roleType = 'conflict'; m.label = '갈등·거부'; }
+        else if (m.posIn >= starCut && m.posIn === maxIn) { m.roleType = 'star'; m.label = '핵심 연결자'; }
+        else if (m.posIn >= starCut) { m.roleType = 'star'; m.label = '연결자'; }
+        else if (m.mutual.length > 0) { m.roleType = 'mutual'; m.label = '상호 연결'; }
+        else if (m.posIn === 0) { m.roleType = 'isolate'; m.label = '주변·고립'; }
+        else { m.roleType = 'mutual'; m.label = '연결'; }
+      });
+      return map;
+    }
+
+    function render() {
+      const m = analyze();
+      document.getElementById('cntMembers').textContent = `${data.nodes.length}명`;
+      document.getElementById('cntEdges').textContent = `${data.edges.length}건`;
+
+      const chips = document.getElementById('memberChips');
+      chips.innerHTML = '';
+      data.nodes.forEach(n => {
+        const metaParts = [n.category, n.role, n.age ? `${n.age}세` : '', n.gender].filter(Boolean);
+        const el = document.createElement('span');
+        el.className = 'chip' + (selectedId === n.id ? ' active' : '');
+        el.innerHTML = `<span onclick="selectedId='${n.id}';render()">${n.name} <span class="chip-meta">(${metaParts.join('·')})</span></span><span class="x-btn" onclick="delMember('${n.id}')">✕</span>`;
+        chips.appendChild(el);
+      });
+
+      const fSel = document.getElementById('selFrom');
+      const pf = fSel.value;
+      fSel.innerHTML = '';
+      data.nodes.forEach(n => { fSel.add(new Option(n.name, n.id)); });
+      if (data.nodes.some(n => n.id === pf)) fSel.value = pf;
+      syncToSelect();
+
+      const names = Object.fromEntries(data.nodes.map(n => [n.id, n.name]));
+      const edgeList = document.getElementById('edgeList');
+      edgeList.innerHTML = '';
+      data.edges.forEach(e => {
+        const isMut = e.type === 'positive' && data.edges.some(r => r.type === 'positive' && r.from === e.to && r.to === e.from);
+        const cls = e.type === 'conflict' ? 'tag-con' : (isMut ? 'tag-mut' : 'tag-pos');
+        const txt = e.type === 'conflict' ? '갈등' : (isMut ? '상호' : '선호');
+        const row = document.createElement('div');
+        row.className = 'edge-row';
+        row.innerHTML = `<span><strong>${names[e.from] || '?'}</strong> → <strong>${names[e.to] || '?'}</strong><span class="tag ${cls}">${txt}</span></span><button class="btn-del" onclick="delEdge('${e.id}')">삭제</button>`;
+        edgeList.appendChild(row);
+      });
+
+      drawSvg(m);
+      renderStats(m);
+    }
+
+    function drawSvg(m) {
+      const eLayer = document.getElementById('layerEdges');
+      const nLayer = document.getElementById('layerNodes');
+      eLayer.innerHTML = ''; nLayer.innerHTML = '';
+      const nMap = Object.fromEntries(data.nodes.map(n => [n.id, n]));
+      const doneMut = new Set();
+
+      data.edges.forEach(e => {
+        const a = nMap[e.from], b = nMap[e.to];
+        if (!a || !b) return;
+        const revSame = data.edges.find(r => r.from === e.to && r.to === e.from && r.type === e.type);
+        const revAny = data.edges.find(r => r.from === e.to && r.to === e.from);
+
+        if (e.type === 'positive' && revSame) {
+          const k = [e.from, e.to].sort().join('_');
+          if (doneMut.has(k)) return;
+          doneMut.add(k);
+          const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y);
+          l.setAttribute('stroke', '#16a34a'); l.setAttribute('stroke-width', '2.8');
+          l.setAttribute('marker-start', 'url(#m-mut)'); l.setAttribute('marker-end', 'url(#m-mut)');
+          eLayer.appendChild(l);
+          return;
+        }
+
+        const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 1;
+        const off = revAny ? 18 : 0;
+        const mx = (a.x + b.x) / 2 - (dy / dist) * off;
+        const my = (a.y + b.y) / 2 + (dx / dist) * off;
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`);
+        p.setAttribute('fill', 'none');
+        if (e.type === 'conflict') {
+          p.setAttribute('stroke', '#ef4444'); p.setAttribute('stroke-width', '2');
+          p.setAttribute('stroke-dasharray', '5 4'); p.setAttribute('marker-end', 'url(#m-con)');
+        } else {
+          p.setAttribute('stroke', '#2563eb'); p.setAttribute('stroke-width', '2');
+          p.setAttribute('marker-end', 'url(#m-pos)');
+        }
+        eLayer.appendChild(p);
+      });
+
+      const styles = {
+        star: { fill: '#fef3c7', stroke: '#f59e0b', tx: '#92400e', r: 26 },
+        mutual: { fill: '#dcfce7', stroke: '#16a34a', tx: '#166534', r: 23 },
+        isolate: { fill: '#f1f5f9', stroke: '#94a3b8', tx: '#475569', r: 22 },
+        conflict: { fill: '#fee2e2', stroke: '#ef4444', tx: '#991b1b', r: 23 }
+      };
+
+      data.nodes.forEach(n => {
+        const info = m[n.id];
+        const st = styles[info.roleType] || styles.isolate;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'node-group');
+        g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
+
+        if (selectedId === n.id) {
+          const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ring.setAttribute('r', st.r + 5); ring.setAttribute('fill', 'none');
+          ring.setAttribute('stroke', '#2563eb'); ring.setAttribute('stroke-width', '2');
+          ring.setAttribute('stroke-dasharray', '3 3');
+          g.appendChild(ring);
+        }
+
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', st.r); c.setAttribute('fill', st.fill);
+        c.setAttribute('stroke', st.stroke); c.setAttribute('stroke-width', '2.4');
+        g.appendChild(c);
+
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('class', 'node-label'); t.setAttribute('fill', st.tx); t.textContent = n.name;
+        g.appendChild(t);
+
+        const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        sub.setAttribute('class', 'node-role'); sub.setAttribute('y', st.r + 12); sub.textContent = info.label;
+        g.appendChild(sub);
+
+        g.addEventListener('pointerdown', (ev) => {
+          ev.stopPropagation();
+          selectedId = n.id; dragId = n.id;
+          const pt = toSvgPt(ev);
+          offset = { x: pt.x - n.x, y: pt.y - n.y };
+          render();
+        });
+        nLayer.appendChild(g);
+      });
+    }
+
+    function renderStats(m) {
+      const vals = Object.values(m);
+      document.getElementById('outStar').textContent = vals.filter(x => x.roleType === 'star').map(x => `${x.name}(+${x.posIn})`).join(', ') || '-';
+      document.getElementById('outMutual').textContent = vals.filter(x => x.mutual.length > 0).map(x => x.name).join(', ') || '-';
+      document.getElementById('outIsolate').textContent = vals.filter(x => x.roleType === 'isolate').map(x => x.name).join(', ') || '-';
+      document.getElementById('outConflict').textContent = vals.filter(x => x.roleType === 'conflict').map(x => `${x.name}(-${x.confIn})`).join(', ') || '-';
+
+      const box = document.getElementById('guideBox');
+      if (!selectedId || !m[selectedId]) {
+        box.innerHTML = `
+          <div class="info-head">
+            <div class="info-name-wrap">구성원 관계 상세 분석</div>
+            <span class="info-metrics">원을 탭해 선택하세요</span>
+          </div>
+          <ul class="info-guide-list">
+            <li>도표의 구성원 원을 탭하면 <strong>형태·역할·나이·성별</strong>과 관계 연결 현황이 자세히 표시됩니다.</li>
+            <li>표시된 <strong>유형 뱃지</strong>를 누르면 맞춤형 공동 조절 방법과 대안 모달이 열립니다.</li>
+          </ul>
+        `;
+        return;
+      }
+
+      const cur = m[selectedId];
+      const ageTxt = cur.age ? `${cur.age}세` : '연령 미입력';
+      const detailGuideMap = {
+        star: [
+          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 여러 구성원의 신뢰·선호를 받는 중심 허브 역할을 하고 있습니다.`,
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>핵심 연결자 · 코칭 보기</strong> 뱃지를 누르면 이 구성원의 형태·역할·나이·성별에 맞춘 공동 조절 방법과 발전 대안을 볼 수 있습니다.'
+        ],
+        mutual: [
+          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 서로 선호·신뢰를 주고받는 안정적인 양방향 연결을 형성하고 있습니다.`,
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>상호 연결 · 코칭 보기</strong> 뱃지를 누르면 안전 기지 확장과 공동 조절 방법을 확인할 수 있습니다.'
+        ],
+        isolate: [
+          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 긍정적 연결이 적거나 외곽에 머물러 있어 소속감·참여 접점을 살펴볼 필요가 있습니다.`,
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>주변·고립 · 코칭 보기</strong> 뱃지를 누르면 부담 없는 연결 방법과 대안을 볼 수 있습니다.'
+        ],
+        conflict: [
+          `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 긴장·거리두기·갈등 신호가 나타나고 있습니다.`,
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>갈등·거부 · 코칭 보기</strong> 뱃지를 누르면 메타 모멘트 기반 공동 조절과 관계 회복 대안을 확인할 수 있습니다.'
+        ]
+      };
+
+      const posInTxt = cur.posInNames.length ? cur.posInNames.join(', ') : '없음';
+      const posOutTxt = cur.posOutNames.length ? cur.posOutNames.join(', ') : '없음';
+      const mutTxt = cur.mutualNames.length ? cur.mutualNames.join(', ') : '없음';
+      const confTxt = [...cur.confInNames.map(n => `${n}(수신)`), ...cur.confOutNames.map(n => `${n}(발신)`)].join(', ') || '없음';
+
+      box.innerHTML = `
+        <div class="info-head">
+          <div class="info-name-wrap">
+            <span>${cur.name}</span>
+            <button type="button" class="role-badge ${cur.roleType}" data-node-id="${cur.id}" title="공동 조절 방법 및 대안 보기" onclick="openTypeGuide(this.dataset.nodeId)">${cur.label} · 코칭 보기</button>
+            <span class="info-profile-sub">${cur.category} · ${cur.role} · ${ageTxt} · ${cur.gender}</span>
+          </div>
+          <span class="info-metrics">선호 +${cur.posIn} · 상호 ${cur.mutual.length} · 갈등 -${cur.confIn}</span>
+        </div>
+        <div class="info-detail-grid">
+          <div class="info-detail-item">
+            <span class="info-detail-label">받은 선호 (+)</span>
+            <span class="info-detail-val">${posInTxt}</span>
+          </div>
+          <div class="info-detail-item">
+            <span class="info-detail-label">보낸 선호 (→)</span>
+            <span class="info-detail-val">${posOutTxt}</span>
+          </div>
+          <div class="info-detail-item">
+            <span class="info-detail-label">상호 연결 (↔)</span>
+            <span class="info-detail-val">${mutTxt}</span>
+          </div>
+          <div class="info-detail-item">
+            <span class="info-detail-label">갈등·거리두기</span>
+            <span class="info-detail-val">${confTxt}</span>
+          </div>
+        </div>
+        <ul class="info-guide-list">
+          ${detailGuideMap[cur.roleType].map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    const svgEl = document.getElementById('socioSvg');
+    function toSvgPt(ev) {
+      const r = svgEl.getBoundingClientRect();
+      return {
+        x: (ev.clientX - r.left) * (svgViewW / r.width),
+        y: (ev.clientY - r.top) * (SVG_VIEW_H / r.height)
+      };
+    }
+    window.addEventListener('pointermove', (ev) => {
+      if (!dragId) return;
+      const pt = toSvgPt(ev);
+      const n = data.nodes.find(x => x.id === dragId);
+      if (!n) return;
+      n.x = Math.max(40, Math.min(svgViewW - 40, Math.round(pt.x - offset.x)));
+      n.y = Math.max(32, Math.min(SVG_VIEW_H - 36, Math.round(pt.y - offset.y)));
+      drawSvg(analyze());
+    });
+    window.addEventListener('pointerup', () => { if (dragId) { dragId = null; persist(); } });
+
+    function saveImage() {
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('width', String(svgViewW));
+      clone.setAttribute('height', String(SVG_VIEW_H));
+      const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bg.setAttribute('width', String(svgViewW));
+      bg.setAttribute('height', String(SVG_VIEW_H));
+      bg.setAttribute('fill', '#ffffff');
+      clone.insertBefore(bg, clone.firstChild);
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = svgViewW * 2;
+        c.height = SVG_VIEW_H * 2;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.download = `sociogram_${new Date().toISOString().slice(0, 10)}.png`;
+        a.href = c.toDataURL('image/png'); a.click();
+      };
+      img.src = url;
+    }
+
+    (function init() {
+      syncRoleOptions();
+      syncSvgViewport(false);
+      const raw = localStorage.getItem(KEY);
+      if (raw) { try { data = JSON.parse(raw); } catch (_) { loadSample(false); } }
+      else loadSample(false);
+      syncSvgViewport(false);
+      render();
+    })();
+  </script>
+</body>
+</html>
