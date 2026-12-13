@@ -1088,7 +1088,6 @@
       color: var(--accent);
       font-size: 0.84rem;
       font-weight: 700;
-      cursor: pointer;
     }
 
     .glossary-mini-actions {
@@ -1549,7 +1548,7 @@
                   <rect x="8" y="2" width="8" height="4" rx="1" />
                 </svg>
               </button>
-              <button type="button" class="glossary-mini-btn" title="JSON 예시 채우기" onclick="fillSampleJson()">
+              <button type="button" class="glossary-mini-btn" title="방금 복사한 내용 붙여넣기" onclick="pasteFromClipboard()">
                 <svg viewBox="0 0 24 24">
                   <path d="M12 5v14M5 12h14" />
                 </svg>
@@ -1577,7 +1576,7 @@
               <span>JSON 붙여넣기 (단일 객체 { ... } 또는 배열 [ { ... } ])</span>
               <span id="glCountBadge" style="color:var(--accent);">0개 등록됨</span>
             </div>
-            <textarea id="glJsonInput" class="json-textarea" placeholder='여기에 JSON을 붙여넣은 뒤 아래 [저장] 버튼을 누르세요.&#10;예: [{"term":"공동 조절","sub":"RULER","desc":"감정과 각성을 함께 조율하는 과정","detail":"상세 설명 텍스트"}]'></textarea>
+            <textarea id="glJsonInput" class="json-textarea" placeholder='여기에 복사한 JSON을 붙여넣은 뒤 아래 [저장] 버튼을 누르세요.'></textarea>
             <div class="json-action-row">
               <span class="json-status-msg" id="glJsonStatus">붙여넣기 후 [저장] 버튼을 눌러야 적용됩니다.</span>
               <button type="button" class="btn-action" style="height:38px; padding:0 16px; font-size:0.84rem;" onclick="saveGlossaryAll()">저장</button>
@@ -1709,24 +1708,32 @@
       btn.classList.toggle('active', isHidden);
     }
 
-    function fillSampleJson() {
-      const sample = [
-        {
-          term: '심리적 안전감 (Psychological Safety)',
-          sub: '팀·가족·공동체 소통',
-          desc: '질문이나 실수, 다른 의견을 말해도 비난이나 불이익을 당하지 않을 것이라는 믿음입니다.',
-          detail: '• 주변·고립 구성원의 목소리를 끌어내고 갈등을 안전하게 다루는 토대가 됩니다.\n• 작은 실수를 비난 대신 학습 신호로 다루는 문화에서 자랍니다.'
-        },
-        {
-          term: '정서적 전염 (Emotional Contagion)',
-          sub: '관계 역학 · 분위기 흐름',
-          desc: '가까운 관계나 집단 안에서 한 사람의 긴장, 불안, 짜증 또는 차분함이 다른 사람에게 자연스럽게 옮겨 가는 현상입니다.',
-          detail: '• 대화 전 내 호흡과 각성 수준을 먼저 가라앉히면 공동 조절이 수월해집니다.'
-        }
-      ];
-      document.getElementById('glJsonInput').value = JSON.stringify(sample, null, 2);
+    /* + 버튼 클릭 시 실제 복사한 클립보드 내용을 읽어 붙여넣기(저장 반영은 [저장] 버튼 클릭 시) */
+    async function pasteFromClipboard() {
+      const panel = document.getElementById('jsonPastePanel');
+      const btn = document.getElementById('btnToggleJsonBox');
+      const jsonBox = document.getElementById('glJsonInput');
       const st = document.getElementById('glJsonStatus');
-      st.textContent = '예시 JSON이 입력되었습니다. [저장] 버튼을 눌러 반영하세요.';
+
+      if (panel.style.display === 'none') {
+        panel.style.display = 'flex';
+        btn.classList.add('active');
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+        try {
+          const clipText = await navigator.clipboard.readText();
+          if (clipText && clipText.trim()) {
+            jsonBox.value = clipText.trim();
+            st.textContent = '복사한 내용이 붙여넣어졌습니다. [저장] 버튼을 눌러 반영하세요.';
+            st.style.color = '#1e40af';
+            return;
+          }
+        } catch (_) {}
+      }
+
+      jsonBox.focus();
+      st.textContent = '입력창을 길게 눌러 [붙여넣기]한 뒤 [저장] 버튼을 눌러 주세요.';
       st.style.color = '#1e40af';
     }
 
@@ -1746,7 +1753,6 @@
       };
     }
 
-    /* [저장] 버튼을 눌렀을 때만 JSON 입력창 및 폼 입력 내용이 반영되도록 처리 */
     function saveGlossaryAll() {
       const statusEl = document.getElementById('glJsonStatus');
       const term = document.getElementById('glTermInput').value.trim();
