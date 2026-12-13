@@ -129,6 +129,18 @@
       flex: 1;
     }
 
+    /* 스크롤 시 소시오그램 이미지(범례 + 도표) 상단 고정 */
+    .sticky-diagram-block {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      padding-bottom: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     /* 모바일 버전(아이폰 16 Pro 등 767px 이하): 좌우 꽉 차게 + 모드 전환 토글 + 세로 화면 채움 */
     @media (max-width: 767px) {
       body {
@@ -1126,29 +1138,31 @@
         </div>
 
         <div class="graph-section" id="graphSection">
-          <div class="legend-row">
-            <span class="legend-item"><span class="dot" style="background:var(--star-bg); border-color:var(--star-bd);"></span>핵심 연결자</span>
-            <span class="legend-item"><span class="dot" style="background:var(--mutual-bg); border-color:var(--mutual-bd);"></span>상호 연결</span>
-            <span class="legend-item"><span class="dot" style="background:var(--isolate-bg); border-color:var(--isolate-bd);"></span>주변·고립</span>
-            <span class="legend-item"><span class="dot" style="background:var(--conflict-bg); border-color:var(--conflict-bd);"></span>갈등·거부</span>
-          </div>
+          <div class="sticky-diagram-block">
+            <div class="legend-row">
+              <span class="legend-item"><span class="dot" style="background:var(--star-bg); border-color:var(--star-bd);"></span>핵심 연결자</span>
+              <span class="legend-item"><span class="dot" style="background:var(--mutual-bg); border-color:var(--mutual-bd);"></span>상호 연결</span>
+              <span class="legend-item"><span class="dot" style="background:var(--isolate-bg); border-color:var(--isolate-bd);"></span>주변·고립</span>
+              <span class="legend-item"><span class="dot" style="background:var(--conflict-bg); border-color:var(--conflict-bd);"></span>갈등·거부</span>
+            </div>
 
-          <div class="svg-box" id="svgBox">
-            <svg id="socioSvg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
-              <defs>
-                <marker id="m-pos" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
-                </marker>
-                <marker id="m-mut" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
-                </marker>
-                <marker id="m-con" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ef4444" />
-                </marker>
-              </defs>
-              <g id="layerEdges"></g>
-              <g id="layerNodes"></g>
-            </svg>
+            <div class="svg-box" id="svgBox">
+              <svg id="socioSvg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <marker id="m-pos" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
+                  </marker>
+                  <marker id="m-mut" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#16a34a" />
+                  </marker>
+                  <marker id="m-con" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ef4444" />
+                  </marker>
+                </defs>
+                <g id="layerEdges"></g>
+                <g id="layerNodes"></g>
+              </svg>
+            </div>
           </div>
 
           <div class="info-box" id="guideBox">
