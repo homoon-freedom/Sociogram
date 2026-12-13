@@ -60,6 +60,10 @@
       min-height: 100dvh;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     .wrap {
       width: 100%;
       max-width: 640px;
@@ -484,11 +488,12 @@
 
     /* 클릭 가능한 유형 뱃지 */
     .role-badge {
-      font-size: 0.74rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -498,7 +503,7 @@
 
     .role-badge:hover {
       transform: translateY(-1px);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
     }
 
     .role-badge.star { background: var(--star-bg); border-color: var(--star-bd); color: var(--star-tx); }
@@ -756,7 +761,7 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 999;
+      z-index: 9999;
     }
 
     .modal-backdrop.open {
@@ -1285,6 +1290,13 @@
     let svgViewW = 600;
     const SVG_VIEW_H = 420;
 
+    function syncBodyModalLock() {
+      const anyOpen =
+        document.getElementById('manualModal').classList.contains('open') ||
+        document.getElementById('typeGuideModal').classList.contains('open');
+      document.body.classList.toggle('modal-open', anyOpen);
+    }
+
     function syncRoleOptions(presetRole = '') {
       const cat = document.getElementById('selCategory').value;
       const rSel = document.getElementById('selRole');
@@ -1345,7 +1357,7 @@
             <strong>구성원 추가 및 속성 입력:</strong> <strong>구성원 관리</strong>에서 이름을 입력하고 <strong>형태</strong>(가족, 직장, 친구, 사회 모임)를 고르면 형태에 맞는 <strong>역할</strong>(예: 가족 - 배우자, 자녀, 어머니, 아버지, 형제)이 자동으로 연결됩니다. <strong>나이</strong>와 <strong>성별</strong>까지 함께 입력해 <strong>추가</strong>를 누릅니다.
           </li>
           <li>
-            <strong>유형 뱃지 클릭으로 맞춤 코칭 열기:</strong> 도표에서 구성원 원을 선택한 뒤 상세 설명 영역의 <strong>유형 뱃지</strong>(예: <code>핵심 연결자</code>, <code>갈등·거부</code>)를 클릭하면, 해당 구성원의 형태·역할·나이·성별에 맞춘 <strong>공동 조절 방법</strong>과 <strong>발전 대안 모달</strong>이 열립니다.
+            <strong>유형 뱃지 클릭으로 맞춤 코칭 열기:</strong> 도표에서 구성원 원을 선택한 뒤 상세 설명 영역의 <strong>유형 뱃지</strong>(예: <code>핵심 연결자 · 코칭 보기</code>)를 클릭하면, 해당 구성원의 형태·역할·나이·성별에 맞춘 <strong>공동 조절 방법</strong>과 <strong>발전 대안 모달</strong>이 열립니다.
           </li>
           <li>
             <strong>구성원 삭제:</strong> 칩 우측의 <code>✕</code>를 누르면 해당 구성원이 삭제되고, 연결된 화살표도 함께 정리됩니다.
@@ -1539,9 +1551,11 @@
         ]
       };
 
+      const pillClass = cur.roleType === 'star' ? 'amber' : (cur.roleType === 'mutual' ? 'green' : (cur.roleType === 'conflict' ? 'red' : ''));
+
       return `
         <div class="profile-summary-strip">
-          <span class="hl-pill ${cur.role === 'star' ? 'amber' : (cur.role === 'mutual' ? 'green' : (cur.role === 'conflict' ? 'red' : ''))}">${cur.label}</span>
+          <span class="hl-pill ${pillClass}">${cur.label}</span>
           <span>대상: <strong>${cur.name}</strong></span>
           <span>형태: <strong>${cur.category}</strong></span>
           <span>역할: <strong>${cur.role}</strong></span>
@@ -1551,11 +1565,11 @@
 
         <div class="manual-section-title">공동 조절 방법 (Co-Regulation)</div>
         <ul class="guide-bullets">
-          ${typeCoRegMap[cur.role].map(item => `<li>${item}</li>`).join('')}
+          ${typeCoRegMap[cur.roleType].map(item => `<li>${item}</li>`).join('')}
         </ul>
 
         <div class="manual-section-title">더 나은 방향으로 이끌기 위한 대안</div>
-        ${typeNextAlternatives[cur.role].map(alt => `
+        ${typeNextAlternatives[cur.roleType].map(alt => `
           <div class="alt-card">
             <div class="alt-card-title">${alt.title}</div>
             <div class="alt-card-desc">${alt.desc}</div>
@@ -1566,28 +1580,37 @@
 
     function openTypeGuide(nodeId) {
       const m = analyze();
-      const targetId = nodeId || selectedId;
-      if (!targetId || !m[targetId]) return;
+      const targetId = String(nodeId || selectedId || '');
+      if (!targetId) return;
+      selectedId = targetId;
       const cur = m[targetId];
+      if (!cur) return;
+
       document.getElementById('typeGuideTitle').textContent = `${cur.name} · ${cur.label} 공동 조절 & 대안`;
       document.getElementById('typeGuideSubtitle').textContent = `${cur.category} · ${cur.role} · ${cur.age ? cur.age + '세' : '연령 미입력'} · ${cur.gender || '미입력'}`;
       const bodyEl = document.getElementById('typeGuideBody');
       bodyEl.innerHTML = buildTypeCoachingHtml(cur);
       bodyEl.scrollTop = 0;
-      document.getElementById('typeGuideModal').classList.add('open');
+
+      const modal = document.getElementById('typeGuideModal');
+      modal.classList.add('open');
+      syncBodyModalLock();
     }
 
     function closeTypeGuide() {
       document.getElementById('typeGuideModal').classList.remove('open');
+      syncBodyModalLock();
     }
 
     function openManual(tab = 'overview') {
       switchManualTab(tab);
       document.getElementById('manualModal').classList.add('open');
+      syncBodyModalLock();
     }
 
     function closeManual() {
       document.getElementById('manualModal').classList.remove('open');
+      syncBodyModalLock();
     }
 
     function switchManualTab(tab) {
@@ -1607,7 +1630,6 @@
       }
     });
 
-    /* 도표 우측 쏠림 방지 및 화면 가로 폭 가득 채우기 */
     function getBalancedPositions(nodes, width) {
       const count = nodes.length;
       if (!count) return [];
@@ -2035,19 +2057,19 @@
       const detailGuideMap = {
         star: [
           `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 여러 구성원의 신뢰·선호를 받는 중심 허브 역할을 하고 있습니다.`,
-          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>핵심 연결자</strong> 뱃지를 누르면 이 구성원의 형태·역할·나이·성별에 맞춘 공동 조절 방법과 발전 대안을 볼 수 있습니다.'
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>핵심 연결자 · 코칭 보기</strong> 뱃지를 누르면 이 구성원의 형태·역할·나이·성별에 맞춘 공동 조절 방법과 발전 대안을 볼 수 있습니다.'
         ],
         mutual: [
           `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 서로 선호·신뢰를 주고받는 안정적인 양방향 연결을 형성하고 있습니다.`,
-          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>상호 연결</strong> 뱃지를 누르면 안전 기지 확장과 공동 조절 방법을 확인할 수 있습니다.'
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>상호 연결 · 코칭 보기</strong> 뱃지를 누르면 안전 기지 확장과 공동 조절 방법을 확인할 수 있습니다.'
         ],
         isolate: [
           `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 긍정적 연결이 적거나 외곽에 머물러 있어 소속감·참여 접점을 살펴볼 필요가 있습니다.`,
-          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>주변·고립</strong> 뱃지를 누르면 부담 없는 연결 방법과 대안을 볼 수 있습니다.'
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>주변·고립 · 코칭 보기</strong> 뱃지를 누르면 부담 없는 연결 방법과 대안을 볼 수 있습니다.'
         ],
         conflict: [
           `<strong>관계 역학 분석:</strong> ${cur.category} 내 '${cur.role}'(${ageTxt}, ${cur.gender}) 위치에서 긴장·거리두기·갈등 신호가 나타나고 있습니다.`,
-          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>갈등·거부</strong> 뱃지를 누르면 메타 모멘트 기반 공동 조절과 관계 회복 대안을 확인할 수 있습니다.'
+          '<strong>유형 뱃지 클릭 코칭:</strong> 위 <strong>갈등·거부 · 코칭 보기</strong> 뱃지를 누르면 메타 모멘트 기반 공동 조절과 관계 회복 대안을 확인할 수 있습니다.'
         ]
       };
 
@@ -2060,7 +2082,7 @@
         <div class="info-head">
           <div class="info-name-wrap">
             <span>${cur.name}</span>
-            <button type="button" class="role-badge ${cur.roleType}" title="공동 조절 방법 및 대안 보기" onclick="openTypeGuide('${cur.id}')">${cur.label} · 코칭 보기</button>
+            <button type="button" class="role-badge ${cur.roleType}" data-node-id="${cur.id}" title="공동 조절 방법 및 대안 보기" onclick="openTypeGuide(this.dataset.nodeId)">${cur.label} · 코칭 보기</button>
             <span class="info-profile-sub">${cur.category} · ${cur.role} · ${ageTxt} · ${cur.gender}</span>
           </div>
           <span class="info-metrics">선호 +${cur.posIn} · 상호 ${cur.mutual.length} · 갈등 -${cur.confIn}</span>
