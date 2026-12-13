@@ -21,6 +21,12 @@
       --accent-soft: #eff6ff;
       --navy: #0f172a;
       --navy-2: #1e293b;
+      --member-bg: #f0f7ff;
+      --member-bd: #bfdbfe;
+      --edge-link-bg: #f3f5ff;
+      --edge-link-bd: #c7d2fe;
+      --edge-list-bg: #f1fbf6;
+      --edge-list-bd: #bbf7d0;
       --star-bg: #fef3c7;
       --star-bd: #f59e0b;
       --star-tx: #92400e;
@@ -81,6 +87,32 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    /* 구성원 관리 / 관계 화살표 연결 / 연결 목록 카드 바탕색 지정 */
+    .member-card {
+      background: var(--member-bg);
+      border-color: var(--member-bd);
+    }
+
+    .edge-link-card {
+      background: var(--edge-link-bg);
+      border-color: var(--edge-link-bd);
+    }
+
+    .edge-card {
+      background: var(--edge-list-bg);
+      border-color: var(--edge-list-bd);
+    }
+
+    .member-card .chip {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: #cbd5e1;
+    }
+
+    .edge-card .edge-row {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: #d1fae5;
     }
 
     .mobile-only-btn {
@@ -957,7 +989,7 @@
 
     <!-- 좌측(태블릿 가로 50%): 구성원 관리부터 하단까지 -->
     <div class="col-left">
-      <div class="card manage-card">
+      <div class="card manage-card member-card">
         <div class="sec-head">
           <span>구성원 관리</span>
           <span class="sec-count" id="cntMembers">0명</span>
@@ -969,12 +1001,12 @@
         <div class="chips" id="memberChips"></div>
       </div>
 
-      <div class="card manage-card">
+      <div class="card manage-card edge-link-card">
         <div class="sec-head">
           <span>관계 화살표 연결</span>
         </div>
         <div class="field-row">
-          <select id="selFrom"></select>
+          <select id="selFrom" onchange="syncToSelect()"></select>
           <select id="selTo"></select>
         </div>
         <div class="field-row">
@@ -1089,13 +1121,13 @@
         <div class="manual-section-title">2. 관계 화살표 연결 및 목록 관리</div>
         <ul class="guide-bullets">
           <li>
-            <strong>선호·신뢰 연결:</strong> <strong>관계 화살표 연결</strong>에서 출발(From)과 도착(To) 구성원을 선택하고 <strong>선호·신뢰 (단방향)</strong>를 고른 뒤 <strong>연결</strong>을 누릅니다. 양쪽 모두 선호를 주고받으면 자동으로 <strong>상호 연결</strong>로 인식되어 초록색 양방향 선으로 시각화됩니다.
+            <strong>선호·신뢰 연결:</strong> <strong>관계 화살표 연결</strong>에서 출발(From)과 도착(To) 구성원을 선택하고 <strong>선호·신뢰 (단방향)</strong>를 고른 뒤 <strong>연결</strong>을 누릅니다. 앞쪽에서 선택한 이름과 이미 연결된 이름은 뒤쪽 목록에서 자동으로 제외됩니다.
           </li>
           <li>
             <strong>갈등·거부 연결:</strong> 긴장이나 거리두기, 갈등 관계가 있다면 <strong>갈등·거부 (긴장·거리두기)</strong>를 선택해 연결합니다. 점선과 빨간색 화살표로 구분되어 갈등 집중 지점을 직관적으로 보여 줍니다.
           </li>
           <li>
-            <strong>기존 연결 갱신 및 삭제:</strong> 같은 출발-도착 쌍을 다시 연결하면 관계 유형이 갱신되며, <strong>연결 목록</strong>에서 각 항목의 <strong>삭제</strong> 버튼으로 개별 화살표를 지울 수 있습니다.
+            <strong>연결 삭제 및 재연결:</strong> <strong>연결 목록</strong>에서 각 항목의 <strong>삭제</strong> 버튼으로 화살표를 지울 수 있으며, 연결을 삭제하면 다시 연결 대상 목록에 나타납니다.
           </li>
         </ul>
 
@@ -1295,14 +1327,48 @@
       render();
     }
 
+    function syncToSelect() {
+      const fSel = document.getElementById('selFrom');
+      const tSel = document.getElementById('selTo');
+      const fromId = fSel.value;
+      const prevTo = tSel.value;
+
+      const connectedIds = new Set(
+        data.edges
+          .filter(e => e.from === fromId)
+          .map(e => e.to)
+      );
+
+      const candidates = data.nodes.filter(
+        n => n.id !== fromId && !connectedIds.has(n.id)
+      );
+
+      tSel.innerHTML = '';
+      if (!fromId || candidates.length === 0) {
+        const emptyOpt = new Option('연결 가능한 대상 없음', '');
+        emptyOpt.disabled = true;
+        tSel.add(emptyOpt);
+        tSel.selectedIndex = 0;
+        tSel.disabled = true;
+        return;
+      }
+
+      tSel.disabled = false;
+      candidates.forEach(n => tSel.add(new Option(n.name, n.id)));
+      if (candidates.some(n => n.id === prevTo)) {
+        tSel.value = prevTo;
+      } else {
+        tSel.selectedIndex = 0;
+      }
+    }
+
     function addEdge() {
       const from = document.getElementById('selFrom').value;
       const to = document.getElementById('selTo').value;
       const type = document.getElementById('selType').value;
       if (!from || !to || from === to) return;
-      const idx = data.edges.findIndex(e => e.from === from && e.to === to);
-      if (idx >= 0) data.edges[idx].type = type;
-      else data.edges.push({ id: 'e_' + Date.now(), from, to, type });
+      if (data.edges.some(e => e.from === from && e.to === to)) return;
+      data.edges.push({ id: 'e_' + Date.now(), from, to, type });
       persist();
       render();
     }
@@ -1368,13 +1434,11 @@
       });
 
       const fSel = document.getElementById('selFrom');
-      const tSel = document.getElementById('selTo');
-      const pf = fSel.value, pt = tSel.value;
-      fSel.innerHTML = ''; tSel.innerHTML = '';
-      data.nodes.forEach(n => { fSel.add(new Option(n.name, n.id)); tSel.add(new Option(n.name, n.id)); });
+      const pf = fSel.value;
+      fSel.innerHTML = '';
+      data.nodes.forEach(n => { fSel.add(new Option(n.name, n.id)); });
       if (data.nodes.some(n => n.id === pf)) fSel.value = pf;
-      if (data.nodes.some(n => n.id === pt)) tSel.value = pt;
-      else if (data.nodes.length > 1) tSel.selectedIndex = 1;
+      syncToSelect();
 
       const names = Object.fromEntries(data.nodes.map(n => [n.id, n.name]));
       const edgeList = document.getElementById('edgeList');
