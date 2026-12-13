@@ -210,7 +210,7 @@
       }
     }
 
-    /* 태블릿(768px 이상): 좌우 화면이 꽉 차도록 폭 확장 및 하단 여백 제거 */
+    /* 태블릿(768px 이상): 좌우 화면이 꽉 차도록 폭 확장 */
     @media (min-width: 768px) {
       body {
         padding: 10px 12px;
@@ -227,36 +227,52 @@
       }
     }
 
-    /* 태블릿 가로 모드(768px 이상, landscape): 좌우 50:50 분할 + 하단 여백 제거 */
+    /* 태블릿 가로 모드(768px 이상, landscape): 좌우 50:50 분할 + 좌측·우측 독립 스크롤 */
     @media (min-width: 768px) and (orientation: landscape) {
+      body {
+        height: 100dvh;
+        overflow: hidden;
+      }
+
       .wrap {
+        height: calc(100dvh - 20px);
+        min-height: 0;
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: stretch;
         gap: 14px;
+        overflow: hidden;
+      }
+
+      .col-left,
+      .col-right {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding-right: 2px;
       }
 
       .col-left {
         order: 1;
-        height: 100%;
       }
 
       .col-right {
         order: 2;
-        height: 100%;
       }
 
       .col-right > .card {
-        flex: 1;
+        flex: 1 0 auto;
       }
 
       .col-left > .edge-card {
-        flex: 1;
+        flex: 1 0 auto;
       }
 
       .col-left > .edge-card .edge-items {
-        flex: 1;
         max-height: none;
+        overflow-y: visible;
       }
     }
 
@@ -1048,7 +1064,7 @@
 </head>
 <body>
   <div class="wrap" id="appWrap">
-    <!-- 우측(태블릿 가로 50%): 소시오그램 그림과 구성원 관리 전까지 -->
+    <!-- 우측(태블릿 가로 50%, 독립 스크롤): 소시오그램 그림과 구성원 관리 전까지 -->
     <div class="col-right">
       <div class="card">
         <div class="top-bar">
@@ -1161,7 +1177,7 @@
       </div>
     </div>
 
-    <!-- 좌측(태블릿 가로 50%): 구성원 관리부터 하단까지 -->
+    <!-- 좌측(태블릿 가로 50%, 독립 스크롤): 구성원 관리부터 하단까지 -->
     <div class="col-left">
       <div class="card manage-card member-card">
         <div class="sec-head">
@@ -1354,7 +1370,7 @@
             <strong>중복·자기선택 자동 필터링:</strong> 앞쪽(From)에서 선택한 구성원과 이미 연결된 구성원은 뒤쪽(To) 목록에서 자동으로 제외됩니다.
           </li>
           <li>
-            <strong>모바일 토글 &amp; 태블릿 가로/세로:</strong> 모바일(767px 이하)에서는 모드 전환 버튼으로 도표 화면과 관리 화면을 전환하고, 태블릿 가로 모드에서는 50:50 좌/우 분할, 태블릿 세로 모드에서는 위/아래 전체 노출로 동작합니다.
+            <strong>모바일 토글 &amp; 태블릿 가로/세로:</strong> 모바일(767px 이하)에서는 모드 전환 버튼으로 도표 화면과 관리 화면을 전환하고, 태블릿 가로 모드에서는 좌측과 우측이 독립적으로 스크롤되며 50:50으로 배치됩니다.
           </li>
         </ul>
       `,
@@ -1475,7 +1491,7 @@
         }
       }[cur.role] || {
         coReg: `${cur.category} 안에서 '${cur.role}' 역할이 지닌 기대와 실제 감당 가능한 역량을 함께 점검하며 공동 조절해 보세요.`,
-        alt1: '소통 채널과 기대치 명확화: 서로 바라는 점과 어려운 점을 짧은 문장으로 명확히 나누어 오해를 줄여 보세요.',
+        alt1: '소통 채널과 기대치 명확화: 서로 바라는 점과 어려운 점을 짧은 문장으로 명확히 나누어 오해의 여지를 줄여 보세요.',
         alt2: '작은 협력 과제부터 시작하기: 부담이 적은 공동 활동이나 역할 분담을 통해 신뢰를 쌓아 보세요.'
       };
 
